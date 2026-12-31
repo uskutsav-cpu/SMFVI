@@ -1,0 +1,46 @@
+{
+  "architecture": "arm64",
+  "canonical_sha256": {
+    "src/smfvi_ft/c1.py": "b4703c4cc1bbbffa972e25c65fdf0ea71f7783cbd94b8d393a3515850d691548",
+    "src/smfvi_ft/gauge_theory.py": "d9c45f3a668f4d97256ca19d2d5a9c11540b33caf15b458fd4031648618011dd",
+    "src/smfvi_ft/model_smfvi_gf.py": "dec40916d845103d3b4aba06d9a7d1e4b9b307ea129cf6f20f69a1da0997a367",
+    "src/smfvi_ft/sparse_diffusion.py": "22e3b4ed9c35a9f7eae2854eb757c8a1b0516639ff2e158eb27ade0a36f02ea8"
+  },
+  "field_parameters": {
+    "c1_guardrail": true,
+    "epochs": 120,
+    "k": 12,
+    "kl": 0.005,
+    "latent": 16,
+    "latent_l2": 0.1,
+    "learning_rate": 0.002,
+    "max_grad_norm": 1.0,
+    "rank": 4,
+    "schedule": "cosine",
+    "sigma_mm": 0.15,
+    "technical_reference": "depth quartiles",
+    "weight_decay": 0.001
+  },
+  "field_sources": {
+    "c1": "b4703c4cc1bbbffa972e25c65fdf0ea71f7783cbd94b8d393a3515850d691548",
+    "field": "9429022906e9d1548d5de08692b868a42265d279e325a7200b7f0126b6f79935",
+    "model": "dec40916d845103d3b4aba06d9a7d1e4b9b307ea129cf6f20f69a1da0997a367",
+    "sparse": "22e3b4ed9c35a9f7eae2854eb757c8a1b0516639ff2e158eb27ade0a36f02ea8"
+  },
+  "platform": "Darwin",
+  "python": "3.13.13",
+  "threads": {
+    "interop": 1,
+    "libomp": 1,
+    "torch": 1
+  },
+  "versions": {
+    "gudhi": "3.13.0",
+    "numpy": "2.4.3",
+    "ripser": "0.6.15",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0",
+    "torch": "2.14.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "M2_inventory": {
+    "integration/MEFISTO": {
+      "entries": 5,
+      "largest_embedding": 2100,
+      "verified_local": 5
+    },
+    "integration/MISO": {
+      "entries": 5,
+      "largest_embedding": 2100,
+      "verified_local": 5
+    },
+    "integration/SpaMosaic": {
+      "entries": 5,
+      "largest_embedding": 2100,
+      "verified_local": 5
+    },
+    "integration/scVI": {
+      "entries": 5,
+      "largest_embedding": 2100,
+      "verified_local": 5
+    },
+    "patient/scVI": {
+      "entries": 10,
+      "largest_embedding": 10510,
+      "verified_local": 10
+    },
+    "patient_gp/MEFISTO": {
+      "entries": 250,
+      "largest_embedding": 841,
+      "verified_local": 250
+    }
+  },
+  "accession": "GSE293065",
+  "compact_spots": 52848,
+  "eligible_sections": 25,
+  "manifest_sha256": "2759b53c68de23da4073c3248ab6af98022ba6690edc9e9cb7d402ba55cbc615",
+  "patients": 18,
+  "reuse": "Joint osteo covers 14 x 150 spots. Patient files are query-only. No previous fit matches the M6 full-spot, held-gene design.",
+  "sha256": "5651f9d66f627c5c1d38802ef4c6327ade85bbdc3c569611eecafcd86ccea3ce",
+  "source_crosswalk_sha256": "acb49488d30c63e6924fbcff8e654b6c782c92ba5253632d17b953f498eab019",
+  "source_workspace_qc_sha256": "ac0e5d4702cc0eefb03debf8367f4f393b774bab61b7cd78945eaf8db1b6a630",
+  "spots": 52846,
+  "study": "https://doi.org/10.1038/s41467-026-74603-x",
+  "threads": {
+    "interop": 1,
+    "libomp": 1,
+    "torch": 1
+  },
+  "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293065/matrix/GSE293065_series_matrix.txt.gz",
+  "workspace_extract_sha256": "62de582d76a9e5905c769c10facdc26472f155cdc48a07d00602eb25b44e575e"
+}

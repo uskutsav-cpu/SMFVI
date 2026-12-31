@@ -1,0 +1,20 @@
+{
+  "description": "Independent repeat of the stabilized M6 field fits after a shared source update. The second run supplies the release checkpoints.",
+  "equal_arrays_all": 75,
+  "first_payload_index_sha256": "01c7f711479abb133863a2478fa4e1a69398bb243e1c37fe43d8c2d954118c70",
+  "first_sources": {
+    "c1": "a962d8ed19fb04c771b1797c90fe4bffff23fc0f30d594ac90d1c73038238135",
+    "field": "9429022906e9d1548d5de08692b868a42265d279e325a7200b7f0126b6f79935",
+    "model": "7bc1177c22e7e572b2e7f7ee36507667d8b0990a963e64a0f6830f3d4f434ab2",
+    "sparse": "752fd1c3ac2dbd4ff76efb7d1554e1602f91905916e64969e842509c5799db08"
+  },
+  "fits": 75,
+  "largest_latent_change": 0.0,
+  "second_payload_index_sha256": "01c7f711479abb133863a2478fa4e1a69398bb243e1c37fe43d8c2d954118c70",
+  "second_sources": {
+    "c1": "b4703c4cc1bbbffa972e25c65fdf0ea71f7783cbd94b8d393a3515850d691548",
+    "field": "9429022906e9d1548d5de08692b868a42265d279e325a7200b7f0126b6f79935",
+    "model": "dec40916d845103d3b4aba06d9a7d1e4b9b307ea129cf6f20f69a1da0997a367",
+    "sparse": "22e3b4ed9c35a9f7eae2854eb757c8a1b0516639ff2e158eb27ade0a36f02ea8"
+  }
+}

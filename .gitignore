@@ -10,3 +10,7 @@ results/m3/nicheformer_cache/
 
 # Prepared paired measurements used locally by the M2 runners
 data/m2_input/
+
+# M6 public cohort downloads, row-level scores and local fitted arrays
+data/m6_clinical/
+data/m6_cache/

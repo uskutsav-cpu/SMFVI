@@ -1,0 +1,1460 @@
+{
+  "analysis_finished_utc": "2026-12-31T19:52:40.965740+00:00",
+  "analysis_sha256": {
+    "coverage.csv": "fc3b6c03a70de6d7101a8930698e46d3b5877eae6af8f8e2d123e8de217e79a0",
+    "cox.csv": "9bcfd0bd5936d445c427bc604c2fe4e0e59c625981dc2bd012fb7b3c7220fd58",
+    "km_curves.csv": "d0cf872866acadb3eb6053605fe9f554b56461d79f19b7064b40c76570bf1f3e",
+    "logrank.csv": "1b8ec487d5264f1db08a25f77dad288276db5ffd6a41144fc3e100c5d10868cc",
+    "matched_controls.npz": "672afe15b23b2540290234e71a8452fb69f22fd3a4c6224bb7281ce2f7ec170d",
+    "matched_null.csv": "73b4a89cd551070cc17bda1ebdcf3286ab4c8d65096e4d6e0b42885f587973af",
+    "metastasis.csv": "df80169dbb7e4782e6ce9b2d3892885bde3908c63a16737600329403acbeb2b1",
+    "paired_discrimination.csv": "cecc92503a080f3a41b28651dd6b9321796457031950b79c4277d0cec9879c3c",
+    "roc.csv": "9c6d683987125c01684231717a9a2b9fdaa73c3f8100af689131c786480441b2",
+    "validation_checks.json": "3127135fdf286aee985dff7a9d92b8dd3e5f6f03bab60c80ad6d557200877452"
+  },
+  "analysis_started_utc": "2026-12-31T19:52:07.857546+00:00",
+  "checked": {
+    "cox_models": 70,
+    "matched_gene_sets": 16000,
+    "survival_scores": 16
+  },
+  "cohort_counts": {
+    "GSE21257": {
+      "aligned_sha256": "bb51ee48757c5b160ad7ba2d828cffc0384eae1ab32ba242bacf1c3d9a9ab63b",
+      "cases": 34,
+      "covariate_nonmissing": {
+        "age10": 53,
+        "huvos_good": 47,
+        "male": 53
+      },
+      "deaths": 23,
+      "overall_survival": 53,
+      "patients": 53,
+      "symbols": 24992
+    },
+    "TARGET-OS": {
+      "aligned_sha256": "8ffb09e037c1d98dfdd6d4b5d07d8fb1d8ae50b4ff82f10b728dafab55dd9015",
+      "cases": null,
+      "covariate_nonmissing": {
+        "age10": 86,
+        "axial": 85,
+        "male": 86,
+        "metastatic_dx": 85
+      },
+      "deaths": 29,
+      "overall_survival": 86,
+      "patients": 86,
+      "symbols": 56614
+    }
+  },
+  "cohorts": {
+    "GSE21257": {
+      "age": "Age in months divided by 120",
+      "beyond_five_years": 0,
+      "cases": 34,
+      "controls": 19,
+      "controls_under_five_years": 0,
+      "deaths_by_group": {
+        "cases": 23,
+        "controls": 0
+      },
+      "expression": "GSE21257_series_matrix.txt.gz",
+      "grade_counts": {
+        "1": 13,
+        "2": 16,
+        "3": 13,
+        "4": 5,
+        "Unknown": 6
+      },
+      "grouping": "Use the metastasis group verbatim, including metastatic presentation",
+      "huvos_good": "Post-treatment grades 3 and 4 versus 1 and 2, unknown excluded from that model",
+      "male": 34,
+      "mapping": {
+        "accepted_rows": 30544,
+        "constant": 0,
+        "distinct_symbols": 24992,
+        "duplicate_rows_collapsed": 5552,
+        "excluded_non_single_or_invalid": 5,
+        "nonfinite": 0,
+        "repeated_symbols": 3482,
+        "source_rows": 48701,
+        "unmapped": 18152,
+        "varying": 24992
+      },
+      "metastasis_after_last_observation": 0,
+      "metastatic_at_diagnosis": 14,
+      "platform": "GPL10295_family.soft.gz",
+      "platform_key": "nuID ID to Symbol",
+      "platform_rows": 48701,
+      "range": [
+        6.605195226,
+        16.21697163
+      ],
+      "reported_short_death_format": 1,
+      "samples": 53,
+      "scale": "Published lumi variance stabilization and robust spline normalization, no second log",
+      "study_pmid": "21372215",
+      "subsequent_metastasis": 20,
+      "subsequent_range_months": [
+        5,
+        44
+      ],
+      "survival": "Sample status in months from diagnosis. Deceased is the death event.",
+      "unmatched_probes": 0
+    },
+    "TARGET-OS": {
+      "age": "age_at_diagnosis in days / 3652.5",
+      "axial": "Pelvic bones, sacrum and coccyx = 1, limb bones = 0, unspecified bone site missing",
+      "covariate_ones": {
+        "axial": 4,
+        "male": 49,
+        "metastatic_dx": 21
+      },
+      "duplicate_primary_files": 0,
+      "expression": "STAR - Counts, GENCODE v36 gene_id to embedded gene_name",
+      "expression_files": 88,
+      "gdc_minus_supplement_days": [
+        114.0,
+        118.0,
+        1300.0
+      ],
+      "mapping": {
+        "accepted_rows": 60659,
+        "constant": 2812,
+        "distinct_symbols": 59426,
+        "duplicate_rows_collapsed": 1233,
+        "excluded_non_single_or_invalid": 1,
+        "nonfinite": 0,
+        "pseudoautosomal_suffix_preserved": true,
+        "repeated_symbols": 110,
+        "source_rows": 60660,
+        "tpm_sum_range": [
+          999999.9715,
+          1000000.0233999998
+        ],
+        "unmapped": 0,
+        "varying": 56614
+      },
+      "metastatic_dx": "metastasis_at_diagnosis, Metastasis NOS = 1 and No Metastasis = 0",
+      "phenotype_source": "demographic, diagnoses, samples and follow_ups from the GDC cases endpoint",
+      "precedence": "Use current harmonized GDC times. Prefer specific tissue location to the broad site field.",
+      "primary_patients": 88,
+      "project": "TARGET-OS",
+      "project_cases": 383,
+      "scale": "log2(1 + tpm_unstranded) once, then duplicate-symbol mean",
+      "selection": "Primary Tumor, primary tumor descriptor and specimen code 01, first aliquot by ID",
+      "sex": "sex_at_birth, male = 1",
+      "source": "NCI Genomic Data Commons open API",
+      "supplement_checks": {
+        "discordant_death_days": 2,
+        "discordant_last_contact_days": 1,
+        "missing_vital_status": 2,
+        "site_from_supplement_only": 1,
+        "specific_vs_broad_site_disagreement": 2,
+        "supplement_matches": 87,
+        "survival_comparisons": 85,
+        "survivors_with_follow_up_records": 56,
+        "unspecified_index_date": 1,
+        "zero_day_censors": 1
+      },
+      "supplement_files": [
+        "TARGET_OS_CDE_20230329.xlsx",
+        "TARGET_OS_ClinicalData_Discovery_20230709.xlsx",
+        "TARGET_OS_ClinicalData_Validation_20230329.xlsx"
+      ],
+      "supplement_overlap": [
+        87,
+        0
+      ],
+      "supplement_rows": [
+        100,
+        193
+      ],
+      "survival": "days_to_death for deaths, latest days_to_last_follow_up or days_to_follow_up for survivors",
+      "time_conversion": "days times 12 / 365.25, zero-day censoring retained",
+      "verified_md5": 88
+    }
+  },
+  "discovery": {
+    "M2_inventory": {
+      "integration/MEFISTO": {
+        "entries": 5,
+        "largest_embedding": 2100,
+        "verified_local": 5
+      },
+      "integration/MISO": {
+        "entries": 5,
+        "largest_embedding": 2100,
+        "verified_local": 5
+      },
+      "integration/SpaMosaic": {
+        "entries": 5,
+        "largest_embedding": 2100,
+        "verified_local": 5
+      },
+      "integration/scVI": {
+        "entries": 5,
+        "largest_embedding": 2100,
+        "verified_local": 5
+      },
+      "patient/scVI": {
+        "entries": 10,
+        "largest_embedding": 10510,
+        "verified_local": 10
+      },
+      "patient_gp/MEFISTO": {
+        "entries": 250,
+        "largest_embedding": 841,
+        "verified_local": 250
+      }
+    },
+    "accession": "GSE293065",
+    "compact_spots": 52848,
+    "eligible_sections": 25,
+    "manifest_sha256": "2759b53c68de23da4073c3248ab6af98022ba6690edc9e9cb7d402ba55cbc615",
+    "patients": 18,
+    "reuse": "Joint osteo covers 14 x 150 spots. Patient files are query-only. No previous fit matches the M6 full-spot, held-gene design.",
+    "sha256": "5651f9d66f627c5c1d38802ef4c6327ade85bbdc3c569611eecafcd86ccea3ce",
+    "source_crosswalk_sha256": "acb49488d30c63e6924fbcff8e654b6c782c92ba5253632d17b953f498eab019",
+    "source_workspace_qc_sha256": "ac0e5d4702cc0eefb03debf8367f4f393b774bab61b7cd78945eaf8db1b6a630",
+    "spots": 52846,
+    "study": "https://doi.org/10.1038/s41467-026-74603-x",
+    "threads": {
+      "interop": 1,
+      "libomp": 1,
+      "torch": 1
+    },
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293065/matrix/GSE293065_series_matrix.txt.gz",
+    "workspace_extract_sha256": "62de582d76a9e5905c769c10facdc26472f155cdc48a07d00602eb25b44e575e"
+  },
+  "downloads": {
+    "00411dbf-7487-46ff-b26a-85761719779e.star.tsv": {
+      "bytes": 4219838,
+      "finished_utc": "2026-12-31T19:45:26.585788+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e",
+      "sha256": "5ced265886be62d324b595442af09a45ba9cd448cbadbd70ec28fcb24a1f666f",
+      "started_utc": "2026-12-31T19:45:24.912412+00:00",
+      "url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e"
+    },
+    "07395543-0013-4f46-bced-085f0fdf669f.star.tsv": {
+      "bytes": 4231063,
+      "finished_utc": "2026-12-31T19:41:03.355006+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/07395543-0013-4f46-bced-085f0fdf669f",
+      "sha256": "e197a7d09fdc37e18ca2ae05c1fadb67a56ee37e4fc351b93ef751938d6f7660",
+      "started_utc": "2026-12-31T19:41:01.338556+00:00",
+      "url": "https://api.gdc.cancer.gov/data/07395543-0013-4f46-bced-085f0fdf669f"
+    },
+    "08d725aa-814f-438e-ab6e-e040ab3f1791.star.tsv": {
+      "bytes": 4210282,
+      "finished_utc": "2026-12-31T19:41:59.405434+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/08d725aa-814f-438e-ab6e-e040ab3f1791",
+      "sha256": "c821c79376ebc182b8816b291ed78a06be1d1df5fa45662e40cb47a5f58e6358",
+      "started_utc": "2026-12-31T19:41:57.441916+00:00",
+      "url": "https://api.gdc.cancer.gov/data/08d725aa-814f-438e-ab6e-e040ab3f1791"
+    },
+    "08e483ea-e335-46f1-b9a6-8ce4ed6c23cf.star.tsv": {
+      "bytes": 4204610,
+      "finished_utc": "2026-12-31T19:41:06.729799+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/08e483ea-e335-46f1-b9a6-8ce4ed6c23cf",
+      "sha256": "2e504200d8b8f7e78b7f058c2ff03ac677e2c3722902dc828426510cb9cd031f",
+      "started_utc": "2026-12-31T19:41:04.514133+00:00",
+      "url": "https://api.gdc.cancer.gov/data/08e483ea-e335-46f1-b9a6-8ce4ed6c23cf"
+    },
+    "0ae8c99d-b6b7-4842-a52c-f42ee0b1ca10.star.tsv": {
+      "bytes": 4248599,
+      "finished_utc": "2026-12-31T19:41:08.737052+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/0ae8c99d-b6b7-4842-a52c-f42ee0b1ca10",
+      "sha256": "dd8c8b8820002ded2ff9d3bf0d49b44f35345b20e041aac04aa5aa7ae1d64b7a",
+      "started_utc": "2026-12-31T19:41:06.746581+00:00",
+      "url": "https://api.gdc.cancer.gov/data/0ae8c99d-b6b7-4842-a52c-f42ee0b1ca10"
+    },
+    "0c35db9e-0344-4313-a11c-23d8fe3b7e92.star.tsv": {
+      "bytes": 4247496,
+      "finished_utc": "2026-12-31T19:42:01.051323+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/0c35db9e-0344-4313-a11c-23d8fe3b7e92",
+      "sha256": "dfac07fe039caaf1079a3d7cad116c9e8cef193eda4a10ffe7584ccee82bf745",
+      "started_utc": "2026-12-31T19:41:59.452741+00:00",
+      "url": "https://api.gdc.cancer.gov/data/0c35db9e-0344-4313-a11c-23d8fe3b7e92"
+    },
+    "182f8932-db9c-43ba-a068-6d88b4893685.star.tsv": {
+      "bytes": 4228035,
+      "finished_utc": "2026-12-31T19:42:04.130862+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/182f8932-db9c-43ba-a068-6d88b4893685?related_files=false",
+      "sha256": "25624aa346c51ac334dc5f18ac3f1906f7da8abd2afa2f2b42ffbbcb0b338265",
+      "started_utc": "2026-12-31T19:42:02.227166+00:00",
+      "url": "https://api.gdc.cancer.gov/data/182f8932-db9c-43ba-a068-6d88b4893685?related_files=false"
+    },
+    "1bfe4190-0c13-4655-aabe-727cc4d04b7e.star.tsv": {
+      "bytes": 4235741,
+      "finished_utc": "2026-12-31T19:42:05.633455+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/1bfe4190-0c13-4655-aabe-727cc4d04b7e",
+      "sha256": "2e4b843dc9435a997e01df882c8df04c0b821616ce49865e7d85f1d6f3ff3e4b",
+      "started_utc": "2026-12-31T19:42:04.149863+00:00",
+      "url": "https://api.gdc.cancer.gov/data/1bfe4190-0c13-4655-aabe-727cc4d04b7e"
+    },
+    "26ef6b71-2dcd-4711-9828-5da954525fc6.star.tsv": {
+      "bytes": 4210894,
+      "finished_utc": "2026-12-31T19:42:07.203552+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/26ef6b71-2dcd-4711-9828-5da954525fc6",
+      "sha256": "a887eb3936ba5037c251bba020c4072dfba8e4b2e809c4a9e7c88036c56e14c3",
+      "started_utc": "2026-12-31T19:42:05.650940+00:00",
+      "url": "https://api.gdc.cancer.gov/data/26ef6b71-2dcd-4711-9828-5da954525fc6"
+    },
+    "28c4f3a2-955a-47d5-a258-81ffbf133a57.star.tsv": {
+      "bytes": 4258180,
+      "finished_utc": "2026-12-31T19:42:08.820491+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/28c4f3a2-955a-47d5-a258-81ffbf133a57",
+      "sha256": "d98ddac22da791e1ecac24203b4af6ec6172082e6e29152408dae8eb7253d911",
+      "started_utc": "2026-12-31T19:42:07.221619+00:00",
+      "url": "https://api.gdc.cancer.gov/data/28c4f3a2-955a-47d5-a258-81ffbf133a57"
+    },
+    "2b39a81f-04b5-4133-a5da-bfc2b073fad6.star.tsv": {
+      "bytes": 4241524,
+      "finished_utc": "2026-12-31T19:42:10.322255+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/2b39a81f-04b5-4133-a5da-bfc2b073fad6",
+      "sha256": "db4b81cb9269709eaa596c3146e38db6898c054cd01b05449e64ee064c8596f1",
+      "started_utc": "2026-12-31T19:42:08.837633+00:00",
+      "url": "https://api.gdc.cancer.gov/data/2b39a81f-04b5-4133-a5da-bfc2b073fad6"
+    },
+    "2cb827d4-afe5-4297-b89e-7d34e137cf5c.star.tsv": {
+      "bytes": 4200738,
+      "finished_utc": "2026-12-31T19:42:11.670198+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/2cb827d4-afe5-4297-b89e-7d34e137cf5c",
+      "sha256": "4d057300bc41168703e934ccea293655882bc9e91fb2b351fc47b8d371e4acb2",
+      "started_utc": "2026-12-31T19:42:10.334377+00:00",
+      "url": "https://api.gdc.cancer.gov/data/2cb827d4-afe5-4297-b89e-7d34e137cf5c"
+    },
+    "32003e0b-bc9f-42fd-884f-5cad914d0d8f.star.tsv": {
+      "bytes": 4239261,
+      "finished_utc": "2026-12-31T19:42:13.087382+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/32003e0b-bc9f-42fd-884f-5cad914d0d8f",
+      "sha256": "a74ac9cf0c9fed86e9fdd0f75b7b548a6341f993c2ee1124b816bffeda53986e",
+      "started_utc": "2026-12-31T19:42:11.683454+00:00",
+      "url": "https://api.gdc.cancer.gov/data/32003e0b-bc9f-42fd-884f-5cad914d0d8f"
+    },
+    "3239332f-b9fc-4ca2-afd5-b927783c8e8d.star.tsv": {
+      "bytes": 4225450,
+      "finished_utc": "2026-12-31T19:42:14.795874+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/3239332f-b9fc-4ca2-afd5-b927783c8e8d",
+      "sha256": "47b42261e8ff1abbbc5a11d0c31b97389d83e46448ee033ce5cac75d55c603c7",
+      "started_utc": "2026-12-31T19:42:13.104228+00:00",
+      "url": "https://api.gdc.cancer.gov/data/3239332f-b9fc-4ca2-afd5-b927783c8e8d"
+    },
+    "37c784f6-ee73-4160-8b34-1c632e44778e.star.tsv": {
+      "bytes": 4232258,
+      "finished_utc": "2026-12-31T19:42:16.467698+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/37c784f6-ee73-4160-8b34-1c632e44778e",
+      "sha256": "e231a46de2f61af6ac3fba7182af9935431b1557138144e3cecdb8e75445f538",
+      "started_utc": "2026-12-31T19:42:14.810792+00:00",
+      "url": "https://api.gdc.cancer.gov/data/37c784f6-ee73-4160-8b34-1c632e44778e"
+    },
+    "38ece5bc-8c6a-4ffa-abed-be57c44e675f.star.tsv": {
+      "bytes": 4235046,
+      "finished_utc": "2026-12-31T19:42:17.965355+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/38ece5bc-8c6a-4ffa-abed-be57c44e675f",
+      "sha256": "935a53390b4ec1c11229881203089bb7103901e451acfb49a65fc4a162858577",
+      "started_utc": "2026-12-31T19:42:16.486098+00:00",
+      "url": "https://api.gdc.cancer.gov/data/38ece5bc-8c6a-4ffa-abed-be57c44e675f"
+    },
+    "38f96ad1-2bb9-42ff-8a32-342e40068d87.star.tsv": {
+      "bytes": 4248226,
+      "finished_utc": "2026-12-31T19:42:19.501541+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/38f96ad1-2bb9-42ff-8a32-342e40068d87",
+      "sha256": "c363b1f9ba848823b1199fb15567f13ea6f9c328a3d3600aaef46befd448291c",
+      "started_utc": "2026-12-31T19:42:17.982477+00:00",
+      "url": "https://api.gdc.cancer.gov/data/38f96ad1-2bb9-42ff-8a32-342e40068d87"
+    },
+    "3ba2dc63-70bb-4af8-8198-66502580719b.star.tsv": {
+      "bytes": 4225709,
+      "finished_utc": "2026-12-31T19:42:21.330609+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/3ba2dc63-70bb-4af8-8198-66502580719b",
+      "sha256": "c98294734de721f6b4677fc37d0f070498a4f0fe5b7fbd505cef99d7daf256fb",
+      "started_utc": "2026-12-31T19:42:19.519146+00:00",
+      "url": "https://api.gdc.cancer.gov/data/3ba2dc63-70bb-4af8-8198-66502580719b"
+    },
+    "407db5e6-7eb0-47bb-8289-9e67fdbd1cd7.star.tsv": {
+      "bytes": 4228790,
+      "finished_utc": "2026-12-31T19:42:24.605442+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/407db5e6-7eb0-47bb-8289-9e67fdbd1cd7",
+      "sha256": "672c1727fec2a67328f52586b1fe3e3eb730a26adf13ceaf948925bd099351da",
+      "started_utc": "2026-12-31T19:42:21.347650+00:00",
+      "url": "https://api.gdc.cancer.gov/data/407db5e6-7eb0-47bb-8289-9e67fdbd1cd7"
+    },
+    "40bd3806-a9d8-479a-bdcc-767d4462e573.star.tsv": {
+      "bytes": 4202630,
+      "finished_utc": "2026-12-31T19:42:26.151931+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/40bd3806-a9d8-479a-bdcc-767d4462e573",
+      "sha256": "4e37661e247f35c865f69df96a920e34850fd853f5514d0a8743dfd80a4d5bc1",
+      "started_utc": "2026-12-31T19:42:24.623335+00:00",
+      "url": "https://api.gdc.cancer.gov/data/40bd3806-a9d8-479a-bdcc-767d4462e573"
+    },
+    "421b2f47-0eb4-4007-93be-64781bb174b3.star.tsv": {
+      "bytes": 4265900,
+      "finished_utc": "2026-12-31T19:42:27.694304+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/421b2f47-0eb4-4007-93be-64781bb174b3",
+      "sha256": "5aa85279282e75a9337e334aed12090a578f63aa4633a384967742dc4d52ddb3",
+      "started_utc": "2026-12-31T19:42:26.169151+00:00",
+      "url": "https://api.gdc.cancer.gov/data/421b2f47-0eb4-4007-93be-64781bb174b3"
+    },
+    "43eaca7d-6149-4175-a497-b995669db9c0.star.tsv": {
+      "bytes": 4220127,
+      "finished_utc": "2026-12-31T19:42:29.060552+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/43eaca7d-6149-4175-a497-b995669db9c0",
+      "sha256": "95281c72717a5f31ec2a18e83642eff923a648e3254eb6b4b45ea9667e3d4240",
+      "started_utc": "2026-12-31T19:42:27.711657+00:00",
+      "url": "https://api.gdc.cancer.gov/data/43eaca7d-6149-4175-a497-b995669db9c0"
+    },
+    "44231df9-fe3d-4c6a-9237-eb81e07e070f.star.tsv": {
+      "bytes": 4222575,
+      "finished_utc": "2026-12-31T19:42:30.401071+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/44231df9-fe3d-4c6a-9237-eb81e07e070f",
+      "sha256": "e0c97aabd488a3934a5eb146594d59f4b1cf74648203418bd0782fabda91ee8d",
+      "started_utc": "2026-12-31T19:42:29.073185+00:00",
+      "url": "https://api.gdc.cancer.gov/data/44231df9-fe3d-4c6a-9237-eb81e07e070f"
+    },
+    "4a377464-7ed2-4cb0-920d-d02a8c823d59.star.tsv": {
+      "bytes": 4238536,
+      "finished_utc": "2026-12-31T19:42:31.983272+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/4a377464-7ed2-4cb0-920d-d02a8c823d59",
+      "sha256": "c2970974558bb056215bbcc4dd7dd35405070f9b3f6c0760033d21acafb02668",
+      "started_utc": "2026-12-31T19:42:30.413434+00:00",
+      "url": "https://api.gdc.cancer.gov/data/4a377464-7ed2-4cb0-920d-d02a8c823d59"
+    },
+    "4db80e14-173c-44f9-b4d4-e8c573baef25.star.tsv": {
+      "bytes": 4208173,
+      "finished_utc": "2026-12-31T19:42:34.532672+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/4db80e14-173c-44f9-b4d4-e8c573baef25?related_files=false",
+      "sha256": "c4018893f6e5482a5d02e5d01f4381abd65fcf44cb616dbf6f93c1b296797486",
+      "started_utc": "2026-12-31T19:42:33.148681+00:00",
+      "url": "https://api.gdc.cancer.gov/data/4db80e14-173c-44f9-b4d4-e8c573baef25?related_files=false"
+    },
+    "4f7bd7b3-aeed-48e0-bfd9-a895efae911a.star.tsv": {
+      "bytes": 4226969,
+      "finished_utc": "2026-12-31T19:42:36.175266+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/4f7bd7b3-aeed-48e0-bfd9-a895efae911a",
+      "sha256": "e177f37dc58fc864ceb7dc0857813b4fd3731fd35950974802c9dcd42bb1705b",
+      "started_utc": "2026-12-31T19:42:34.547963+00:00",
+      "url": "https://api.gdc.cancer.gov/data/4f7bd7b3-aeed-48e0-bfd9-a895efae911a"
+    },
+    "4fcc8046-77b7-4047-95a1-9c0b9dce4f31.star.tsv": {
+      "bytes": 4250824,
+      "finished_utc": "2026-12-31T19:42:38.070506+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/4fcc8046-77b7-4047-95a1-9c0b9dce4f31",
+      "sha256": "2181dbf035a08ab8d8284b28dd74487af03c989c16c45dc1f5c42775dc23b58c",
+      "started_utc": "2026-12-31T19:42:36.187238+00:00",
+      "url": "https://api.gdc.cancer.gov/data/4fcc8046-77b7-4047-95a1-9c0b9dce4f31"
+    },
+    "50f16a04-af1c-4035-a567-3f95b723f6d8.star.tsv": {
+      "bytes": 4214981,
+      "finished_utc": "2026-12-31T19:45:29.037351+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/50f16a04-af1c-4035-a567-3f95b723f6d8",
+      "sha256": "aa3d0ee82e644ae4cedf0a8963683b65e9b1ed48c13498b5263bbc47214ada5e",
+      "started_utc": "2026-12-31T19:45:27.223364+00:00",
+      "url": "https://api.gdc.cancer.gov/data/50f16a04-af1c-4035-a567-3f95b723f6d8"
+    },
+    "519aff8f-7e7a-41d0-ab3b-0ade22ebc5eb.star.tsv": {
+      "bytes": 4227095,
+      "finished_utc": "2026-12-31T19:42:41.978827+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/519aff8f-7e7a-41d0-ab3b-0ade22ebc5eb",
+      "sha256": "2b98ebb6fbc5f8bd46c077bd52f32abe90ab2c247e1531739e0cc3e3ad8db4f8",
+      "started_utc": "2026-12-31T19:42:40.418876+00:00",
+      "url": "https://api.gdc.cancer.gov/data/519aff8f-7e7a-41d0-ab3b-0ade22ebc5eb"
+    },
+    "53ae27a6-430d-44dc-8e23-9e1001efd0d6.star.tsv": {
+      "bytes": 4232764,
+      "finished_utc": "2026-12-31T19:42:43.419465+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/53ae27a6-430d-44dc-8e23-9e1001efd0d6",
+      "sha256": "b87d951f802b3e1930666724b10c7cd39392d687d2094082c5afc7a160cf2fef",
+      "started_utc": "2026-12-31T19:42:41.996993+00:00",
+      "url": "https://api.gdc.cancer.gov/data/53ae27a6-430d-44dc-8e23-9e1001efd0d6"
+    },
+    "57a8d3cd-9871-4293-9fd0-d521ba777603.star.tsv": {
+      "bytes": 4232481,
+      "finished_utc": "2026-12-31T19:42:46.125887+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/57a8d3cd-9871-4293-9fd0-d521ba777603?related_files=false",
+      "sha256": "7c8c8a2e855ef9b3168ae963920794e815a04784b28e9f67232c042d5d52f65a",
+      "started_utc": "2026-12-31T19:42:44.597173+00:00",
+      "url": "https://api.gdc.cancer.gov/data/57a8d3cd-9871-4293-9fd0-d521ba777603?related_files=false"
+    },
+    "57b352ce-c74f-4a32-8c91-f39290cbdb67.star.tsv": {
+      "bytes": 4256564,
+      "finished_utc": "2026-12-31T19:42:48.805144+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/57b352ce-c74f-4a32-8c91-f39290cbdb67",
+      "sha256": "b4978847335fc0eb720a25dd48f659a3fcbb7ecafde140ee28a9e84de09f5a92",
+      "started_utc": "2026-12-31T19:42:46.139618+00:00",
+      "url": "https://api.gdc.cancer.gov/data/57b352ce-c74f-4a32-8c91-f39290cbdb67"
+    },
+    "5b9e305c-8b41-4ac7-84a7-9af14c4a41ea.star.tsv": {
+      "bytes": 4218923,
+      "finished_utc": "2026-12-31T19:45:34.309415+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea",
+      "sha256": "387d0364f45a9a01a66a65c588a94a4a0b8227fa941acfe265153ac8500e55c4",
+      "started_utc": "2026-12-31T19:45:31.655577+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea"
+    },
+    "5de1c979-62a2-473c-96a2-c367096cfdeb.star.tsv": {
+      "bytes": 4222360,
+      "finished_utc": "2026-12-31T19:42:54.121328+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/5de1c979-62a2-473c-96a2-c367096cfdeb?related_files=false",
+      "sha256": "d29b38ecf0a69a740df3962c12c8f46a2849fbd6707ec835cf4d418d9774186a",
+      "started_utc": "2026-12-31T19:42:52.505627+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5de1c979-62a2-473c-96a2-c367096cfdeb?related_files=false"
+    },
+    "600df3cf-c08c-4292-8334-df2ed1911d43.star.tsv": {
+      "bytes": 4203955,
+      "finished_utc": "2026-12-31T19:42:57.184505+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/600df3cf-c08c-4292-8334-df2ed1911d43?related_files=false",
+      "sha256": "59f8d2570c736ac53a253962e84b4b9c75fdfd3171eaafb3344f73cb1f536c1e",
+      "started_utc": "2026-12-31T19:42:55.364336+00:00",
+      "url": "https://api.gdc.cancer.gov/data/600df3cf-c08c-4292-8334-df2ed1911d43?related_files=false"
+    },
+    "66222861-5074-4abf-b58c-d380593f8ba4.star.tsv": {
+      "bytes": 4216587,
+      "finished_utc": "2026-12-31T19:43:00.194891+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/66222861-5074-4abf-b58c-d380593f8ba4?related_files=false",
+      "sha256": "7d7747bac2d9c511676a712fa130e30b49b8a534295d1635d37abe20d5c7547d",
+      "started_utc": "2026-12-31T19:42:58.548396+00:00",
+      "url": "https://api.gdc.cancer.gov/data/66222861-5074-4abf-b58c-d380593f8ba4?related_files=false"
+    },
+    "6c1b177c-d0db-4b24-b96a-d149e4808cee.star.tsv": {
+      "bytes": 4220414,
+      "finished_utc": "2026-12-31T19:43:03.362262+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/6c1b177c-d0db-4b24-b96a-d149e4808cee?related_files=false",
+      "sha256": "db79424901951dfa868183b8857f7d467215a65f01125a2f0fb4366dcb516bea",
+      "started_utc": "2026-12-31T19:43:01.415952+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6c1b177c-d0db-4b24-b96a-d149e4808cee?related_files=false"
+    },
+    "6f283450-ecd1-46c8-8e2d-7b6955d2d09a.star.tsv": {
+      "bytes": 4239952,
+      "finished_utc": "2026-12-31T19:45:37.238284+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/6f283450-ecd1-46c8-8e2d-7b6955d2d09a",
+      "sha256": "2984d3924cdd3d748bbb0f627e7a47214d7280a5ff31e94ef508113472730e0a",
+      "started_utc": "2026-12-31T19:45:35.644204+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6f283450-ecd1-46c8-8e2d-7b6955d2d09a"
+    },
+    "73b39435-0e10-4d02-a11d-b8ee71d71641.star.tsv": {
+      "bytes": 4239793,
+      "finished_utc": "2026-12-31T19:43:08.816818+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/73b39435-0e10-4d02-a11d-b8ee71d71641?related_files=false",
+      "sha256": "32b297158ed3af6a98a79bea8bb63f9c1b52a2ef9ef6b31ac0e455ef7c87873d",
+      "started_utc": "2026-12-31T19:43:07.047402+00:00",
+      "url": "https://api.gdc.cancer.gov/data/73b39435-0e10-4d02-a11d-b8ee71d71641?related_files=false"
+    },
+    "74bff5ba-61d4-47ee-be3b-f5f8d7ba2a9c.star.tsv": {
+      "bytes": 4229878,
+      "finished_utc": "2026-12-31T19:43:11.661001+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/74bff5ba-61d4-47ee-be3b-f5f8d7ba2a9c?related_files=false",
+      "sha256": "2947dab408073a07aaa2291168d2a52f0efcf861cee570ef76a352491dfdf752",
+      "started_utc": "2026-12-31T19:43:10.078578+00:00",
+      "url": "https://api.gdc.cancer.gov/data/74bff5ba-61d4-47ee-be3b-f5f8d7ba2a9c?related_files=false"
+    },
+    "7a2627aa-9b20-43b2-b976-e369b62e5177.star.tsv": {
+      "bytes": 4254011,
+      "finished_utc": "2026-12-31T19:43:13.193338+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/7a2627aa-9b20-43b2-b976-e369b62e5177",
+      "sha256": "ce726bc90999d51398d7bd816a29f941b4e2806ce0cc47f4904d72790d5caead",
+      "started_utc": "2026-12-31T19:43:11.678983+00:00",
+      "url": "https://api.gdc.cancer.gov/data/7a2627aa-9b20-43b2-b976-e369b62e5177"
+    },
+    "7e3c72b0-dad9-458d-94df-eb793d7b8512.star.tsv": {
+      "bytes": 4230061,
+      "finished_utc": "2026-12-31T19:43:14.501271+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/7e3c72b0-dad9-458d-94df-eb793d7b8512",
+      "sha256": "cdf44734426f83a8adc91e126807447ad7b1905281263b9afacd85fd8f8fd462",
+      "started_utc": "2026-12-31T19:43:13.206296+00:00",
+      "url": "https://api.gdc.cancer.gov/data/7e3c72b0-dad9-458d-94df-eb793d7b8512"
+    },
+    "7ea069b1-0d61-425a-802a-9dd1e1d64114.star.tsv": {
+      "bytes": 4237126,
+      "finished_utc": "2026-12-31T19:43:16.024364+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/7ea069b1-0d61-425a-802a-9dd1e1d64114",
+      "sha256": "7ed11acc6fe70b2256b09447926ada2c0a865191337d6c80d520fe6861ce2dc9",
+      "started_utc": "2026-12-31T19:43:14.513550+00:00",
+      "url": "https://api.gdc.cancer.gov/data/7ea069b1-0d61-425a-802a-9dd1e1d64114"
+    },
+    "812128e8-ad90-4712-bbbc-7596f003a0b0.star.tsv": {
+      "bytes": 4229409,
+      "finished_utc": "2026-12-31T19:43:18.643378+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/812128e8-ad90-4712-bbbc-7596f003a0b0?related_files=false",
+      "sha256": "1b41a41442f2c21d2b3f3550ba3a6a1eb33f9bb5f96d5cc9d77544b8891dba0f",
+      "started_utc": "2026-12-31T19:43:17.168536+00:00",
+      "url": "https://api.gdc.cancer.gov/data/812128e8-ad90-4712-bbbc-7596f003a0b0?related_files=false"
+    },
+    "815a87b5-692e-4ac2-861e-308ea702e631.star.tsv": {
+      "bytes": 4245950,
+      "finished_utc": "2026-12-31T19:43:20.081235+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/815a87b5-692e-4ac2-861e-308ea702e631",
+      "sha256": "cc71c18f58163a80973ff7e25725f80422406feaad3c576acabcee1f8ec9335f",
+      "started_utc": "2026-12-31T19:43:18.661219+00:00",
+      "url": "https://api.gdc.cancer.gov/data/815a87b5-692e-4ac2-861e-308ea702e631"
+    },
+    "85932a8c-b090-495d-afe7-d263e6312d25.star.tsv": {
+      "bytes": 4231386,
+      "finished_utc": "2026-12-31T19:43:22.933131+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/85932a8c-b090-495d-afe7-d263e6312d25?related_files=false",
+      "sha256": "7aeeabfa156a9cfba34b5660ff0f245a94bd9dedd512a3076540ea969953a1ed",
+      "started_utc": "2026-12-31T19:43:21.230732+00:00",
+      "url": "https://api.gdc.cancer.gov/data/85932a8c-b090-495d-afe7-d263e6312d25?related_files=false"
+    },
+    "8736a73f-e882-45b4-80aa-639e9859d3f6.star.tsv": {
+      "bytes": 4245515,
+      "finished_utc": "2026-12-31T19:43:25.555882+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/8736a73f-e882-45b4-80aa-639e9859d3f6?related_files=false",
+      "sha256": "713a2badc01fc593c6f8a469ea61ca4ae34ea7afbd80128d69cf67dc580edab3",
+      "started_utc": "2026-12-31T19:43:24.200495+00:00",
+      "url": "https://api.gdc.cancer.gov/data/8736a73f-e882-45b4-80aa-639e9859d3f6?related_files=false"
+    },
+    "8de6d0ef-6402-4267-940c-226236745e3a.star.tsv": {
+      "bytes": 4217841,
+      "finished_utc": "2026-12-31T19:43:27.063379+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/8de6d0ef-6402-4267-940c-226236745e3a",
+      "sha256": "3baa35ec2230b253af3969e3bc6f6e151b68da25a48b90f51fd8bb005dc9afae",
+      "started_utc": "2026-12-31T19:43:25.568268+00:00",
+      "url": "https://api.gdc.cancer.gov/data/8de6d0ef-6402-4267-940c-226236745e3a"
+    },
+    "90a0c1d8-54f1-4208-bbdc-8dccc201f804.star.tsv": {
+      "bytes": 4228512,
+      "finished_utc": "2026-12-31T19:43:28.666771+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/90a0c1d8-54f1-4208-bbdc-8dccc201f804",
+      "sha256": "5ad09dd84a7044392b63149b9cc128299383862cbd513e2a52e4e41119339a9f",
+      "started_utc": "2026-12-31T19:43:27.075702+00:00",
+      "url": "https://api.gdc.cancer.gov/data/90a0c1d8-54f1-4208-bbdc-8dccc201f804"
+    },
+    "95898e52-b56f-4914-a0fa-19f5dffeadd7.star.tsv": {
+      "bytes": 4245657,
+      "finished_utc": "2026-12-31T19:43:30.252501+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/95898e52-b56f-4914-a0fa-19f5dffeadd7",
+      "sha256": "c3f2d68e13d6fae406af60ff5ffe9cd44f485593d087d1477590907bde049c72",
+      "started_utc": "2026-12-31T19:43:28.679343+00:00",
+      "url": "https://api.gdc.cancer.gov/data/95898e52-b56f-4914-a0fa-19f5dffeadd7"
+    },
+    "9be37496-ac2d-4c3c-9b77-82adbc884588.star.tsv": {
+      "bytes": 4240708,
+      "finished_utc": "2026-12-31T19:43:31.921206+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/9be37496-ac2d-4c3c-9b77-82adbc884588",
+      "sha256": "f543f23353b7fbed5ae977d6a47caa56433b8db7ef4600597453f43a455d668a",
+      "started_utc": "2026-12-31T19:43:30.265190+00:00",
+      "url": "https://api.gdc.cancer.gov/data/9be37496-ac2d-4c3c-9b77-82adbc884588"
+    },
+    "9ef24bb6-df1c-47b8-bd84-c83fc4807dab.star.tsv": {
+      "bytes": 4244685,
+      "finished_utc": "2026-12-31T19:43:33.649350+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/9ef24bb6-df1c-47b8-bd84-c83fc4807dab",
+      "sha256": "c28599cb09bdf8382a2418aab17115cbb070ebc664d2f6f66f55ca6bcd394764",
+      "started_utc": "2026-12-31T19:43:31.933661+00:00",
+      "url": "https://api.gdc.cancer.gov/data/9ef24bb6-df1c-47b8-bd84-c83fc4807dab"
+    },
+    "9ff877cb-eabd-4748-a445-66fe5d95fe93.star.tsv": {
+      "bytes": 4227269,
+      "finished_utc": "2026-12-31T19:43:35.094936+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/9ff877cb-eabd-4748-a445-66fe5d95fe93",
+      "sha256": "0815da76fa4d5bdec5f66db2ebaef00a7acc17898319800073420e4a2f7b0a18",
+      "started_utc": "2026-12-31T19:43:33.661581+00:00",
+      "url": "https://api.gdc.cancer.gov/data/9ff877cb-eabd-4748-a445-66fe5d95fe93"
+    },
+    "GPL10295_family.soft.gz": {
+      "bytes": 319827294,
+      "finished_utc": "2026-12-31T19:39:45.300371+00:00",
+      "http_code": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10295/soft/GPL10295_family.soft.gz",
+      "sha256": "37085d889a026e297fce705481c637e41c8a951bb073bf2cc6d5b1c1a0f6851c",
+      "started_utc": "2026-12-31T19:39:34.211618+00:00",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10295/soft/GPL10295_family.soft.gz"
+    },
+    "GSE21257_series_matrix.txt.gz": {
+      "bytes": 14296659,
+      "finished_utc": "2026-12-31T19:39:34.059147+00:00",
+      "http_code": 200,
+      "resolved_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21257/matrix/GSE21257_series_matrix.txt.gz",
+      "sha256": "4ec968afb5ccbeb34ba56787723647d96a0375e82935b1ea696496a6213e8e18",
+      "started_utc": "2026-12-31T19:39:33.074274+00:00",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE21nnn/GSE21257/matrix/GSE21257_series_matrix.txt.gz"
+    },
+    "TARGET-OS.cases.json": {
+      "bytes": 1109451,
+      "finished_utc": "2026-12-31T19:40:15.673487+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%5D%7D&format=JSON&size=1000&expand=demographic%2Cdiagnoses%2Csamples",
+      "sha256": "07278a99291d2965bf37548bc7f1ca2a1d2292ca0f39be55fd43ca1ae5b31fbb",
+      "started_utc": "2026-12-31T19:40:13.991123+00:00",
+      "url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%5D%7D&format=JSON&size=1000&expand=demographic%2Cdiagnoses%2Csamples"
+    },
+    "TARGET-OS.clinical_files.json": {
+      "bytes": 68245,
+      "finished_utc": "2026-12-31T19:40:16.522917+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Clinical%20Supplement%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=file_id%2Cfile_name%2Cmd5sum%2Cfile_size%2Cdata_type%2Caccess%2Canalysis.workflow_type%2Cassociated_entities.entity_submitter_id%2Ccases.submitter_id%2Ccases.samples.submitter_id%2Ccases.samples.sample_type%2Ccases.samples.tissue_type",
+      "sha256": "e43033899550ec25492a9fd6aecb1a32bf02dfd9050962e88b611d096edf9a44",
+      "started_utc": "2026-12-31T19:40:16.069229+00:00",
+      "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Clinical%20Supplement%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=file_id%2Cfile_name%2Cmd5sum%2Cfile_size%2Cdata_type%2Caccess%2Canalysis.workflow_type%2Cassociated_entities.entity_submitter_id%2Ccases.submitter_id%2Ccases.samples.submitter_id%2Ccases.samples.sample_type%2Ccases.samples.tissue_type"
+    },
+    "TARGET-OS.expression_files.json": {
+      "bytes": 53818,
+      "finished_utc": "2026-12-31T19:40:16.065184+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene%20Expression%20Quantification%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=file_id%2Cfile_name%2Cmd5sum%2Cfile_size%2Cdata_type%2Caccess%2Canalysis.workflow_type%2Cassociated_entities.entity_submitter_id%2Ccases.submitter_id%2Ccases.samples.submitter_id%2Ccases.samples.sample_type%2Ccases.samples.tissue_type",
+      "sha256": "f712b12ef272396a44dc86611f983349a7e5bec8146c016f020d94309e4b1931",
+      "started_utc": "2026-12-31T19:40:15.687137+00:00",
+      "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22cases.project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%2C%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22data_type%22%2C%22value%22%3A%5B%22Gene%20Expression%20Quantification%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=file_id%2Cfile_name%2Cmd5sum%2Cfile_size%2Cdata_type%2Caccess%2Canalysis.workflow_type%2Cassociated_entities.entity_submitter_id%2Ccases.submitter_id%2Ccases.samples.submitter_id%2Ccases.samples.sample_type%2Ccases.samples.tissue_type"
+    },
+    "TARGET-OS.follow_ups.json": {
+      "bytes": 56171,
+      "finished_utc": "2026-12-31T19:45:23.448616+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=submitter_id%2Cfollow_ups.days_to_follow_up",
+      "sha256": "8a08e17ab331f6ceba41b51dbff12467e3abc301ef608161f01dd9f39e82f002",
+      "started_utc": "2026-12-31T19:45:22.793750+00:00",
+      "url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22%3A%22and%22%2C%22content%22%3A%5B%7B%22op%22%3A%22in%22%2C%22content%22%3A%7B%22field%22%3A%22project.project_id%22%2C%22value%22%3A%5B%22TARGET-OS%22%5D%7D%7D%5D%7D&format=JSON&size=1000&fields=submitter_id%2Cfollow_ups.days_to_follow_up"
+    },
+    "TARGET_OS_CDE_20230329.xlsx": {
+      "bytes": 15174,
+      "finished_utc": "2026-12-31T19:40:59.507355+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/451feed4-066b-4a8b-8018-ac66288b8e12",
+      "sha256": "060ce7ecfaa9f21c2468a7ceb65f03656694fa70f9b65793de571df10f1a0bd2",
+      "started_utc": "2026-12-31T19:40:58.477718+00:00",
+      "url": "https://api.gdc.cancer.gov/data/451feed4-066b-4a8b-8018-ac66288b8e12"
+    },
+    "TARGET_OS_ClinicalData_Discovery_20230709.xlsx": {
+      "bytes": 23429,
+      "finished_utc": "2026-12-31T19:41:00.189476+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/0bbb355b-da04-474a-a4f8-cacac10af5ee",
+      "sha256": "dad44fabfd3fff5bb3cec67c01984390e6d7258e3e183136816f75930521f2a9",
+      "started_utc": "2026-12-31T19:40:59.508831+00:00",
+      "url": "https://api.gdc.cancer.gov/data/0bbb355b-da04-474a-a4f8-cacac10af5ee"
+    },
+    "TARGET_OS_ClinicalData_Validation_20230329.xlsx": {
+      "bytes": 42448,
+      "finished_utc": "2026-12-31T19:45:24.808734+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/7a862330-297a-466c-bca5-6c4318c286e6",
+      "sha256": "6b7eb414be4bf3fd7c6f02556b4aed4258963da37816f73273b70437a3995113",
+      "started_utc": "2026-12-31T19:45:23.451061+00:00",
+      "url": "https://api.gdc.cancer.gov/data/7a862330-297a-466c-bca5-6c4318c286e6"
+    },
+    "a051b3c5-0eba-4227-8430-34e3cdfc067b.star.tsv": {
+      "bytes": 4239559,
+      "finished_utc": "2026-12-31T19:43:36.684443+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a051b3c5-0eba-4227-8430-34e3cdfc067b",
+      "sha256": "113388ca460d5b5b59b9c32f9fb2f7a5bb24c45112c76cde16c0bb992b2f849d",
+      "started_utc": "2026-12-31T19:43:35.113128+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a051b3c5-0eba-4227-8430-34e3cdfc067b"
+    },
+    "a112aa56-6697-4a14-985a-9e94d58d8afe.star.tsv": {
+      "bytes": 4216291,
+      "finished_utc": "2026-12-31T19:45:41.668253+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a112aa56-6697-4a14-985a-9e94d58d8afe",
+      "sha256": "1365a4fbac4d85cb69e98872daaaf3927fffa11c4bbacf9fe96c81e302c21fcc",
+      "started_utc": "2026-12-31T19:45:38.765947+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a112aa56-6697-4a14-985a-9e94d58d8afe"
+    },
+    "a2fc1e4f-34d8-46bb-9d7d-772bdf93607d.star.tsv": {
+      "bytes": 4233903,
+      "finished_utc": "2026-12-31T19:43:41.621479+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a2fc1e4f-34d8-46bb-9d7d-772bdf93607d?related_files=false",
+      "sha256": "e9f9d2ea4af6e019b3ba9b8044c902040458c28d9b1350c41e479e94c6053099",
+      "started_utc": "2026-12-31T19:43:40.243762+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a2fc1e4f-34d8-46bb-9d7d-772bdf93607d?related_files=false"
+    },
+    "a3b9d9f7-d5bb-4454-8e0d-a46f6cc9f798.star.tsv": {
+      "bytes": 4234370,
+      "finished_utc": "2026-12-31T19:43:44.418758+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a3b9d9f7-d5bb-4454-8e0d-a46f6cc9f798",
+      "sha256": "57c54592d2f07f410b85ba663673d908a56b488fb373785b39579b05f7d0b2ef",
+      "started_utc": "2026-12-31T19:43:41.638633+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a3b9d9f7-d5bb-4454-8e0d-a46f6cc9f798"
+    },
+    "a85965aa-2f37-40e1-87ae-16f4e28872bc.star.tsv": {
+      "bytes": 4212317,
+      "finished_utc": "2026-12-31T19:43:47.288355+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a85965aa-2f37-40e1-87ae-16f4e28872bc?related_files=false",
+      "sha256": "1c8f856ebec07e814437f4d8c3b4b34edd3d0b090c8bf8d10983ac9c30d5a212",
+      "started_utc": "2026-12-31T19:43:45.756148+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a85965aa-2f37-40e1-87ae-16f4e28872bc?related_files=false"
+    },
+    "a9eefa31-d0a7-4bde-9740-552ef22034b1.star.tsv": {
+      "bytes": 4225759,
+      "finished_utc": "2026-12-31T19:43:48.732679+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/a9eefa31-d0a7-4bde-9740-552ef22034b1",
+      "sha256": "1293f0d2138d53f24067f51246b3303c453642a6ddabb7052aefc6a99c088052",
+      "started_utc": "2026-12-31T19:43:47.305907+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a9eefa31-d0a7-4bde-9740-552ef22034b1"
+    },
+    "abf2e6b9-234d-4738-8d12-9cf0a70e969a.star.tsv": {
+      "bytes": 4202026,
+      "finished_utc": "2026-12-31T19:43:51.677438+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/abf2e6b9-234d-4738-8d12-9cf0a70e969a",
+      "sha256": "8cb7ab40126deb3b4bdaa22231e55472f2bc292d4dc0b73543fd8b54cf6547e4",
+      "started_utc": "2026-12-31T19:43:48.750387+00:00",
+      "url": "https://api.gdc.cancer.gov/data/abf2e6b9-234d-4738-8d12-9cf0a70e969a"
+    },
+    "ac57245d-deb3-4b52-9d83-7960aeaa07af.star.tsv": {
+      "bytes": 4249936,
+      "finished_utc": "2026-12-31T19:43:59.208448+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ac57245d-deb3-4b52-9d83-7960aeaa07af",
+      "sha256": "866447a95dbc67a5b0afb87c72ce40cbc2192dde60b66063aead851a7d8d18a9",
+      "started_utc": "2026-12-31T19:43:51.689954+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ac57245d-deb3-4b52-9d83-7960aeaa07af"
+    },
+    "af4d99de-5cce-4fd6-9b31-9a4d237c4c37.star.tsv": {
+      "bytes": 4214862,
+      "finished_utc": "2026-12-31T19:44:01.056962+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/af4d99de-5cce-4fd6-9b31-9a4d237c4c37",
+      "sha256": "82d745708795ab7733741fa92c499782a24c4f23619459f0a227e0f93cafd99e",
+      "started_utc": "2026-12-31T19:43:59.221978+00:00",
+      "url": "https://api.gdc.cancer.gov/data/af4d99de-5cce-4fd6-9b31-9a4d237c4c37"
+    },
+    "b483ea54-354c-44a8-b128-6978a6b7bb1d.star.tsv": {
+      "bytes": 4224496,
+      "finished_utc": "2026-12-31T19:45:49.181023+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d",
+      "sha256": "a1b50e56d558a7d4cace722db5c05aecd6b40a7b15bb5b55c250ec42e5512062",
+      "started_utc": "2026-12-31T19:45:46.114370+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d"
+    },
+    "b4e6b529-8f26-4ea4-b30c-7a00694baaa9.star.tsv": {
+      "bytes": 4235391,
+      "finished_utc": "2026-12-31T19:44:08.970301+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/b4e6b529-8f26-4ea4-b30c-7a00694baaa9?related_files=false",
+      "sha256": "3ab7017b18939f046973624719a2fa6a3dc578a6a2403b3875685b663224c2d4",
+      "started_utc": "2026-12-31T19:44:04.727960+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b4e6b529-8f26-4ea4-b30c-7a00694baaa9?related_files=false"
+    },
+    "b7a9eb60-1d5a-4f51-9275-48e6b714df1e.star.tsv": {
+      "bytes": 4239474,
+      "finished_utc": "2026-12-31T19:44:12.181297+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/b7a9eb60-1d5a-4f51-9275-48e6b714df1e",
+      "sha256": "8fb5a13556edcae56be1d05740cc942c9c44c79f978b16e077a0da6fea321677",
+      "started_utc": "2026-12-31T19:44:08.987809+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b7a9eb60-1d5a-4f51-9275-48e6b714df1e"
+    },
+    "b82fd2cf-b47d-4203-b341-64ba76854a89.star.tsv": {
+      "bytes": 4230013,
+      "finished_utc": "2026-12-31T19:44:15.295658+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/b82fd2cf-b47d-4203-b341-64ba76854a89",
+      "sha256": "dca69358efc119684cfcb0ca426fe19652b5e6025a361beb19226eb897c3e35e",
+      "started_utc": "2026-12-31T19:44:12.198534+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b82fd2cf-b47d-4203-b341-64ba76854a89"
+    },
+    "b88a3ce0-2059-4afc-8c88-84d8664789fc.star.tsv": {
+      "bytes": 4248888,
+      "finished_utc": "2026-12-31T19:44:19.457758+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/b88a3ce0-2059-4afc-8c88-84d8664789fc?related_files=false",
+      "sha256": "e1e4d62a8e29f713d1f83864d73e0352579f229db8a8ac8dcdac5b710a95a8aa",
+      "started_utc": "2026-12-31T19:44:16.479385+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b88a3ce0-2059-4afc-8c88-84d8664789fc?related_files=false"
+    },
+    "bd3aaa14-2ac1-4ed2-bad3-735a3b9dfaec.star.tsv": {
+      "bytes": 4222311,
+      "finished_utc": "2026-12-31T19:44:22.438328+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/bd3aaa14-2ac1-4ed2-bad3-735a3b9dfaec",
+      "sha256": "90f304bbf65c71ee15b16701497a67bf746cec53eec14dd0bec34c8fdbcb29d8",
+      "started_utc": "2026-12-31T19:44:19.476774+00:00",
+      "url": "https://api.gdc.cancer.gov/data/bd3aaa14-2ac1-4ed2-bad3-735a3b9dfaec"
+    },
+    "bdc8ce5f-c88c-4f03-bfe5-d4ea4f70990b.star.tsv": {
+      "bytes": 4208774,
+      "finished_utc": "2026-12-31T19:44:23.878485+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/bdc8ce5f-c88c-4f03-bfe5-d4ea4f70990b",
+      "sha256": "22f1c873cbe264c1cbd5cc5e15e7ecdfece6fdd3cb4da3611783211b163684c6",
+      "started_utc": "2026-12-31T19:44:22.451312+00:00",
+      "url": "https://api.gdc.cancer.gov/data/bdc8ce5f-c88c-4f03-bfe5-d4ea4f70990b"
+    },
+    "bff3118b-e03c-45dd-b3f3-65124a00cc7d.star.tsv": {
+      "bytes": 4237169,
+      "finished_utc": "2026-12-31T19:44:25.593227+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/bff3118b-e03c-45dd-b3f3-65124a00cc7d",
+      "sha256": "4ac7ce4464601d4a775bf0aa9a72bb0f913fa41169e3177d3e2223e1be4fc298",
+      "started_utc": "2026-12-31T19:44:23.890973+00:00",
+      "url": "https://api.gdc.cancer.gov/data/bff3118b-e03c-45dd-b3f3-65124a00cc7d"
+    },
+    "c3d358b5-ef42-430f-901f-e0eb25711ff9.star.tsv": {
+      "bytes": 4237947,
+      "finished_utc": "2026-12-31T19:45:50.908022+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/c3d358b5-ef42-430f-901f-e0eb25711ff9",
+      "sha256": "4e891b514a53edd395bdbcd933fe251d1d4ae62404a99998a61f277e222a91b2",
+      "started_utc": "2026-12-31T19:45:49.374096+00:00",
+      "url": "https://api.gdc.cancer.gov/data/c3d358b5-ef42-430f-901f-e0eb25711ff9"
+    },
+    "c4941a12-c9ad-4076-be47-14dab749191b.star.tsv": {
+      "bytes": 4239662,
+      "finished_utc": "2026-12-31T19:44:29.423199+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/c4941a12-c9ad-4076-be47-14dab749191b",
+      "sha256": "5a4f6e560315ff2b293fad91ae3c4c28950c9f84ab10cb036587cb408ffcf654",
+      "started_utc": "2026-12-31T19:44:28.043846+00:00",
+      "url": "https://api.gdc.cancer.gov/data/c4941a12-c9ad-4076-be47-14dab749191b"
+    },
+    "cb6ede83-f617-4715-b47e-8fbba8ff329e.star.tsv": {
+      "bytes": 4226484,
+      "finished_utc": "2026-12-31T19:44:32.281059+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/cb6ede83-f617-4715-b47e-8fbba8ff329e",
+      "sha256": "578ffb63a35d260515a5e30f271fff5ff507224f6a2fb6646445b48d40ca3815",
+      "started_utc": "2026-12-31T19:44:29.440281+00:00",
+      "url": "https://api.gdc.cancer.gov/data/cb6ede83-f617-4715-b47e-8fbba8ff329e"
+    },
+    "ce33fb79-5ea2-4bd2-92b5-83f72c757553.star.tsv": {
+      "bytes": 4222355,
+      "finished_utc": "2026-12-31T19:44:33.813020+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ce33fb79-5ea2-4bd2-92b5-83f72c757553",
+      "sha256": "b4546ac205b6a07cbe95879fbe71a7245206336efd006cfedee88ce75b20b4fc",
+      "started_utc": "2026-12-31T19:44:32.293789+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ce33fb79-5ea2-4bd2-92b5-83f72c757553"
+    },
+    "d5f72dfe-9797-4743-94a3-e0430cc0174d.star.tsv": {
+      "bytes": 4211596,
+      "finished_utc": "2026-12-31T19:44:36.803316+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/d5f72dfe-9797-4743-94a3-e0430cc0174d",
+      "sha256": "2e4ae29b271fddff2d36110e1ac661c9912cf3af3f30f329e91c21a32e524a5e",
+      "started_utc": "2026-12-31T19:44:33.830661+00:00",
+      "url": "https://api.gdc.cancer.gov/data/d5f72dfe-9797-4743-94a3-e0430cc0174d"
+    },
+    "d7496709-0a8a-4247-9a05-7438ced2aa40.star.tsv": {
+      "bytes": 4241984,
+      "finished_utc": "2026-12-31T19:44:38.368114+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/d7496709-0a8a-4247-9a05-7438ced2aa40",
+      "sha256": "33ceaf6139a0730006842c35a061d98b7dd6f5035a4eccfd408646e07bf66720",
+      "started_utc": "2026-12-31T19:44:36.821013+00:00",
+      "url": "https://api.gdc.cancer.gov/data/d7496709-0a8a-4247-9a05-7438ced2aa40"
+    },
+    "d8496e42-c19c-4537-8fb1-a9c6080822b0.star.tsv": {
+      "bytes": 4227745,
+      "finished_utc": "2026-12-31T19:44:39.856359+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/d8496e42-c19c-4537-8fb1-a9c6080822b0",
+      "sha256": "5d6b39f782f8a2e3de48b4c9b4250dccb96ef5c5eedaa648933cf574d6c6383d",
+      "started_utc": "2026-12-31T19:44:38.382530+00:00",
+      "url": "https://api.gdc.cancer.gov/data/d8496e42-c19c-4537-8fb1-a9c6080822b0"
+    },
+    "d9e15e89-1508-4dae-9faa-b4fbfc6f47a3.star.tsv": {
+      "bytes": 4287796,
+      "finished_utc": "2026-12-31T19:44:41.320608+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/d9e15e89-1508-4dae-9faa-b4fbfc6f47a3",
+      "sha256": "86eb51f930fb27756a1cd8985d80b80c66785208647be2c4ffc4179931dfb581",
+      "started_utc": "2026-12-31T19:44:39.868984+00:00",
+      "url": "https://api.gdc.cancer.gov/data/d9e15e89-1508-4dae-9faa-b4fbfc6f47a3"
+    },
+    "e4cb93b5-b24d-4218-883d-474e0cc58003.star.tsv": {
+      "bytes": 4233823,
+      "finished_utc": "2026-12-31T19:44:46.623891+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/e4cb93b5-b24d-4218-883d-474e0cc58003",
+      "sha256": "d4155afc5c124e978b569925a1024df13e9a29331f2dee4de75cafea67a9b950",
+      "started_utc": "2026-12-31T19:44:41.336179+00:00",
+      "url": "https://api.gdc.cancer.gov/data/e4cb93b5-b24d-4218-883d-474e0cc58003"
+    },
+    "ec124de3-4984-4c34-8d09-4fd6b14aa129.star.tsv": {
+      "bytes": 4272819,
+      "finished_utc": "2026-12-31T19:44:48.125257+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ec124de3-4984-4c34-8d09-4fd6b14aa129",
+      "sha256": "92899e481aad096b8d2d8e5effb358f6008547185ad0497f43caf0b00870004c",
+      "started_utc": "2026-12-31T19:44:46.636943+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ec124de3-4984-4c34-8d09-4fd6b14aa129"
+    },
+    "ed0642ae-76b3-4d77-a204-d0262f78d928.star.tsv": {
+      "bytes": 4219927,
+      "finished_utc": "2026-12-31T19:44:53.144000+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ed0642ae-76b3-4d77-a204-d0262f78d928?related_files=false",
+      "sha256": "d8ebb582a040b7a5a79d8ce52146c54655b5777dedb4f9d2588858a309cc59b4",
+      "started_utc": "2026-12-31T19:44:49.304277+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ed0642ae-76b3-4d77-a204-d0262f78d928?related_files=false"
+    },
+    "ed09e2a8-9640-4237-8ab5-192563f02c2c.star.tsv": {
+      "bytes": 4229677,
+      "finished_utc": "2026-12-31T19:44:57.543043+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ed09e2a8-9640-4237-8ab5-192563f02c2c?related_files=false",
+      "sha256": "0593477677854ac70616310677491440dbf9158ca2d90058aabbc005c9939e17",
+      "started_utc": "2026-12-31T19:44:54.381795+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ed09e2a8-9640-4237-8ab5-192563f02c2c?related_files=false"
+    },
+    "ee50a382-5d1e-44e5-99e1-e289de2f54e0.star.tsv": {
+      "bytes": 4253092,
+      "finished_utc": "2026-12-31T19:45:54.333095+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/ee50a382-5d1e-44e5-99e1-e289de2f54e0",
+      "sha256": "266daa32ab1a876d6fe93073746c86a4c4077ab143e8bd903d32a3b043437105",
+      "started_utc": "2026-12-31T19:45:51.199838+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ee50a382-5d1e-44e5-99e1-e289de2f54e0"
+    },
+    "eed5ec79-da0a-4dd3-80da-6ec665cb29cb.star.tsv": {
+      "bytes": 4228695,
+      "finished_utc": "2026-12-31T19:45:02.656968+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/eed5ec79-da0a-4dd3-80da-6ec665cb29cb",
+      "sha256": "515ee6f8ebba6e1d86a6105234251d00ce3e06999e81aff22adc56188ddc2ed5",
+      "started_utc": "2026-12-31T19:44:59.897282+00:00",
+      "url": "https://api.gdc.cancer.gov/data/eed5ec79-da0a-4dd3-80da-6ec665cb29cb"
+    },
+    "f3086208-66ed-43e3-9662-84fe51a328e3.star.tsv": {
+      "bytes": 4234367,
+      "finished_utc": "2026-12-31T19:45:05.443329+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/f3086208-66ed-43e3-9662-84fe51a328e3?related_files=false",
+      "sha256": "fd5b94b9d1a25530a12b73e3ecb034a234a356055f1d1fff07fc5ab3bfd2a1f2",
+      "started_utc": "2026-12-31T19:45:03.886659+00:00",
+      "url": "https://api.gdc.cancer.gov/data/f3086208-66ed-43e3-9662-84fe51a328e3?related_files=false"
+    },
+    "f6837949-ce51-4a8d-8832-74468083b1f5.star.tsv": {
+      "bytes": 4239751,
+      "finished_utc": "2026-12-31T19:45:07.224813+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/f6837949-ce51-4a8d-8832-74468083b1f5",
+      "sha256": "52015b96912d2e31f47d431294342ab21bd094eb3ad17a9a48f6d2df26a33020",
+      "started_utc": "2026-12-31T19:45:05.458050+00:00",
+      "url": "https://api.gdc.cancer.gov/data/f6837949-ce51-4a8d-8832-74468083b1f5"
+    },
+    "f9f2204a-d5ea-49ba-a8b7-475187815e93.star.tsv": {
+      "bytes": 4227418,
+      "finished_utc": "2026-12-31T19:45:10.361663+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/f9f2204a-d5ea-49ba-a8b7-475187815e93",
+      "sha256": "5c8f6ba27d1ae7297d3a76c68e6d9e92fa1faeb8f5b3cdef7ec2406cee19e02b",
+      "started_utc": "2026-12-31T19:45:07.239991+00:00",
+      "url": "https://api.gdc.cancer.gov/data/f9f2204a-d5ea-49ba-a8b7-475187815e93"
+    },
+    "fcc6d3f2-5da9-4f4e-9398-48800283f646.star.tsv": {
+      "bytes": 4211236,
+      "finished_utc": "2026-12-31T19:45:13.123579+00:00",
+      "http_code": 200,
+      "resolved_url": "https://api.gdc.cancer.gov/data/fcc6d3f2-5da9-4f4e-9398-48800283f646?related_files=false",
+      "sha256": "069e7eea78d0e7008ad9071f66da737983fe587642e31998b66e8c862001c817",
+      "started_utc": "2026-12-31T19:45:11.514174+00:00",
+      "url": "https://api.gdc.cancer.gov/data/fcc6d3f2-5da9-4f4e-9398-48800283f646?related_files=false"
+    }
+  },
+  "lock_commit": "55c2f396663a4775958309fb1d97ec4212200434",
+  "lock_file_sha256": "9240b0a47065bfdbd879449d380a08943b9085a9ed9f8a995a82a1f817e6d2dc",
+  "lock_sha256": "4ad96baf3ec3ae63400fa148287fae3ca537e3f5b5dd01eb0261ef967da32693",
+  "locked_utc": "2026-12-31T19:38:52.312848+00:00",
+  "python": "3.13.13",
+  "software": {
+    "numpy": "2.4.3",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "torch": "2.14.0"
+  },
+  "source_decoder_sha256": {
+    "results/m6/CLINICAL_SOURCES.md": "56d4af34c3014b0457910728c3d409871542ef45889f04eb9819be2321da26d1",
+    "scripts/m6_fetch.py": "9e4f4172c5d0e6b4596daf8f03fd8f8e469e9323ab5453c9d48f8a562efa7334",
+    "scripts/m6_validate.py": "314d2d477ebc1ad8a578e01c529b6c3aebdb483d9302bfbbb22db25f63f45cd7",
+    "src/smfvi_ft/m6/acquisition.py": "0d519efad2c02403b806f8dd793ed796832ff0de425d60b24ac11dfe9cb08a8a",
+    "src/smfvi_ft/m6/cohorts.py": "340e74b8c5a5c79ca9bbdc6db6120bcda4c0b863cab775bc53937f209f0768cf"
+  },
+  "threads": {
+    "interop": 1,
+    "libomp": 1,
+    "torch": 1
+  },
+  "unsuccessful_requests": [
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:31.453651+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/TARGET-OS.star_tpm.tsv.gz"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:31.761668+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/TARGET-OS.htseq_fpkm.tsv.gz"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:32.022371+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/TARGET-OS.htseq_counts.tsv.gz"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:32.194355+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/TARGET-OS.survival.tsv"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:32.365418+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/TARGET-OS.GDC_phenotype.tsv.gz"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:32.629841+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/gencode.v36.annotation.gtf.gene.probemap"
+    },
+    {
+      "http_code": "403",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:32.813245+00:00",
+      "url": "https://gdc-hub.s3.us-east-1.amazonaws.com/download/gencode.v22.annotation.gene.probeMap"
+    },
+    {
+      "http_code": "404",
+      "reason": "curl exit 22",
+      "started_utc": "2026-12-31T19:39:34.060506+00:00",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10295/annot/GPL10295.annot.gz"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:00.191633+00:00",
+      "url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:03.372218+00:00",
+      "url": "https://api.gdc.cancer.gov/data/08d725aa-814f-438e-ab6e-e040ab3f1791"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:08.750067+00:00",
+      "url": "https://api.gdc.cancer.gov/data/0c35db9e-0344-4313-a11c-23d8fe3b7e92"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:29.598420+00:00",
+      "url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:54.994103+00:00",
+      "url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:41:56.184797+00:00",
+      "url": "https://api.gdc.cancer.gov/data/00411dbf-7487-46ff-b26a-85761719779e?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:01.066976+00:00",
+      "url": "https://api.gdc.cancer.gov/data/182f8932-db9c-43ba-a068-6d88b4893685"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:31.995695+00:00",
+      "url": "https://api.gdc.cancer.gov/data/4db80e14-173c-44f9-b4d4-e8c573baef25"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:38.083174+00:00",
+      "url": "https://api.gdc.cancer.gov/data/50f16a04-af1c-4035-a567-3f95b723f6d8"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:39.223879+00:00",
+      "url": "https://api.gdc.cancer.gov/data/50f16a04-af1c-4035-a567-3f95b723f6d8?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:43.432408+00:00",
+      "url": "https://api.gdc.cancer.gov/data/57a8d3cd-9871-4293-9fd0-d521ba777603"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:48.817253+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:49.964019+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:51.276137+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5de1c979-62a2-473c-96a2-c367096cfdeb"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:54.138503+00:00",
+      "url": "https://api.gdc.cancer.gov/data/600df3cf-c08c-4292-8334-df2ed1911d43"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:42:57.196720+00:00",
+      "url": "https://api.gdc.cancer.gov/data/66222861-5074-4abf-b58c-d380593f8ba4"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:00.207294+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6c1b177c-d0db-4b24-b96a-d149e4808cee"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:03.374546+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6f283450-ecd1-46c8-8e2d-7b6955d2d09a"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:04.514034+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6f283450-ecd1-46c8-8e2d-7b6955d2d09a?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:05.717692+00:00",
+      "url": "https://api.gdc.cancer.gov/data/73b39435-0e10-4d02-a11d-b8ee71d71641"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:08.835235+00:00",
+      "url": "https://api.gdc.cancer.gov/data/74bff5ba-61d4-47ee-be3b-f5f8d7ba2a9c"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:16.036914+00:00",
+      "url": "https://api.gdc.cancer.gov/data/812128e8-ad90-4712-bbbc-7596f003a0b0"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:20.094074+00:00",
+      "url": "https://api.gdc.cancer.gov/data/85932a8c-b090-495d-afe7-d263e6312d25"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:22.945585+00:00",
+      "url": "https://api.gdc.cancer.gov/data/8736a73f-e882-45b4-80aa-639e9859d3f6"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:36.701734+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a112aa56-6697-4a14-985a-9e94d58d8afe"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:37.887348+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a112aa56-6697-4a14-985a-9e94d58d8afe?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:39.100413+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a2fc1e4f-34d8-46bb-9d7d-772bdf93607d"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:43:44.436192+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a85965aa-2f37-40e1-87ae-16f4e28872bc"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:01.073610+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:02.243365+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:03.576944+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b4e6b529-8f26-4ea4-b30c-7a00694baaa9"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:15.313446+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b88a3ce0-2059-4afc-8c88-84d8664789fc"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:25.606013+00:00",
+      "url": "https://api.gdc.cancer.gov/data/c3d358b5-ef42-430f-901f-e0eb25711ff9"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:26.816986+00:00",
+      "url": "https://api.gdc.cancer.gov/data/c3d358b5-ef42-430f-901f-e0eb25711ff9?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:48.154387+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ed0642ae-76b3-4d77-a204-d0262f78d928"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:53.156411+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ed09e2a8-9640-4237-8ab5-192563f02c2c"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:57.555663+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ee50a382-5d1e-44e5-99e1-e289de2f54e0"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:44:58.689214+00:00",
+      "url": "https://api.gdc.cancer.gov/data/ee50a382-5d1e-44e5-99e1-e289de2f54e0?related_files=false"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:02.672334+00:00",
+      "url": "https://api.gdc.cancer.gov/data/f3086208-66ed-43e3-9662-84fe51a328e3"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:10.377961+00:00",
+      "url": "https://api.gdc.cancer.gov/data/fcc6d3f2-5da9-4f4e-9398-48800283f646"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:29.147659+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:30.407943+00:00",
+      "url": "https://api.gdc.cancer.gov/data/5b9e305c-8b41-4ac7-84a7-9af14c4a41ea"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:34.461250+00:00",
+      "url": "https://api.gdc.cancer.gov/data/6f283450-ecd1-46c8-8e2d-7b6955d2d09a"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:37.618446+00:00",
+      "url": "https://api.gdc.cancer.gov/data/a112aa56-6697-4a14-985a-9e94d58d8afe"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:41.903159+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:43.545506+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d"
+    },
+    {
+      "http_code": "000",
+      "reason": "curl exit 56",
+      "started_utc": "2026-12-31T19:45:44.895062+00:00",
+      "url": "https://api.gdc.cancer.gov/data/b483ea54-354c-44a8-b128-6978a6b7bb1d"
+    }
+  ]
+}

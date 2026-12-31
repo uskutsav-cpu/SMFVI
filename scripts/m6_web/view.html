@@ -1,0 +1,159 @@
+<div id="m6-shell" lang="en">
+  <div class="m6-mast">
+    <div>
+      <div class="m6-kicker"><svg viewBox="0 0 30 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="4"/><circle cx="15" cy="6" r="4"/><circle cx="15" cy="18" r="4"/><circle cx="25" cy="12" r="4"/></g></svg> SMFVI-GF &nbsp; / &nbsp; M6 &nbsp; / &nbsp; Figure 9</div>
+      <h2>Osteosarcoma micro-niches</h2>
+      <p>Do expression differences between primary tumors and lung metastases predict survival in independent patients?</p>
+    </div>
+    <div class="m6-endpoint" id="m6-primary"></div>
+  </div>
+  <div class="m6-tabs" role="group" aria-label="Research views">
+    <button type="button" data-m6-view="atlas" aria-pressed="true" aria-controls="m6-atlas">Tissue atlas</button>
+    <button type="button" data-m6-view="outcomes" aria-pressed="false" aria-controls="m6-outcomes">External cohorts</button>
+    <button type="button" data-m6-view="weights" aria-pressed="false" aria-controls="m6-weights">Gene weights</button>
+    <button type="button" data-m6-view="files" aria-pressed="false" aria-controls="m6-files">Figure &amp; data</button>
+  </div>
+  <noscript>Open with JavaScript enabled to browse the measurements offline.</noscript>
+  <div class="m6-pane" id="m6-atlas">
+    <div class="m6-topline">
+      <div>
+        <div class="m6-kicker">GSE293065 · Spatial discovery</div>
+        <h3>Where the six states occur</h3>
+        <p id="m6-cohort-size"></p>
+      </div>
+      <div class="m6-tools">
+        <label>Representation<select id="m6-method"></select></label>
+        <label>Patient<select id="m6-patient"></select></label>
+      </div>
+    </div>
+    <div class="m6-block">
+      <div id="m6-maps" aria-live="polite"></div>
+      <div id="m6-key" role="group" aria-label="Highlight a tissue state"></div>
+      <div class="m6-caption" id="m6-map-note" aria-live="polite"></div>
+    </div>
+    <div class="m6-grid m6-split">
+      <div class="m6-block">
+        <h4>State occupancy by lesion site</h4>
+        <div class="m6-caption">The primary group includes 8 patients and the lung group includes 10. Four patients contributed both sites.</div>
+        <div id="m6-state-table"></div>
+        <div class="m6-caption">Δ shows lung minus primary in percentage points. The maximum statistic accounts for all six states within one representation.</div>
+      </div>
+      <div class="m6-block">
+        <div id="m6-selected-state" aria-live="polite"></div>
+        <div class="m6-caption">These are relative expression patterns in multicellular spots. Each representation defines its own state numbers and markers. Organ context can contribute to the differences.</div>
+      </div>
+    </div>
+    <div class="m6-block">
+      <h4>Six representations on the same tissue</h4>
+      <p>PCA recovered withheld RNA best. SMFVI-GF had the highest site AUC, one correctly ordered pair ahead of PCA. This test left out every section from one patient at a time. It measures tissue source, a separate question from patient prognosis.</p>
+      <div id="m6-compare"></div>
+      <div class="m6-caption">Pearson correlations average genes, runs, sections and then patients. The 95% intervals use 2,000 patient resamples. GF differences use paired sign flips. Site tests use 3,360 label assignments that keep paired patients together.</div>
+      <details><summary>How the spatial comparison works</summary>
+        <p>One RNA assay supplies two disjoint views of 128 and 273 genes. A third panel of 100 genes is excluded from both views and from the training library size. A ridge model predicts detectable held genes in five spatial folds with a 0.10 mm buffer.</p>
+        <p>Official SpaMosaic, MEFISTO, scVI and MISO adapters and the SMFVI-GF field use three runs per section. PCA uses one deterministic projection. All six use the same patch and state rules. A component needs at least seven neighboring spots. Smaller components remain unclassified.</p>
+        <p>The site contrast uses 20 sections from 14 patients. Repeat lung samples from patients 10 and 11 are averaged within patient. Other lesions are projected for description only. PT6 failed the pre-existing spot-count threshold. Two spots with empty libraries were removed.</p>
+      </details>
+      <div id="m6-diagnostics"></div>
+    </div>
+    <div class="m6-block">
+      <h4>How sensitive are the states to graph construction?</h4>
+      <div id="m6-graph"></div>
+      <div class="m6-caption">The earlier implementation treated graph degrees of 10⁻¹² or less as isolated. The canonical engine retains every positive degree. The comparison holds each embedding fixed. ARI measures agreement between state partitions, with 1 for identical partitions. Only the canonical scores entered the external analysis.</div>
+    </div>
+  </div>
+  <div class="m6-pane" id="m6-outcomes" hidden>
+    <div class="m6-topline">
+      <div>
+        <div class="m6-kicker">External validation · Frozen weights</div>
+        <h3>Overall survival and metastasis</h3>
+        <p id="m6-sample"></p>
+      </div>
+      <div class="m6-tools">
+        <label>Cohort<select id="m6-cohort"><option>TARGET-OS</option><option>GSE21257</option></select></label>
+        <label>Score<select id="m6-score"></select></label>
+      </div>
+    </div>
+    <div id="m6-analysis" aria-live="polite"></div>
+    <p id="m6-caveat"></p>
+    <div class="m6-grid m6-clinical">
+      <div class="m6-block">
+        <div class="m6-topline">
+          <h4>Kaplan–Meier survival</h4>
+          <label>Fixed split<select id="m6-split"><option value="median">Median</option><option value="tertile">Tertiles</option></select></label>
+        </div>
+        <div id="m6-km"></div>
+      </div>
+      <div class="m6-block" id="m6-side"></div>
+    </div>
+    <div class="m6-block">
+      <h4>Cox proportional hazards models</h4>
+      <div id="m6-cox"></div>
+      <div class="m6-caption">HR is the hazard ratio per score standard deviation. Each row uses complete cases. Fitted C is apparent Harrell concordance including fitted coefficients. Fixed C always treats a higher score as higher risk. PH tests the proportional hazards assumption for the score.</div>
+    </div>
+    <div class="m6-block">
+      <div class="m6-topline">
+        <h4>All frozen scores</h4>
+        <label>Endpoint<select id="m6-endpoint"></select></label>
+      </div>
+      <div id="m6-compared"></div>
+      <div class="m6-caption">Differences use the same 2,000 patient resamples for every score. For AUC, resampling preserves case and control counts. Intervals are descriptive. The unadjusted SMFVI-GF survival test in TARGET-OS is the sole primary test. Secondary P values use Holm adjustment within each endpoint, cohort and specification.</div>
+    </div>
+    <div class="m6-block">
+      <h4>Expression-matched controls</h4>
+      <div id="m6-null"></div>
+      <div class="m6-caption">Each random set retains the signed coefficients and matches genes by mean expression decile among measured discovery genes. Empirical P uses the absolute Wald statistic or absolute distance from AUC 0.5, with a plus-one correction. These controls test specificity within the panel.</div>
+    </div>
+  </div>
+  <div class="m6-pane" id="m6-weights" hidden>
+    <div class="m6-topline">
+      <div>
+        <div class="m6-kicker">GSE293065 · Signature lock</div>
+        <h3>Which genes contribute to the score?</h3>
+      </div>
+      <label>Frozen score<select id="m6-signature"></select></label>
+    </div>
+    <div class="m6-block">
+      <div id="m6-genes"></div>
+      <div class="m6-caption" id="m6-selection"></div>
+    </div>
+    <div class="m6-block">
+      <h4>Gene coverage in each assay</h4>
+      <div id="m6-assay"></div>
+      <p>Exact symbols only. Gene expression is standardized within each cohort, multiplied by the recorded weights and summed. The final score is standardized once more. Coverage requires at least half the genes in each arm and half the total absolute weight.</p>
+    </div>
+  </div>
+  <div class="m6-pane" id="m6-files" hidden>
+    <div class="m6-topline">
+      <div>
+        <div class="m6-kicker">Offline archive</div>
+        <h3>Figure 9 and source tables</h3>
+      </div>
+      <div class="m6-tools">
+        <button type="button" id="m6-pdf">Download PDF</button>
+        <button type="button" id="m6-svg">Download SVG</button>
+      </div>
+    </div>
+    <div class="m6-grid m6-archive">
+      <div class="m6-block"><img id="m6-figure" alt="Figure 9. Matched tissue, state occupancy, spatial tests, survival and five-year metastasis estimates, and expression-matched controls."></div>
+      <div>
+        <div class="m6-block">
+          <h4>Research files</h4>
+          <p>Each download works offline. The report and estimates are in Markdown. The NPZ files contain the matched gene draws, site permutations and spatial assignments. Clinical results are aggregated.</p>
+          <label>File<select id="m6-filename"></select></label>
+          <button type="button" id="m6-download">Download selected file</button>
+          <div id="m6-file-info" class="m6-caption"></div>
+        </div>
+        <div class="m6-block">
+          <h4>Analysis chronology</h4>
+          <div id="m6-integrity"></div>
+        </div>
+        <div class="m6-block">
+          <h4>Reading the figure</h4>
+          <p>Panel a shows all four primary and lung pairs at one physical scale. Panel b summarizes all primary and lung samples. Panels c and d compare representations. Panel e reports unadjusted hazard ratios with 95% intervals on a log scale.</p>
+          <p>Panels f–h show fixed SMFVI-GF groups and the five-year classification. Panel i compares these continuous-score results with the central 95% of 1,000 matched gene sets. Panel b uses the maximum over six states. The other panels show raw P values. The tables give Holm adjustments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="m6-foot"><span>Retrospective research using public data. These cohort estimates cannot guide individual care.</span><span>SMFVI-GF &nbsp; / &nbsp; M6</span></div>
+</div>
