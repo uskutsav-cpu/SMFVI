@@ -1,0 +1,1824 @@
+{
+  "physical": {
+    "101_12_20_blind_64": {
+      "allowed_sha256": "8c35452478a3940e8bf9c0240b4a44c7b13bd967ca6275748c6882de5607c170",
+      "design_sha256": "307ccdc3ebf580f75dfaba928010ed3621f1b1fa1fdd660b9bea00ff2aa8c30a",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "14c94dd833644adb31c7e1633e96d6d0558b83ac2203f3d5c8149ba5a1cab6ff",
+        "SMFVI_GF": "235df35fa47312b4a39432d3d3b345cceceb3b3860bcd4fc4eb7090c02c863db"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "809e6def9fdc5ee99a808b79cb981ebb9972dde98aa7d1c60fd986d73bac8ce7",
+        "GF_no_graph": "aa3a8fe2ed140af62d8a62f7cdbb18d36d5b63c70a85a10a24ca761d0f1dc0aa",
+        "Mean": "b5d5d16f5a5d34961c1f1fb857c42e78c51169e41ffc7d2fbe7eb049c8e726f8",
+        "Overlap_depth": "ff7f90149a2e64a2bf4182b2cafb41b5223655288682a8551bb1f54d43a58117",
+        "Panel_ridge": "f857ec9e7ae9a808039ad2b5a0e3ecf414d1834831c0ada9b787380b14fc9ab8",
+        "SMFVI_GF": "efedf0133c3d3413ab8af7eedc65f539631ba5999349ff6955b5ab0cd6a57f5c",
+        "Shuffled_source": "041fe23d52c5f75a1fc8cc92ac3e5f6ab1e514b4c6d96ef276739926efa15559"
+      }
+    },
+    "101_12_20_shared_64": {
+      "allowed_sha256": "3247d84edcec5550607bd4698bed6b892596f89842d6ffa10bcd1e67bb154bb4",
+      "design_sha256": "29bf962a77a4003115cde7d65b757eff420576ffd116479b36f81d34dbbd274c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f923608faa235f36cd804507e98af62b9cf7264850e594351b7fd262b6458449",
+        "SMFVI_GF": "492071f78abc3259cad40f2427825181b5f01336a906894c80769a94027dcbfd"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d704c9fef40c189790157364695ba79e0341ea4bcf59f15423c36070304a2621",
+        "GF_no_graph": "f7c738363f79ecef7abd01e9d1034d7bca774395ae342c469739c20dfb2428b2",
+        "Mean": "b5d5d16f5a5d34961c1f1fb857c42e78c51169e41ffc7d2fbe7eb049c8e726f8",
+        "Overlap_depth": "4158977ddbd430c79c794611f4ba91e3378eeef20932b7557547f3c80b5b086f",
+        "Panel_ridge": "fc64a1315ce0d6346210545d7aba21be45db345e1840e6bcc7907990e7368b11",
+        "SMFVI_GF": "29f16257c5c7ee6f3d3f4acc9e590f2f4fccae26fd9a6cc37cc92ffc82051bd1",
+        "Shuffled_source": "a3172a394c1aceda659f503bbd64282cc26c594dc63bcf60231a2eac208db24f"
+      }
+    },
+    "101_12_2_blind_64": {
+      "allowed_sha256": "2ada9517e44f18371607cb132b3b7d04d78e85f9fd56e33951b5d19128c4d505",
+      "design_sha256": "69c83db5998587ca406571087ca9ef1338644e60a7c2ea5500d44a2581335bbb",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53a75be94710d60ed2dbb74241158d27613d50c05cef019702683618b5a95799",
+        "SMFVI_GF": "e11fe1811288d10f74ddbd4682ca7c5733fd4e1181c72de2ca27c248e7426ebb"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c58984ef0fbbbf2eba060967d10075244509dc5bea776a4824b7d4ac64bf4a98",
+        "GF_no_graph": "805328b8915e56d9a181096f201e8128a0f449eaedcf35bd78322d3f1492715b",
+        "Mean": "b5d5d16f5a5d34961c1f1fb857c42e78c51169e41ffc7d2fbe7eb049c8e726f8",
+        "Overlap_depth": "6e28eca68d8dfb15cd020b5e78ea4d60d5a4c7c3bfad0ea8e2a3dcef187327f3",
+        "Panel_ridge": "4b63d8c3b71328da1fbfd6f8f2f099b898490835947c934f47bb16d689236235",
+        "SMFVI_GF": "14016f4da40007faa7f7ecc42ce521e728b43360f73595f9a456b87c0d953d06",
+        "Shuffled_source": "029b576fbcec3620fab9ea6d1a1cd7d40df2544aff349e4fd0b25a2dd9603d0e"
+      }
+    },
+    "101_12_2_shared_64": {
+      "allowed_sha256": "f8e656cca1e233191ca51a7e74f8670cb24068e40be3facec6f4983d16bf5e52",
+      "design_sha256": "463515f9709266b789122d423230832fa76282faaa51ac9a1e3537075e1ab9c9",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "30f54cefc5fa062cb1af2111322ce8217b7b7eb24f3eebe36562e21b4ed4bdc3",
+        "SMFVI_GF": "bd6e6840a1f17ef1ec0b1b948b1c17b3ea3b6a1ae5e39c7d3179e7b3ff0b294f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "117ea63d2bd03e1d76eb67db2135d437b467e033ba856100159d81282ed5e04a",
+        "GF_no_graph": "75354bc8a0f3520252d7284dccd0067855da15a4a1bcc91787dd37a0dc09eaa5",
+        "Mean": "b5d5d16f5a5d34961c1f1fb857c42e78c51169e41ffc7d2fbe7eb049c8e726f8",
+        "Overlap_depth": "144dfcbb37432436ed27bf6872714830daf21488503486e5d79f6895e6a2afa8",
+        "Panel_ridge": "c2b709669870e653de9675f72c9a18e77b0c221b2e20a6825541da0519dd4ba5",
+        "SMFVI_GF": "fcecd6a89a954feaef58c385bbaf60efc10fc754a4de2fcc495e94c03820c91f",
+        "Shuffled_source": "86065eaa08704d36f0e67051b9672d24dbadf3a27e7aaf1df5e933eb06dcf20b"
+      }
+    },
+    "101_16_20_blind_64": {
+      "allowed_sha256": "a8b048826f72d623a22f2fbba2ec6ada02839f0852948c1a423464464f3cb0b7",
+      "design_sha256": "bdd7463f18e7d08ce7b7b833e66a1f571156e1ed8f6616cd871893d004f135f2",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "14c94dd833644adb31c7e1633e96d6d0558b83ac2203f3d5c8149ba5a1cab6ff",
+        "SMFVI_GF": "235df35fa47312b4a39432d3d3b345cceceb3b3860bcd4fc4eb7090c02c863db"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "9dc8e782503200e707438869a4fd95d1413cb9d75e874417546bc22f0113e5a1",
+        "GF_no_graph": "aec532ea3ebecba1723d8a21471159d6d68d7b24d7880c46e77d75cb189e91d8",
+        "Mean": "136ff761dc0c7d155ed0216ea758b502cd5c0c9c3faca8a2573947ce2c47bbb9",
+        "Overlap_depth": "868df8ba13b4f4ae3f203901a512d5a31f953d7aea4ac3fde5d70686c6a48755",
+        "Panel_ridge": "8f1812bce012e84fefc8d38fd1350d0d5cb301c7bece175d039b80070fab24ff",
+        "SMFVI_GF": "cc4f360aeb71019e2a31afdcdd69277c6438e53a7e6a3c6ceb61a80ae662f0e0",
+        "Shuffled_source": "11b0041c8d0e5ddd6f616f0c33111d0aa6bd3c745d7a8f9481378ba37f8e7783"
+      }
+    },
+    "101_16_20_shared_64": {
+      "allowed_sha256": "6398a40b5e1f12d63337e0f01a9b12e4f4301aa004a61b5590a1c95b222231d5",
+      "design_sha256": "73e7bf234a5354465457f5e415e18e9250465c94dbe38e579cf2783dfa578102",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f923608faa235f36cd804507e98af62b9cf7264850e594351b7fd262b6458449",
+        "SMFVI_GF": "492071f78abc3259cad40f2427825181b5f01336a906894c80769a94027dcbfd"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "3a764e5e006330544759444d3c2cb71f2920a5c92301684686e39b300b15173b",
+        "GF_no_graph": "a079f73a1e14c3bbe988c31d03494798b017fc838a2655335509acfe23a2cd43",
+        "Mean": "136ff761dc0c7d155ed0216ea758b502cd5c0c9c3faca8a2573947ce2c47bbb9",
+        "Overlap_depth": "4fbfc52e78a9d20bd6020d724310fabbf0a3c958a23dfaa3a55f740f21979daa",
+        "Panel_ridge": "bb3fa04eb8daee8f3396df6d6117c3948a405d8ea3f534dc05c0d9cc8929a889",
+        "SMFVI_GF": "eb8eb5713001c8fdb654806113e1ddc082e49a62be5f088ed7a0729a00e7b391",
+        "Shuffled_source": "d6a290a2e6ef64aec0537319faef38b5a1879dd2f2b142bd1ea6b07624b6b2ed"
+      }
+    },
+    "101_16_2_blind_64": {
+      "allowed_sha256": "33de7a83c3f6e2600cf0f9daa3eae21568fcc492326980341dde6637058866cd",
+      "design_sha256": "ca926cea642065878aec05dbfa0edf8b44a8953e6cab29a7000dd19b7f89d723",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53a75be94710d60ed2dbb74241158d27613d50c05cef019702683618b5a95799",
+        "SMFVI_GF": "e11fe1811288d10f74ddbd4682ca7c5733fd4e1181c72de2ca27c248e7426ebb"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c20a9ba79de65e239fe80280498315381e9b0b964035d1a906b03668cdfe5a88",
+        "GF_no_graph": "25a531e1ca9eaa2532048aa77928b97fca0c24b95282cb2c5ed880557d9626c1",
+        "Mean": "136ff761dc0c7d155ed0216ea758b502cd5c0c9c3faca8a2573947ce2c47bbb9",
+        "Overlap_depth": "2b639769d76817e64818016ed2bbedf420b9265287fa5fe0c18ccc61091f6602",
+        "Panel_ridge": "38233cee46789a9c64e740cdf2fe6b3758102e941f8a6d8f25031605f4564ea6",
+        "SMFVI_GF": "a9f9ed46aecc9d53bd2a82e238e6cf53fbcad51bd84d71faa304e0cda5a16458",
+        "Shuffled_source": "f8c82615cff0c06267a7e0273e712467a38328486fd30117245ab1841f65d286"
+      }
+    },
+    "101_16_2_shared_64": {
+      "allowed_sha256": "03e780a150560076a1ce31c2f2a3a9c20ca52877210f6f9ddc62e4e7955fa7c9",
+      "design_sha256": "1d30e28e56d4d81bc5385c0b24bfda82384effd9f2ceb69b99a2742b0fd050fe",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "30f54cefc5fa062cb1af2111322ce8217b7b7eb24f3eebe36562e21b4ed4bdc3",
+        "SMFVI_GF": "bd6e6840a1f17ef1ec0b1b948b1c17b3ea3b6a1ae5e39c7d3179e7b3ff0b294f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f244eca5531a13f6b2e1ceaceac100b81a9f1ec9ebb88a0f2be97b4deb35a334",
+        "GF_no_graph": "2c6744ff905823efee2b816130d139d651ccab7919f81ce3be2b6d8efc3c6ab7",
+        "Mean": "136ff761dc0c7d155ed0216ea758b502cd5c0c9c3faca8a2573947ce2c47bbb9",
+        "Overlap_depth": "6ca221f3c61837994639818629f0bf805543784a56bcddadfc239fd2a0f59ce1",
+        "Panel_ridge": "5734f6fe046def8682f432a5cc0d4880817693fbf65d23195a2a7108d57df5d0",
+        "SMFVI_GF": "27d41799cb6ee784fd0dd3c47b41570a3ee25ea9c767028a70872b419f4e2ada",
+        "Shuffled_source": "d45a61058f323b71a1b8bb0bdf7cb350d9c6413d4ee5053c79b0110b7209b902"
+      }
+    },
+    "101_25_20_blind_64": {
+      "allowed_sha256": "4d5836a368c08b57beb227aa29abf9f599db24ea13518e601f7d3d697bb3b993",
+      "design_sha256": "30e692c54075aad9af5ddceeb51574d6225cca0e0da8ed39a447007ba4dad137",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "14c94dd833644adb31c7e1633e96d6d0558b83ac2203f3d5c8149ba5a1cab6ff",
+        "SMFVI_GF": "235df35fa47312b4a39432d3d3b345cceceb3b3860bcd4fc4eb7090c02c863db"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c184902f5f81f91bf377fbfbe4cc1064746edbf124aa61beba1a657b7c7132cd",
+        "GF_no_graph": "75dbc47683de03d523cb11c9573fa381af7b670b99d73644d5ee828408f4a3f1",
+        "Mean": "de5f6bf5ae423c5ff42e4ae7a2cd1af02ff253120a813dd9d8e58d7837289071",
+        "Overlap_depth": "6116d618b03ba7ffbe7d626bf3f5876ff8ca7531fd1f5095df901070604e7462",
+        "Panel_ridge": "31fbf5911acb8469642549c3094a76ddb2d2398d99748fc8ed1f6af193d8c574",
+        "SMFVI_GF": "4f7676cac0795fe970d6f005e5f543c9fe1c1cb67d77b3a9f73ad8db9e8bfd48",
+        "Shuffled_source": "f8a0c8b593ce2bea6874e4e60bcc34bb0c1d486bd12fdd42eceb583563e71d42"
+      }
+    },
+    "101_25_20_shared_64": {
+      "allowed_sha256": "dab771f5bb8102e45ab1cb2eb29d295d480274d31a0912623dce257cefa30761",
+      "design_sha256": "2b109c03563583d4c24fd9f6797976719f55cbd84b8685e76fcba3048a62165c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f923608faa235f36cd804507e98af62b9cf7264850e594351b7fd262b6458449",
+        "SMFVI_GF": "492071f78abc3259cad40f2427825181b5f01336a906894c80769a94027dcbfd"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e135e5754d6bad0264f015707face9ce2127229814a2e69d3a56188899f8e0f6",
+        "GF_no_graph": "94e84876d4fedb048101ead6a164328273e142912deb70a66bfadbc7de4543a3",
+        "Mean": "de5f6bf5ae423c5ff42e4ae7a2cd1af02ff253120a813dd9d8e58d7837289071",
+        "Overlap_depth": "4aabe3daec397a439c3e2102c6b5fa621933abb445965fa2bf7fde6822ef48be",
+        "Panel_ridge": "8ba8662f9bae67f6b290f8096d0b845ff642a1cfcf21b14ad34285ad91f05b06",
+        "SMFVI_GF": "9b0572e96184e840b2b78ec4b0473376496b387eeacfa8a30322eced79c9b84a",
+        "Shuffled_source": "efdf5a1b4d4f1048ad92012de7a1765ee7fe5b5bc908a2b3d097e98cf28a6b30"
+      }
+    },
+    "101_25_2_blind_64": {
+      "allowed_sha256": "279be377826d00fca72f55e501f412e5063049854efbbb3ee04e05c983f470b4",
+      "design_sha256": "37efce13e43dc72ddd5482807fcddbf2269a8531ebe1dd71705c860ce243bdbf",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53a75be94710d60ed2dbb74241158d27613d50c05cef019702683618b5a95799",
+        "SMFVI_GF": "e11fe1811288d10f74ddbd4682ca7c5733fd4e1181c72de2ca27c248e7426ebb"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c5dc4026b7487ed3c77f391080fe6f8c1a15de34024f48a240b0013fdde09099",
+        "GF_no_graph": "999eb2f64fda358fd664093b4e53d2195b68fe0dc6342b2491a6986a5f30b004",
+        "Mean": "de5f6bf5ae423c5ff42e4ae7a2cd1af02ff253120a813dd9d8e58d7837289071",
+        "Overlap_depth": "9d696648bb7bba8ca511202bb8ba916ed3faf276f8c6e67407f353de64619511",
+        "Panel_ridge": "559b318f2de1085cd23a29f6e35bf28b16cd284f101a943b2d938daa4297f745",
+        "SMFVI_GF": "071b7783ea4ff45c8fc193f966bd463bea75a796303398c8fe19b76cf6b3ef50",
+        "Shuffled_source": "60b3a939157485a38b23cbf2a45aaf2def8bb86fc4c2275e46291c1076173980"
+      }
+    },
+    "101_25_2_shared_64": {
+      "allowed_sha256": "4bbd0313a01b748be824201e86f5e355bf785342392786c8fe680cd097a37275",
+      "design_sha256": "104d2214cfa51a9072da29c4c3cfdb0f293a1d5d1da66e62a3c23982b61b41f8",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "30f54cefc5fa062cb1af2111322ce8217b7b7eb24f3eebe36562e21b4ed4bdc3",
+        "SMFVI_GF": "bd6e6840a1f17ef1ec0b1b948b1c17b3ea3b6a1ae5e39c7d3179e7b3ff0b294f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "76c936f45cab80385e33f9518418e6bd0549ce0f344255c7f66b756d05a32e93",
+        "GF_no_graph": "a927d3b4e48d86d5269d1a8795bc6863b286812361b4eae6f1193f8d551e8fed",
+        "Mean": "de5f6bf5ae423c5ff42e4ae7a2cd1af02ff253120a813dd9d8e58d7837289071",
+        "Overlap_depth": "6bb6913f08773f0cc716138eabd79359e189414fb8b820b317f722c25fdebf2e",
+        "Panel_ridge": "bc0f8339fae30210c69a6a9740ead42aac975e63aada536dc30444849e8c4435",
+        "SMFVI_GF": "73b85059bb903550d8312d682f53bb4b9afbcd5e491b1515320fdc61d5e79e36",
+        "Shuffled_source": "d037636535146481bdb4ed19007cc0bd2aa38e2eafb626b01d10db304675121c"
+      }
+    },
+    "101_55_20_blind_64": {
+      "allowed_sha256": "09629f150fbf3846ca8db01cbb9e626369de6e2ae75a933c81480b139f703b2f",
+      "design_sha256": "d26d2be7137d1e7514b8a902d2095262c8d956b0af646af115d00012f395e6d6",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "14c94dd833644adb31c7e1633e96d6d0558b83ac2203f3d5c8149ba5a1cab6ff",
+        "SMFVI_GF": "235df35fa47312b4a39432d3d3b345cceceb3b3860bcd4fc4eb7090c02c863db"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d7676f02a36163ca0b5518a230d493e2f5d5aec39c829cab8be6ae6997ea9f77",
+        "GF_no_graph": "0570014577a68f9ee583b28865687fd270391806b360b9aa5b7d54a790b65090",
+        "Mean": "a4c716a437957f552358423949337b6bf0599bb57ebee4a0c67f0a3453207f6a",
+        "Overlap_depth": "4237a88d4234a766e5159bd9745cf7ff84523f91edecbebb7d30fe7751c31cd9",
+        "Panel_ridge": "d9dcea01c98d7e634fa499853b0caf2fcd6acd344f2488c6025e49bbdbf97938",
+        "SMFVI_GF": "7da88e5b1f0a2eabcc3405f7d4267e64b020ae41d0a44ac81731deafa70bc244",
+        "Shuffled_source": "5bc4df8c2b14830acb9c3e560c9d3110c3782e530c9526a7e4c53ec27974df9a"
+      }
+    },
+    "101_55_20_shared_64": {
+      "allowed_sha256": "0a1dfa5bc109f7bbd665388b1e732f39f93e9042ed8d1da6733791673bed5c8f",
+      "design_sha256": "893317a304b3c1da5c6fa2a922d4ccd4295c51f73e6121165017d6c10fa888a9",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f923608faa235f36cd804507e98af62b9cf7264850e594351b7fd262b6458449",
+        "SMFVI_GF": "492071f78abc3259cad40f2427825181b5f01336a906894c80769a94027dcbfd"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "20bcb0cce66213b86bbadf67840f50299a4530e50766de4c73edfc378c750253",
+        "GF_no_graph": "2e94fa074b66ec320e799b83c3cf3f131748ef6848d54ee107688135e9e12b95",
+        "Mean": "a4c716a437957f552358423949337b6bf0599bb57ebee4a0c67f0a3453207f6a",
+        "Overlap_depth": "4a09dfa91b93e1e5b2174de09910db9d4e823a53b6e1b563f339af244c6cc0ee",
+        "Panel_ridge": "0d1df0a553ac77a09acc1ec06950073d55733a2aa67299e09f3a06ee36801cae",
+        "SMFVI_GF": "d0f08a502bbbb2176fe7a02bb943313ceeaa3eebe6901524d4c9a99b9bb485d1",
+        "Shuffled_source": "ea66374772416c0cfebc4f81fb9e6dff77a752746c461f9644935f4b9362dec0"
+      }
+    },
+    "101_55_2_blind_64": {
+      "allowed_sha256": "57df998a47a1a95269c8281c2e61302fc6971c0478dd697a8d5d5e602b73a18f",
+      "design_sha256": "8a00e68ce83633980e9d69542007d9b6350e94744cd19118f93d24b6fb58025b",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53a75be94710d60ed2dbb74241158d27613d50c05cef019702683618b5a95799",
+        "SMFVI_GF": "e11fe1811288d10f74ddbd4682ca7c5733fd4e1181c72de2ca27c248e7426ebb"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "4641f4a9d5b36b34f2948b52b443bd6a3f279fe9cd76d0255a6833db498ef3db",
+        "GF_no_graph": "d86dc396625747f8e868bf8eddba7b00a842b1c1385474aacabc735603bba75f",
+        "Mean": "a4c716a437957f552358423949337b6bf0599bb57ebee4a0c67f0a3453207f6a",
+        "Overlap_depth": "5d5faf901f85fa3c7fc241103fa76400c84b3bc101d1b7502b91d8f47d40c4ea",
+        "Panel_ridge": "bbf8ec9680aab10c4e794ac38ee643963f0cfd870bfd57f7183a4b27c3e8f89b",
+        "SMFVI_GF": "4e8e374739dabe4583a9e33bf10a44dc2a2997647cbae1bed8dea4ed2e4d6b25",
+        "Shuffled_source": "16a948f403a24dea30a0fc2657cdff04b6fa03d87a0733ff6929d31e7839411e"
+      }
+    },
+    "101_55_2_shared_64": {
+      "allowed_sha256": "3f3d719ffe7ab7f172364663c2dbdff4ec1444b9d9760ae31348c5483857a141",
+      "design_sha256": "12b36fbb7ee37a950b3651553c041f62f9f0cdd8c6fc97c9903ca5b1cc1b9107",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "30f54cefc5fa062cb1af2111322ce8217b7b7eb24f3eebe36562e21b4ed4bdc3",
+        "SMFVI_GF": "bd6e6840a1f17ef1ec0b1b948b1c17b3ea3b6a1ae5e39c7d3179e7b3ff0b294f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "7bbab0ffb43f87af1d1ca972cb845f3858903259ee9d905217e9f0ed0769b437",
+        "GF_no_graph": "748f4d84b758235518026364b7ebee1bf95f0d535430bd0c2825d84f060a5ac9",
+        "Mean": "a4c716a437957f552358423949337b6bf0599bb57ebee4a0c67f0a3453207f6a",
+        "Overlap_depth": "51ceca44e29f915b0767f3ebd0404eeab5d1475d919ecba76ce706e0a47165a8",
+        "Panel_ridge": "8c2e7b68acbc15abda2d58dffc23e51f559045c27c378639e745372c8ba2a37d",
+        "SMFVI_GF": "ebf1efb9df1bcb9187a35b567ebe74eb8479ebd84769ec7e189b86ed94d2fe49",
+        "Shuffled_source": "dbab80570b37f661ee51af841c54c62458f6250bef7f16cdff6048a7726700a1"
+      }
+    }
+  },
+  "real": {
+    "coarsen_GSE263333_E13_f0_a100_s101_m128": {
+      "allowed_sha256": "75717140608ba687e770ed0b862828545907dd2f4636c3d173660723ba806ea4",
+      "design_sha256": "ec8c4c6193e1cfc41a5e3b377705846ae18cb6d42e1851d05eaf82804bdf1f06",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "551a600c54dee83f46fc1a2c998abd5c63f963375d548a19ff59ba18429f4b7c",
+        "SMFVI_GF": "acf83b469f2037fd7d7044026db58f867a3f47f9b21f7c20b1e8552f3e5391fa"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "5bc141c5abf20539b44f8c85c23c1a45a4f2d00b2e8839dc21b1e99f30e49618",
+        "GF_no_graph": "459ce075e417c46ab0e5676095c2dfed648cfbfc90182fde002438dfd89b39d1",
+        "Mean": "a4ead0ec53a3b2d2a7a3d42e5a1fccdf803ec87dc423b698dcf4125882111aa9",
+        "Overlap_depth": "8976927bceba4d277db8f664f22f64757dae6be7d77afa61ad874f9418026db4",
+        "Panel_ridge": "bbc1e054ed3ca1c415b428c37c67877bb2dae043205dd72574a0e7b71ee42a38",
+        "SMFVI_GF": "a71a58676125b0aae78e02d7738e8e2b4f78e2b91fc1200a3e5e2673b621ee50",
+        "Shuffled_source": "007e0deb0cdf82bd0080e8f3197e834e9f0ee1d0164b95459237c3b46ddbcbc1"
+      }
+    },
+    "coarsen_GSE263333_E13_f0_a150_s101_m128": {
+      "allowed_sha256": "78ca2ac5ca00f8d5a75ff7abb087920f5f567352610b3128d0f477820dfa110c",
+      "design_sha256": "012edb07e05d0c7b9d400e592165f1f5aab16167db7d5a5188856bdcaf67bf22",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "11ad2f2cca35038cbb06e7262c50bee0df87bddd4103d8146fd2b6a196acf25c",
+        "SMFVI_GF": "ef6d8d7d6bb736bfd033f0ea2b0ab1228144cdcd94cead163cb6194e4293c391"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "018639c72cd93feeff76ea7ca54f4781551d52198e86f4a7de096f8ea0c09db4",
+        "GF_no_graph": "34d376438eaba844be822ba4884cc48d4d03604f161dbb7c99525576cc8deb71",
+        "Mean": "a4ead0ec53a3b2d2a7a3d42e5a1fccdf803ec87dc423b698dcf4125882111aa9",
+        "Overlap_depth": "83cb05fb6fae14e7e47e11bcc3a22869041ea17fd53025644d83ab7f49d4f6a8",
+        "Panel_ridge": "e1801d6df84518b538e48318f44fea20bd03b9689963b51c19ac4b02ca6e2ddc",
+        "SMFVI_GF": "0d7fbdd7bc552c0afc2f75cc70c508bcdd6bdc854f26b16d78b8b0493fc8789e",
+        "Shuffled_source": "c26a3fe13aead3a0e9d2b96025f22f87adb3bdd70dcb6dc371deb41f214248b7"
+      }
+    },
+    "coarsen_GSE263333_E13_f0_a200_s101_m128": {
+      "allowed_sha256": "bee310e05ef02446e34aac2b349f7b4bf08238beca0383fe54851c523c004a30",
+      "design_sha256": "eba187eedb116d7ee6af2e7d21f295a7bb2b31254416d8ec886130d5e2df6c67",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "7a566ac89d211223cd80d66472edb1f9b7d1e44463ad8f292e03d3268ccb005d",
+        "SMFVI_GF": "65fd083b0e993feba742438ac6947fb860bf384fe62996f40f14ac7c41edbcfb"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f53da853f55b0a0532fb0455819655657a0ff64bfec0283d63e97f86512b966a",
+        "GF_no_graph": "cb1ca490ce5664c0b1ffaf6d87cda5a89e935e2d5c46f75ae54fe3098ad2e6b3",
+        "Mean": "a4ead0ec53a3b2d2a7a3d42e5a1fccdf803ec87dc423b698dcf4125882111aa9",
+        "Overlap_depth": "0c09d8daf12c84ff9bff216cd7d47f4079d04769741a1bdf90efd8ea96706db2",
+        "Panel_ridge": "e91dc6f03c09291c467a8cb03f27507164201fcfdc72c34bb9a81acd74ec4de9",
+        "SMFVI_GF": "f076502b06ca4436e0444908873e97d4ae7f4418c311076c1dff81e019b978b2",
+        "Shuffled_source": "ac4b5b84bc8c9b87009f4efc35d60bb9ab5a3d69dc6f73a247e6e54f35714a1e"
+      }
+    },
+    "coarsen_GSE263333_E13_f1_a100_s202_m128": {
+      "allowed_sha256": "aaaf2c1896911926a47dcec55b3ef4511965056f01f3b13f9b87239cc800d657",
+      "design_sha256": "ac8642222368a79bcf12445c02c7fe2b8c3dcc2ed7a3abd49061580b6c865332",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "b13b2db331f9374b491e2e46b25d1813d25cf38f228cab79bc76281fb5ad41ed",
+        "SMFVI_GF": "46356c652cfc857cbac609e11aa668e4f8e3ab882e582f2f57dd6568837ba72e"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "81d4339078e878602d179c9fc2b2e82bd3a5d1d5b9130c2246a57bda5c0cfa6f",
+        "GF_no_graph": "f9778abe655b987247698c2835789ac1a8cb5ebfe863dc9cd967e4324bc2f015",
+        "Mean": "798ca76e4b03e675b143837ff69ac2369525a031f02d7e83dde2de8212177753",
+        "Overlap_depth": "59ab810f68a82e7ba78f3c134a18f39b7918cae80fe5901f801261b55833c0b7",
+        "Panel_ridge": "c91d82a6e14c618210ccfdb37a91e28acbb689aceaf903ea34ed3e753fe45f88",
+        "SMFVI_GF": "bd88233e8d9bc5a81968cf117a3c4ee60589bfe7ffe48101cecd160d824b5071",
+        "Shuffled_source": "bf2225fea3c1e744f4e0208794fb5159af58a098751585f239eb88256a7f6807"
+      }
+    },
+    "coarsen_GSE263333_E13_f1_a150_s202_m128": {
+      "allowed_sha256": "e227a513787d3336377f9a56c584af19f80accc500b8441395beaf782f40cb25",
+      "design_sha256": "6f48ccdd4545455163d479efba7d8430145f115ff7c9ce9c0b555c279f3d498c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "773a4189485d92ff7bc672fc5703ca0236512d2b264423c5e239ef7da1dc5dd1",
+        "SMFVI_GF": "9f5f6dd21bb0fb44d65c4ad9e551c2445e6a0a6bd12cf6b7f24c2f78ceaa0e74"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "ad9dcaa6c996bfe0d0b159cd44484d69a2f4e31e6c6c6839fec77e77ace3f2ac",
+        "GF_no_graph": "4362558d2f8502e4cb4785bf5c6369a468cc1f4cb1ec154f8d8d22abbabd4472",
+        "Mean": "798ca76e4b03e675b143837ff69ac2369525a031f02d7e83dde2de8212177753",
+        "Overlap_depth": "5c39152de1e53db23d8a73c871d7d42f739158fb427d17e3ff5da89487c83bed",
+        "Panel_ridge": "aefba49a1a3a119a420f20785c7fd709c4844d7a5acae99b60fa31f9b9e74cc3",
+        "SMFVI_GF": "fe780ec61d7fcf832ea1226fda4f66b28de3ec6454ab85216616db7b4b29bcfb",
+        "Shuffled_source": "05eee94187995da134dd680ff37f8e0a2a15715b0cff0018eba9fa8d0caf242d"
+      }
+    },
+    "coarsen_GSE263333_E13_f1_a200_s202_m128": {
+      "allowed_sha256": "0254acb38f6551fb2dbcea4741176b160f85bd26c68350d95f84af225335106f",
+      "design_sha256": "edbd6a0e0797589ca7e9ae010fd6ff186176200ed8f274c04d73168f41e83a18",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "47eb488c2c4839acbdac9bc339df05290505fb60a1adb73aa5aef0dde851bf31",
+        "SMFVI_GF": "c4f51ae65e4617e5dd38e8c4af2ec9103a120246b6abb2ed325ea1e181cbed7d"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d88b2d823fa5e293780d61fa612c3e09c3e0b57e1031dc996f7bff2b66e21667",
+        "GF_no_graph": "385a095f7c2aa90c727edef338f45ceafdbdaa3494d0ef34e7cbd6e4603175d4",
+        "Mean": "798ca76e4b03e675b143837ff69ac2369525a031f02d7e83dde2de8212177753",
+        "Overlap_depth": "2cb19e9bef161bd719fa9790f4aa850d8e8e9b1965930c13f6a2969064e22d9a",
+        "Panel_ridge": "0afb9b5e97956f42f4d755fcdfe0ea64b59940174d2755b6a73c4d81dbd4aa44",
+        "SMFVI_GF": "a7f867ee1323b59e3d9555da16238d7fc0cbf83086b09b8a8cb8ec36923161e4",
+        "Shuffled_source": "a5212e75ea6938345582be96e62c5f4df81177d9d60837c42e112455cfc59f9a"
+      }
+    },
+    "coarsen_GSE263333_E13_f2_a100_s303_m128": {
+      "allowed_sha256": "2297465d42f63934f15b501345d47cbc499bb4d47a878f88d13691d4c2e343bc",
+      "design_sha256": "1e23f142ca342dd1fb93242ed842e5a4919c6a179472ca8ef13b9358fb6fb41d",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f8c9b42777fd593cbcd5d88982fbd0fa331d2bdc311a06333e4d7f270a84c8d0",
+        "SMFVI_GF": "f696222a38c9012658602e6590046112f5fd3e2bc59403bfc6426412a37c2eab"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "ea4a819b5c1db7f131289ee7dddeec0b1a744c3f09796eb6c1bed309f88cdf97",
+        "GF_no_graph": "fe50035d2840b553e157382dfc6ac3b3a68115f4ac8ced5b575f9136f639d897",
+        "Mean": "13371ce1df68a4d69af5f79d36fe665e010e1d26a24b0b9c040c99b2fb93a08c",
+        "Overlap_depth": "7157401824f5acf5f19f8b4addf137d50dc1f8513f3dcb3d1a5c44c7fa42971f",
+        "Panel_ridge": "96fb6d2ab75461297507e2512d78577b13960738a10579956b965aaf746f610e",
+        "SMFVI_GF": "ab7cbcfd82ff63dbbe6ec078a1b0acb25d05e14e55f8265d21b627fc1db135da",
+        "Shuffled_source": "49597e4441e3025ebd379099225708f87915544ffaff0ab97504619d64d70ba0"
+      }
+    },
+    "coarsen_GSE263333_E13_f2_a150_s303_m128": {
+      "allowed_sha256": "5e451eede509749b4e42a3b2826483ba17fa109a433f4c891f2f13b06e4a7204",
+      "design_sha256": "11f786f33a82611aa62ef495a52e9d557a36b490c8d5f00495ca8c7f7224bf88",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "c3d6b464acd8beabe7e0099acb4517f6dd92794dd76ed2e40800a2e9db1dad57",
+        "SMFVI_GF": "7ff3f2f97f8c7e59f7ac86403e0d6f35239896693c6784e2fdc3a6986dd2d13c"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "5798028e23a9320ff47a764e5e0fdb376beea9c44839aba240a59b09daf66259",
+        "GF_no_graph": "3be4e44543d9f8137aa5b5513345c14e012bd72f6e1f05cc2d221cdfa63a877b",
+        "Mean": "13371ce1df68a4d69af5f79d36fe665e010e1d26a24b0b9c040c99b2fb93a08c",
+        "Overlap_depth": "2c6b6802fbfd741d191ca9a340c072f5bace8836d0654273a0a651c29eda22ee",
+        "Panel_ridge": "adf2fa69815f336edba518825d2fb836c394e6bd781f364d34cdeb347781b221",
+        "SMFVI_GF": "12c8ae304963cee069acf8ffd4a363587fdfd8a8f66e0f360bc623e8d181b547",
+        "Shuffled_source": "53978912fa26a744a379390148518b5737f7ff5324515738a0fd98ea81960365"
+      }
+    },
+    "coarsen_GSE263333_E13_f2_a200_s303_m128": {
+      "allowed_sha256": "4de4c482d512fcadfc7d9581235ec014293419fd5d50dd04dbe71af217b5637c",
+      "design_sha256": "d0a35cd98f535518719d3fbdbbc280f3ec9469490bb85851c29e12f15dc3f6a5",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "46221f047196055809ad5f63dbb51c7f185749500798c7e060152a6b6f731ed8",
+        "SMFVI_GF": "27af631c0cff2e61640fa4244d3692b94cbbe9287a79ddf92c041c9321589c8c"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "50ba83adec0a52dbfd8f1b5c08fa739acb0e227f258ea44d067de29b83c5dd6b",
+        "GF_no_graph": "81b3a18cde55bb5a6bfba749f6c5aa9af2ec365e5499e0f5acf1d9c19245e9c0",
+        "Mean": "13371ce1df68a4d69af5f79d36fe665e010e1d26a24b0b9c040c99b2fb93a08c",
+        "Overlap_depth": "bc8afff208434c3b21a4389d8bf8b94eb43d6ff8eeb55ef33f195d291f7a7b88",
+        "Panel_ridge": "799de09248b23bdfea2a129c4f06a1dd268f031253bc8f16227a28a887fc98a1",
+        "SMFVI_GF": "664432473bf21e8f2173de547ffe3550e7b02f3e18ee0884c8caba7a902cae93",
+        "Shuffled_source": "df4bf3eb62750dbacb2f19868c07fe413120cc2ced5c8fc64a4ac862f78884da"
+      }
+    },
+    "coarsen_GSE263333_E13_f3_a100_s404_m128": {
+      "allowed_sha256": "dd1da931b58a2a4112f0ad547ce494308a5d3535b70a569d33c865ce2937aeea",
+      "design_sha256": "c43ce27a479a4b5cea20e1f559ee3fe66674015c975764ebe4b7bf0989727624",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "561946f46cb89a33124fc81a2fcd2595625dcaae645dcb5970586f1c68750956",
+        "SMFVI_GF": "3f399927dd5146dad358c0485c5161c556dd300565f28eda7a2b455d0c9bb513"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "48efde574e177e76998505213c08821749301d08110de2c2b8e7d927144e25c0",
+        "GF_no_graph": "fc50a95d62ca21aacda927cbc56a0c33bc2a3336cb86ec0932bdc75ae72e2e13",
+        "Mean": "44ba202b33a3bd225e0881ab8ba9505f5b95bfe6cc0f06c03e4cebabe5dc29b2",
+        "Overlap_depth": "b8026ce82534febb9f98b7c0f091af5b0693de47d826fff0a65c99dee992cb8c",
+        "Panel_ridge": "d9f6954cdb70bb1467cd99af6fffca788051b491010b4ea503eb156a2952e8cb",
+        "SMFVI_GF": "48f2dd2cec9ea0a47cec48cc4b745ad022926ec0872ded0f9699544ec1ebafd4",
+        "Shuffled_source": "cde754055f76a3f0c62d22c38624f5e7671338c3d17c782b17fd45ee7ee39111"
+      }
+    },
+    "coarsen_GSE263333_E13_f3_a150_s404_m128": {
+      "allowed_sha256": "16b3f84692c1092d95df707b243178eb28cc5f226a231f3f3648c64c0c6b085e",
+      "design_sha256": "4bf4b3776441f2be153772ccd2e82f7af8bce239a1303ebd5a9d859a0b4146c1",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2537ea1fc88ba89903d9f66570664613d318d721400b96f0d280066e4d2fbcce",
+        "SMFVI_GF": "eab8baf1f7f3c76ca2383f49f1fc6eef6ca8a69ec716ab23b2572213efbee4fc"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "33025b94ad4d238620d8b7591363b3eb3f8793c6fa7db2d5f9ec423a1eebe23c",
+        "GF_no_graph": "923043fd1edbec868677abf9b7ea458dfa1d112a01f6e0dd897456f934ced683",
+        "Mean": "44ba202b33a3bd225e0881ab8ba9505f5b95bfe6cc0f06c03e4cebabe5dc29b2",
+        "Overlap_depth": "df787b55e03a26008a8fd7d2071dce392b1f00cc811605cdd3754153f16b5309",
+        "Panel_ridge": "7a5f795ecb4a1fed97eaf41e60c0eebb264accabb997852bcc1aaa8399c9715a",
+        "SMFVI_GF": "f8ca477e3cf2678aa31ff1f7d878d32f8085347b0da33bdc55e819a3ccd57aff",
+        "Shuffled_source": "c99ab42e7aed174245d2a5f274c20334d7a61a8479d7d53c3551b31621d48776"
+      }
+    },
+    "coarsen_GSE263333_E13_f3_a200_s404_m128": {
+      "allowed_sha256": "30910bc16418a1d8d7a968a3f9786ad7536b65b444e38e1d885ffd17f84d2da0",
+      "design_sha256": "afe04616b307aedf75a7cc8ccc8c53333977f602e8224bee6f2414b42075d7d2",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "134a1bfc1af3e6397c200b67d1a40b33e1e7be82cd975ad8426d51daa1fed0b6",
+        "SMFVI_GF": "5ba75c5356046db2d9838b90da8dc242f72f7c29c20e7fe3a4b4ea20d5050728"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "060e814d7d8c8eb3256c365ee1e6159751f876e00099a4ff1c1edf7baeb186f8",
+        "GF_no_graph": "22133eb5950cc0269b8956873c90495ae8e4085416c4831944ba5229ba7c1b6a",
+        "Mean": "44ba202b33a3bd225e0881ab8ba9505f5b95bfe6cc0f06c03e4cebabe5dc29b2",
+        "Overlap_depth": "fd66c789b6a3c72b04dfda6479943ad62cd4f9524fbbde5287184d6a886ee944",
+        "Panel_ridge": "b6cb4d7467bcf07a9c58e97295e5d674e522f92949afb1e52f795e2d4f615ee6",
+        "SMFVI_GF": "ff53603abd58676034dbca1039504a0828baad6e5376db6076c494b3f4d7e524",
+        "Shuffled_source": "c1d4ec54ee268b1266d41928e6570e17912525ff61dd6a19822696530fe191c0"
+      }
+    },
+    "coarsen_GSE263333_E13_f4_a100_s505_m128": {
+      "allowed_sha256": "71a891d53ab4d983b87303f17e7210ec9d181a9d1527772d380c678c07012b1c",
+      "design_sha256": "977980d9024a59ab289b9dfbd67bc6d6b53185296f575cb774c690d5ec66ccd2",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "1d25960227d93d901857f81320b6453093b1634ff2a8578cbf6f1b1388eb8d81",
+        "SMFVI_GF": "24d231cd10a54fdac9e815bf6a2f7e6112927a681695209a67a0cd1a18f924d7"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "a0b67c901bba581e3143ae2f4e3acf42b4797ddfd6bccfc90a1a0b6ce570f78e",
+        "GF_no_graph": "5bd1772c1f0411d64730daa7a42ef588b547087b5a6b4324ac2b514bb580e2b5",
+        "Mean": "61e5d46014d8a2303619f653c19cb44f5e665ca287090e204d931e74fdf6cbb9",
+        "Overlap_depth": "a8536240bb5ec72241f4292e4da2be74395b8c77cb9bacaa8d5ca8fa10c9b845",
+        "Panel_ridge": "280a8bb91238cbd856a92eb73190046ef7610914d5d2fd88135cb25b46586ccf",
+        "SMFVI_GF": "a99a305e26e727bf4df8fc930e6402bf796ec2bd2480b287e950040051117519",
+        "Shuffled_source": "448e19fef02507f58d43c5d2ad6639458504a33b66e94f8af0006870509b3b88"
+      }
+    },
+    "coarsen_GSE263333_E13_f4_a150_s505_m128": {
+      "allowed_sha256": "d77edaa7066ab8bfc0818c00a4f5841824184052ac0925232de85278fc64a0f6",
+      "design_sha256": "2c4425a06a0acc2138fa811b85bcc420d264f1bd062d6dbb3b2d2cabf6ecea4f",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "a369b9ea643a9e46290f691f37bd3bcd4e302996ca0deb0d5616ccfaf601b628",
+        "SMFVI_GF": "944227e73aa374c6ba3a1928677ab027392e4d27556709c333d7cf13f7dff48f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "73139a2cb7579725dade5afa793f07d960229686b200b94e3976ea254273830b",
+        "GF_no_graph": "c20ee38140d0cdb6fb78d49e250b71b28b83a7496cb7d8acd8997f55cddd9c15",
+        "Mean": "61e5d46014d8a2303619f653c19cb44f5e665ca287090e204d931e74fdf6cbb9",
+        "Overlap_depth": "787f87695154a5a713d9a17ccae76bf32de010c630dff90f548222b202f937d2",
+        "Panel_ridge": "9f38ab6e16cb5f74593731892376ad0dea82edbba689d8386f04a67de3cf713c",
+        "SMFVI_GF": "5293aa8d417e4667e9f6c12296469d0779e3f1bd0fc95d8167cc7bc2d8470371",
+        "Shuffled_source": "4544ef0d5168c331c146ee22712da5d528ed34be93f12da958a11f0d6643315c"
+      }
+    },
+    "coarsen_GSE263333_E13_f4_a200_s505_m128": {
+      "allowed_sha256": "880c2becf0b70d87966227adad53676e6e9d59338d371a5d146477a73f90cde8",
+      "design_sha256": "707d46b5af1ce52ce77b2753a6c5ea3ff2e5e13ffa2a5aaee72e2dc5003ed553",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2735469a4e5ee2498efdf57a9d5f7beb9d49bd5d12be1045ad82d3f720f8088d",
+        "SMFVI_GF": "803b9d9967af1fbc65016b58f40c17b1e26254f4670b0188b31f8481e0035af7"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "cbcfa88d77b0c9652529c646d67346ebce1a4721ff7f63141990658917b4a46c",
+        "GF_no_graph": "7bf5cf5c9bbc8ca6494a3844cb2dc1a402ac7f69d9db4506c204a2c5e36cf224",
+        "Mean": "61e5d46014d8a2303619f653c19cb44f5e665ca287090e204d931e74fdf6cbb9",
+        "Overlap_depth": "96295d33dd4c47e726721ad0e74d9ab21a392344ca0aa0e92043598baf168490",
+        "Panel_ridge": "484029fb8ab8fecda79580dfff45f69a52e584a9efe5db9f4f9b10e9db7b9326",
+        "SMFVI_GF": "43e34c0047dc4742bcf797bf40060b0e43d7e564862e1ef8bae58f8b8a9a6b11",
+        "Shuffled_source": "56809721c9af6a96eb6de8a17edcc1aac1b6dc92e886618ccbf1aa51944d7575"
+      }
+    },
+    "coarsen_humanspleen_f0_a100_s101_m128": {
+      "allowed_sha256": "709b1d242b5361ce4c896e79576350e2c9b306d028b587307c2125a1d0beb6f9",
+      "design_sha256": "12f4921603ba684a6d4dc348b9bc8dc43338fd8a71d5501d256911447cce52f0",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "dd12cb7a6c19e4eb2a98437b4db5bdebe97decedc9fbac09081fa23aa65a6d33",
+        "SMFVI_GF": "73f090f6e8aa358878971621614ce11b0dfac1778fd8e3197196588b8d5e3efd"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "530e319ce77e055938268b0bae096d0a3f1c4b94c39a0eb32c740624fc1d8cd3",
+        "GF_no_graph": "8364e5678944d162144e5a370fa828f83be695e28d8646eec05a085d8273050c",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "9d13eaa143c07c5e9475f69afae6736e15ad57517541f40597d832b0baacf0f6",
+        "Panel_ridge": "2deceb94c7d789d2e2fe7dbfe5ba06e0fb6673b2681aa7b38773e67133aba72f",
+        "SMFVI_GF": "b07556e0a130032427685f1879a0c1bc55c70c342bab3e535f336b051f117618",
+        "Shuffled_source": "d639f078d2d5588d7176dfd09188624905b60f4807a9ca9790da5441c00568a2"
+      }
+    },
+    "coarsen_humanspleen_f0_a50_s101_m128": {
+      "allowed_sha256": "f52416e995d85f2e7798e1fcdeb9a5b16d64d6e625febe4521ab73c9ea184160",
+      "design_sha256": "47b780d4d436a60f33c703db0d8c33cb4d556f5cac72ce2f83838b125f371c46",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "5a0f2b1ec6c69d8823ecd4c84e231b6548db546528023a0c4c6ad5013c17453c",
+        "SMFVI_GF": "02ea5c60fe3e1eb3e1f324e022d9ab2567e43aea8dc78f4dc6f60e55425697b6"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d6a8f246b2b64d33b33e762c64382bef5eab5e2d31cf7686f07f09b87a613c72",
+        "GF_no_graph": "864c84115c77e0c01aca86fb6adc3dcc9be2eb6c21b5bfb3c48f4677acfb6dda",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "9835bcf749334a34211c6a504b671206ce09bde463efd50e2e835b32d687fa33",
+        "Panel_ridge": "0c7b2727ac5d7120a25477c12e35c33db1edafedb05a416ff8692356637ecb28",
+        "SMFVI_GF": "33f9deccbb73256cf4538cb554902ce015f9afe74a03a62139d329650a39d602",
+        "Shuffled_source": "42a7444c3715294595a92f2502d7d6aa45e8c308885eb49195c26cb3f3675128"
+      }
+    },
+    "coarsen_humanspleen_f0_a75_s101_m128": {
+      "allowed_sha256": "8086d4047da3c8b1a05cd4e352dfcb1816852ecf07e198d47ce2f2b35b3688de",
+      "design_sha256": "1d377e0390cdeb361090e0c408ea5fb75337ba0c08b92e5a01e59c0f696af088",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "72af25f72ddc29c9613ca622c8313172fa3685ad67ca85d8aff2d0c04eb2db29",
+        "SMFVI_GF": "16781e4a651133fb5ff08a65b0c24578457e81d4a8a9dbc64f7d0013ce70acca"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "b4cd84b38bcab94dfede735797b6dab1edc4a50c796fbbfda93533c30048103c",
+        "GF_no_graph": "63dbfb2d7a47e0538daa3a28d8df3754015eeb719a276ca67d058a2a33079283",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "45fb48766454bb52160f173e1b7efbb4613474cb896c8f5fde669129a62cfcd9",
+        "Panel_ridge": "f57dfd5185f354cedb1b510dde818dffbd97989c39c8af4921026d504979d991",
+        "SMFVI_GF": "ce935e8eb7ac76f851b0be3557a1c9f75baa4b1307b245f8c99d4e66bdf90d2f",
+        "Shuffled_source": "b6159065ae748cdb26aae5e0d308acf933a3c30e5b01a276f0d43d13e1e6ec11"
+      }
+    },
+    "coarsen_humanspleen_f1_a100_s202_m128": {
+      "allowed_sha256": "b4e16ef2ef8863b9191d3b65cdb1f081979adff914d0f4b33503310509b73d56",
+      "design_sha256": "2273250f624d9a1acda93c14eca01e302b8f529ffa22dbb3992f7e345ad47228",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "7b7ac3dbe8816a69b3865cd5bd6c47dcf8b4d9244654287dcbf26126583ef915",
+        "SMFVI_GF": "755350ca2007012b8598e076a67ad60c1ee40ce53e93401cfd90567f864bb394"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "72b50ffaf575a2fbd44da7f2084bafb8850894ef745afaddc7edabd4ea4c5b34",
+        "GF_no_graph": "fe7903f5c05e7a2cd8a711930dceda29b6f43f3af7323bb9babce70743461294",
+        "Mean": "092664cf12a140dfc15df20749ea9c4cfeb3dddd5468b4ceb83b72a0a95d5556",
+        "Overlap_depth": "7f629bd28827b58521dc8efe42dded58a5656afe396e6c1252517228511e82c0",
+        "Panel_ridge": "4f6cb4f2cec8a13d86faf2860b800f9c207a24c850b4615889779b86e6de854e",
+        "SMFVI_GF": "5fef44cfdbb34f1c32d7daec452bd886a98e94a6525b6a44bb25ccbfebd10d99",
+        "Shuffled_source": "a61ff44a6e682b3ab7a4e5da501809b298588640fb1b5133e11b241daeb03aba"
+      }
+    },
+    "coarsen_humanspleen_f1_a50_s202_m128": {
+      "allowed_sha256": "fbb713c9988c61d56fe93fd8d10ee0108a209b312cf85bbf04698f6f5828b105",
+      "design_sha256": "214a66ddbe916de1684e08e45bab732f0c104a1bb7d7ddc0a863f89e8e46da15",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "fd36642861fc9685088243338b3fa6d73841d53580ded43857ce41274e31ba9c",
+        "SMFVI_GF": "96fb0953073a98c5feebc2e61eab2a4da9312003bfc1de598cc0f082cd18cb16"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "ac1b7247a4e26b5144d777c4e253949d0aadc83bf5b68737801b1c2a3834743a",
+        "GF_no_graph": "0e53779636ccf36f5f63ca8ee767b8ebf9302fc9eb13b2ab7197f634243a775f",
+        "Mean": "092664cf12a140dfc15df20749ea9c4cfeb3dddd5468b4ceb83b72a0a95d5556",
+        "Overlap_depth": "836bd7810ca5723e6ce559b4a211107258eb0445d368b5f04ef818455d33384e",
+        "Panel_ridge": "393f051afdb31c694a501f5b45eb27a390171987c31b64e1679df92a02db3f3a",
+        "SMFVI_GF": "37ff4f2fa5b89b100c42537f0f593f19ab06abef0bb394865cdffdbb995f99d6",
+        "Shuffled_source": "c886b4126a4909aab589787859413f735b0af75516b9f78c9d432bb7984fbd02"
+      }
+    },
+    "coarsen_humanspleen_f1_a75_s202_m128": {
+      "allowed_sha256": "0372a4780e87bd6bfdf61dc85f920fe25a360a4f6fd15bc9f94a50f6e759c2ce",
+      "design_sha256": "de4e198ae761989b9f0ab8f6e9521378f62adfeaf647e98d2eb817aaaba564aa",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "353c5da0470c3378923142ef642f1c4a3e67f28e0eea7c17b6a02829f4deb17b",
+        "SMFVI_GF": "1c43c0e798a67d38126fbe961e8170845fbd169008b2185d7670263fbc848135"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "92002e40b0db2b17356c4efb1636ccff824f2ea81cd89afa80da40d9580902d1",
+        "GF_no_graph": "44d70ff940d836eb6bce0357fefd27e92f741abccce06d3b9ae7936fe4f2f301",
+        "Mean": "092664cf12a140dfc15df20749ea9c4cfeb3dddd5468b4ceb83b72a0a95d5556",
+        "Overlap_depth": "3998c782b6d0ca0b6c3bfc01de357916d24eeb9f404607bb216f3c61c535b503",
+        "Panel_ridge": "b06f55c03e7b68a99047a84a8e8c202121ab61f98fcceab9a7198ddcf0099643",
+        "SMFVI_GF": "aef7ebb8697fb339ad3f36c6b80638b4bec8a870e90e0fa31d64905d5dfb915d",
+        "Shuffled_source": "3368e95732f052b4642d69d042adb467c8c9eff3df453651db490ee46b637c2a"
+      }
+    },
+    "coarsen_humanspleen_f2_a100_s303_m128": {
+      "allowed_sha256": "a8d0be4d11468b0b958f24a62880ac909b59f7fef11db9b6f61ea24a1f12d794",
+      "design_sha256": "d8c8cb71fdf423ced3f94b9e3dc9aba853bd2b07d37031f68ef3e394132d950b",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "cb034fd1c3dcb47392097d407c41c8893c2cd91ba5051c3c7c624927b55dd9c1",
+        "SMFVI_GF": "772b9785001b52446849b22ac2e01140cd6b14f3943c90644656e0b2cccd1f9b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "6f066c78f552d2fd3401e66060995ee499c8a9843c7ab0e51da698fe38c46933",
+        "GF_no_graph": "4dfa3b8277df413893e23e49e872a72f2f28f95486ff1d7628128807dabfef0f",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "24887826936b99a7e81ddc01238d23780e3e56e8d2297ff6c2a175e217509441",
+        "Panel_ridge": "0e0ff8aa4341a3a8253c36f3b042c7ff2f37cf6711a3a69fbe5609f7e9ac08c9",
+        "SMFVI_GF": "9d522cacef60bb3ad3da880a77fb4cce3bcc9763cbf5d432edf7cc9e79fff076",
+        "Shuffled_source": "f4af18d554cdfc554501af1ad070e032c6430955a09619bd0dff6f6de3eb0024"
+      }
+    },
+    "coarsen_humanspleen_f2_a50_s303_m128": {
+      "allowed_sha256": "bd3ebab81bd466ffa2749877b6fbaca4d2e6f00ece3e73f47e540a6541403292",
+      "design_sha256": "a1da0f685ad1c84128b3fb131f649d7784d493926a152d176bc7266ebd4e4bce",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "3e2e916cc92021b1925f4a1609fc9613f5d486e09060d3cef22c07eeebd273ef",
+        "SMFVI_GF": "fb0830ab979e327c93e3bea2074b6ead8d6e45b0408915fcff0e7107520dfbbf"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "b4cf0a7c6a9d636ca65ebe138bbee52165d8e71c188460c5570c283fae58b9ed",
+        "GF_no_graph": "402b47269fd536ffb736592f951dd35a0071ecdf5f357b91dccde415ee9ea018",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "3a604e4b8e0e9005cbd13d97e959b3d5212dc73ad5c9c23ca3ab93479515a213",
+        "Panel_ridge": "5cb517d6f324bf7b23c6c94ce96e656462292668e9781915185db4268a682847",
+        "SMFVI_GF": "bae023e7054d5e0beee71f43b32f3dba7db41879b8c9596a57b7a25d7031ad68",
+        "Shuffled_source": "27ded52a7d4bc2fcb21e8345d6b0d4825dbfedc030422188c2805502dd71074f"
+      }
+    },
+    "coarsen_humanspleen_f2_a75_s303_m128": {
+      "allowed_sha256": "68fdc4d2a39939c295297de4c0f82a9d2020162a909aff0bcb23642cfa50dc7c",
+      "design_sha256": "a87ddc1aab2a23c86d6a5b716c2c8b36dc5c1d78bef467601063a32c74dbed4f",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "6194695a8b352722832f50c84a6e5cf49c1df00de433a24a95866f20fc7fadfd",
+        "SMFVI_GF": "61802127ea2b3a56288c29905bb848dcb7bdbce0d152e57961224a1a7cd05315"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e90a47e5456b1ee40772ea22e5a52da23ba96d0e84acc2ccf0b0ae1446b21e92",
+        "GF_no_graph": "562e799f912672ecca660cb9128898c79a87a0a6bd591812fef1fb694ae151ff",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "13ac9e705df253d4393d404f8d07e50e73cbacda27a446aa6f5824300792db32",
+        "Panel_ridge": "f5564f3b1c76fbf7c4d382d191958364564d3d0f43d8de67df942c50d0644540",
+        "SMFVI_GF": "b64170488def8448008709b8c41d8ea27eb8fc6af9364a9f69236733d43d0ac1",
+        "Shuffled_source": "90c254f88b4b58a5fe3d1fbd69ab0eb845520b9252fffbe82df9591f27c5e313"
+      }
+    },
+    "coarsen_humanspleen_f3_a100_s404_m128": {
+      "allowed_sha256": "9cac24a904132dcc941529e95eac1d45190d31a70006347fad982a6c02d3882d",
+      "design_sha256": "e8c31870f42c4f3fede22928747407a76e2b173552dc27fabb227b6d84a0c7aa",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "f5412cf82ffbd979a83890e1518d4bd79544a42a1babe72e3fbae0a053632389",
+        "SMFVI_GF": "294f2f04e99b80188a1e81f3f01167f136f2c886d9e8f0cbeee51d970c156a63"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "5ef6d48d962cbcf88b02bfd161c39910ececde3186e5e01b75f252a78f361b8e",
+        "GF_no_graph": "fba78eec9d6a1727b145e7a1335bf4cd701a1cc0ee26faf9b06ca9dc721df8c0",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "349ae2f0106424d53e1e73307fc1785f559b8678523f936b7bcd2f8cd89ac86a",
+        "Panel_ridge": "e23f49b5053fc3f8e2d664900d357b5df3d79f04314498fc165411f935c151c3",
+        "SMFVI_GF": "0d53acfe561df8cffd0cafb5d0c28fff3d1dd6b184d91898766017befc24da5f",
+        "Shuffled_source": "214ac0c03cdcd6f06d510f6ee276d0bf6fd54958b24c78ea484678bda0355918"
+      }
+    },
+    "coarsen_humanspleen_f3_a50_s404_m128": {
+      "allowed_sha256": "51a83fadb4788d7aded652fceaae6bd933cb0b2bf02e9e03363c35622d7497b3",
+      "design_sha256": "18a377746c840c899e9f6509414a4c38b4a7e1cfdb4791cda6fbe1d07887c314",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "9d9b147e6f4b337b7edb9b193b8bd9bc9973d6d82f5ea9b8502d8710ef873a44",
+        "SMFVI_GF": "788c39701dc97a0b5b680f204dc35e09ab02d38453c764a1cb23416e9918174f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "b7e3ee849be1ee03f00f10417f8f5551af7d796c8b18af9e0c11e475a3008f1a",
+        "GF_no_graph": "3f8f0a20504101853ff49d542d6357afb5591bbe35f754979a87123c6810e843",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "55c0825945acd97b04f0793f04eef4a978ee5b84002e1351d87fd03bcb0f25fe",
+        "Panel_ridge": "ebbb1d81ee61c5e1761aad580950fa563070e5c75efaf0974ed4610de9527c75",
+        "SMFVI_GF": "504135ad296ca2174e71daaf65e90542ed24be3e6116c31e5db6a99fbbd53e08",
+        "Shuffled_source": "b1453443e8ed7b204d48b7b9f4d4b6e2dd1bebb0cdeef73781e029970d406138"
+      }
+    },
+    "coarsen_humanspleen_f3_a75_s404_m128": {
+      "allowed_sha256": "50dd2e436d1da7293859ea8ca4ef78b1acf26adb8472a34bd240bf299679e810",
+      "design_sha256": "e558d99b8b738cc2d30803be7b9ed3c2f599b9c235cfd33985201f867cea17f2",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "0188d2e5c202164060346a0c4050f72c44efbae6e4ba1e8a8c9bcde42df7e0bc",
+        "SMFVI_GF": "dc6dc5866b8dc204750af407d7626f7217c9896d61ffb985bac8d703191028dc"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "a2088c433b4a416a0a7d75a799e901645779eb87bc25a63c380a8e4f7a567bbb",
+        "GF_no_graph": "9b05a27e430fa89cc97565aa6a9972737f43e53aaf40ba2c6787f49368c8ccaa",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "fbd1f1c6203faa7288d0d55d02bd35c3d31c997edf7d2e7d20d3ed940e4018be",
+        "Panel_ridge": "6ca1a734d6e8cf1e19142e59c4d748d96800a32660d5ef980a4d3626c1b4a7c1",
+        "SMFVI_GF": "5f5fb10ab81cadebe69fafb96dd84526300985bd3c674481ee7b0f3c214d3c5d",
+        "Shuffled_source": "16ef806cab25c5fe538787ee1fab4b3af4f9c85b885371e09061d9fd179b9600"
+      }
+    },
+    "coarsen_humanspleen_f4_a100_s505_m128": {
+      "allowed_sha256": "527789794d2ca5d148f98ea69d563319cbc514eca458cdd444feb61182c3175a",
+      "design_sha256": "6565272e77ad064d76f681c928ecc1111c178bdcedef6ae6765e8392fe19015a",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53bbbc9b3a4fb2e781bcb7a102cad047beaf9de3a9f6bcd3cbb1032011739018",
+        "SMFVI_GF": "680222b0b339cedfc76276f6f8c523c47d4919dce81a040f12a0eea92c4fe4ba"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "cc436de390e0358cd3b95afed37aacbd936bd2a21791f7b2c48c177f95e90191",
+        "GF_no_graph": "cf9386d1f60f00a04fd979694a3d4311a287ea8c16a517d44c7a4ee4d403436f",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "fa1fa0a0db38d857345dae28cfccf6a1667eb399d8698a393e56fa817f9ee519",
+        "Panel_ridge": "064583c769d6c2e9974ba7e0eb1303f747475d373324946705d11a4525e4cec1",
+        "SMFVI_GF": "0cc72f7c3356660df974f53efc7d138d95be1770001c954ca168341bdfdfe61f",
+        "Shuffled_source": "f90fce64f78fee434df83d51ec4e0fc6caefffcc506f22c0eeb1219215c0396f"
+      }
+    },
+    "coarsen_humanspleen_f4_a50_s505_m128": {
+      "allowed_sha256": "2aab275f48185bcd7e413f3522f3aeb6449712b92a9ff539d41c1c94f0afc42b",
+      "design_sha256": "4026d29bc320ee4771f71990967311d6c29e169a5285e4c6d41b496fe0581e57",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "bfdcf5d3cff22f9859265ab550d3ff2f5a5de77839f9ba21f0007941585297c4",
+        "SMFVI_GF": "8624ec715025c6f3e31dc73fc722d72b27c5cd53d7fdb220769f9bbc11b226d6"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d2b04762c30b77899bc91efdc0731825b230c1ed67b24178eb353f540cbfbc70",
+        "GF_no_graph": "2e90205b1002a597154e214566baef297b04c58c8103d88faa28f16a26e4c465",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "a132f37552414c3d8fa2ae66bff381427d44c00e980c2f1d723043495b5d3272",
+        "Panel_ridge": "64396bef1fa0b3efe1c37ab37729fe8aae44fdce3483e5f012ef3eeb95a9fa9e",
+        "SMFVI_GF": "995cc8dd5d957a1de8a17702ed1427011888fb032c40dc28cb5175a7b76a73d8",
+        "Shuffled_source": "9a90b2fa4c4ccdd51d7f3d396b6327b73807805b80adf84bb3488208b797f7fc"
+      }
+    },
+    "coarsen_humanspleen_f4_a75_s505_m128": {
+      "allowed_sha256": "4ff33f1016c506b90f81eff61bd66e2bfaf9541933245bccbab00746fb04e580",
+      "design_sha256": "4db1ec49c7a37df2dc2527424ed6a6e594110b789d232d8fa9dda4d78c336cb0",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "ea2074c03fa66d6f4f60c0ee23422adb2168ac22cd80d2eb085ea049b643aca7",
+        "SMFVI_GF": "c338785128e44b272313f2b34adaa45d45bbf770d5a8b9f557e0d77d6f734c5b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "af2eecfdddb341601677ecddeb115d40756a934ec9004fca9694a64ee4b481cd",
+        "GF_no_graph": "dfaa7b25e9acc36067b806a79832bbd160d9e2047dff42b66ec8b82e41ee8d07",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "1e238e0436e43d1270b1f35551c1ff54f78012cb73740c4941bcac750f1d8824",
+        "Panel_ridge": "fd3a649d20189ebcf2887066b0dfed48e59a5851ef4ac1ca6590841fbdf6ce13",
+        "SMFVI_GF": "9aa6e1f435ac47a6a691d994ac89b06110ecc48914f035fcc67d6c372490d92b",
+        "Shuffled_source": "bb03cd7bdf8ca22f54b7289a49b81fcf91d54397fa7574ecac6eb472618bb199"
+      }
+    },
+    "coarsen_humantonsil_f0_a100_s101_m128": {
+      "allowed_sha256": "af43876a51a7305b62871a01636a86f6032841407b98984004e15d7a119edf89",
+      "design_sha256": "8873abccceba495cb820da946e04c12f55d86c5d16f2e7c3ed2e544b4a42769e",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "847062ee8e0506ae2ca32c4969e4a1b5a8ac0741eeb882c42b3af85c8bc7cd22",
+        "SMFVI_GF": "91a354cd7f73d055b8b0d96fc4ee9540bc48ed1ac7ca741d9ae3c25b1327971c"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "7e07bc566fdb2ebffb8a3a437b0506fa21aa33ffbded0a3a97f805e373dbc9e5",
+        "GF_no_graph": "7c3642ba2fb7a4aa5f88b7130e3d0727bcd541ed0426d1702ede33527a39d4aa",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "c353d28270a10b3370a86925c2b8e986e967a199073835c6f70497838988019a",
+        "Panel_ridge": "77df0cc4e4d63fe7c719af3afe0790c535360c88a3bbc815b3cf994418d39555",
+        "SMFVI_GF": "6a2dc413a8827279795f04a1a4cc12e0e51ceb59768395fe2d5eb35b6e4f2bcd",
+        "Shuffled_source": "8b874bf9b68224e7f2f32f225b4866df994a88112d05bc09070af3c348fee015"
+      }
+    },
+    "coarsen_humantonsil_f0_a50_s101_m128": {
+      "allowed_sha256": "c898ce04b0525d7ddd8fe0bbeed965fb9965140d1a08ae2c2d770b5db4aae3d5",
+      "design_sha256": "46baa0a6cd92d553a8319e3390839725898e9ed6813d8c960344e18e04084ae7",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "662faf198225e9e1f749584066229658c72e4ad901c4ea0dbb4de4903aba49f7",
+        "SMFVI_GF": "2155b0022ff83790a2d3a2c73aee044e9f60b04d293e350758ff844a949d7a1b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "2dc2838a2f953e8f567a055c6655da0140ce819fd29063af6e0f718441181345",
+        "GF_no_graph": "20fee49b73f4d1d9f530596b18d25f717908f0492238dcbf75192d5b4306e220",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "8fda0dc082d6130aadb16b5fefab790dcdf5b0f37e31b54fd771bbdcb159d2fe",
+        "Panel_ridge": "9c337ce334f201fa1f4c7c87d52d6145eb6e827c55591bbd3ddcf1c877cdb3f9",
+        "SMFVI_GF": "d11d3c66a28c4adec9840ffde858d2da8530b960208c8f93a8091467244ae46a",
+        "Shuffled_source": "0965c06fdf96fbe7cd02b87a25037abadc6f5e2dc54fd2cff02431377fa93dc5"
+      }
+    },
+    "coarsen_humantonsil_f0_a75_s101_m128": {
+      "allowed_sha256": "61051ee81ad0a8cf250c3a2c17f81622aaddde10e20ead9a5e06bda7b05a23e1",
+      "design_sha256": "76e9a944657c7275ed3e6d3f8cdc339a2c902938de82d7d36c84841b450691e9",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "d5bfb6c47edc6806a6e1f7b26fec9cc4361b0788598b569d8e109fed0145819b",
+        "SMFVI_GF": "5fb5a88696a3bd264d6979bd09aee64869911f3dfbf134972f4c99aebf0e306f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "06544f93e09e5188eb3991705bef625642446d43fa73cbabf6efa3bd3ac5c1ec",
+        "GF_no_graph": "049d530de815a62714d91577b3c7cdf2b8e7ffde7bd77a2244e51eb0fa49483b",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "19516d0a43ae5b7ecf92ee535b5684ff19a8ce4be8284dd0f6230d7d5c50655c",
+        "Panel_ridge": "867e599cce38453f94236e8a56df12bfa3bb2ba77b27b8af7b0dabaac26184f5",
+        "SMFVI_GF": "82ce1fc63dfa46a34f0b6ec1dd89ddcf4bf3636d5c9f9c5488c28a284510fbd9",
+        "Shuffled_source": "8cf4a408cbfd8b6ee6a710913232cac1b993ce06aa9309ba0d0bdca06275110d"
+      }
+    },
+    "coarsen_humantonsil_f1_a100_s202_m128": {
+      "allowed_sha256": "79b283e9c695c88f5314819aabc09024dda0521459aacfec26ea59808d189141",
+      "design_sha256": "72497345752b1980a79f37adc7dd9f9be37d6ee4a32bc24d2309710e5ec713dd",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "b65cfd8967244afead0b54accc4e5d6576c171e72898d9132f61e0ba52264f27",
+        "SMFVI_GF": "fc14716af81acbc1d963c87c34c2f4a47e1b237bcabf64e9868180f666f2d8c9"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "27dba95be3a45e6ad2f0f837299cca28164a104fdcc2a90de7b701a6608a091f",
+        "GF_no_graph": "937a866456fdb831386d1e0f9e2122c8731afe08b8f60a616467f818aab1cf2e",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "2076a3a999b575e899a66e802964d20c3ea4b1aea89c41bd7539ac47d6eea495",
+        "Panel_ridge": "6736811e42ac8946d62a33d6796c2dee1fb5344c3dcd0db6041abf6f3ddc8c59",
+        "SMFVI_GF": "76bebdb66d12ae3a9e24386ddaf1a66b838ae454115f167502e974cb7e15f695",
+        "Shuffled_source": "50155e7668094adb644d506a28d4ec8b1b57bec02178c4c322440beb39838374"
+      }
+    },
+    "coarsen_humantonsil_f1_a50_s202_m128": {
+      "allowed_sha256": "37e4885862aff8b6f287e5780122a1277a915de613a19031df1cb0f5c74db9c0",
+      "design_sha256": "2996c97cc14ac2736ac64ba1741f5d1d75ee42d0be182c05112ebe78746a2f92",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "baa5deb4330434de3232689233beb798b2b1bb474acbce379440cbe7be071440",
+        "SMFVI_GF": "2acdf14cad31d11663f1a4fdc77efdcbcb5a1c446a6090629a0721e57951308f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "aa3ad33fd6308dad41d1e5069bffb6bef7f313c92c0bc359c1a03b3c38806c0e",
+        "GF_no_graph": "c3c60f2350232fd911c7336e6589fce1139dd1fb26f505b66b090a0925b7c31f",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "9020bd710602e28200500e8ff5e236e0c76eee59fe9bbb0f0758d059782f21f2",
+        "Panel_ridge": "477dddc46b60b618ebc5fd75b4206fed90eb438c8cc5643ff0697079c713d53c",
+        "SMFVI_GF": "b4a5f6d8edcb6dd80d1cd3116f0a87c08f93dd47874a9a164898df5727d69999",
+        "Shuffled_source": "ba218a7b6df75942e5f003f240f14472740a179c4cdd60baf340f8a8b3007a94"
+      }
+    },
+    "coarsen_humantonsil_f1_a75_s202_m128": {
+      "allowed_sha256": "effcc78fac78232e9595928e29c875a9fb3ceceaabed0b5c1fec0fbbc587d58d",
+      "design_sha256": "ff18b1f1d3c6f43230cab8c294ff41089acd372ffd8fba47ae02a0033d0ab218",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "11b7df733261fc08c3b91dd0c7f8efca97eefd9391c1dc280dadf6a18fc6a8a0",
+        "SMFVI_GF": "209365257c9d5826755555f082934fc0d581619a5a195483f54b49feda00468b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "cc70e8fc8a2786c862e1a56bbef6bd54fd0c0b69790617d15c8a7d36fd8f1afe",
+        "GF_no_graph": "19743500c3180d810f16aa64c10040344bf3567b431cc72f370605d89cfa50a9",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "6341b52269024e32dec7f66bb31a17f74df42aca8ee13f6bca3f4781cd9f2526",
+        "Panel_ridge": "e9d2a0464fc194364270941734836145f3ac1ed86c5ccce126469c4b22b98fb8",
+        "SMFVI_GF": "7d9bfad8d597f169b2a337446ef1860233e6769185e0ea0060a46b4568a21758",
+        "Shuffled_source": "3560e42031747c86e068ac1ca6a71f41991451699e2fef3a2b58ea534e248e21"
+      }
+    },
+    "coarsen_humantonsil_f2_a100_s303_m128": {
+      "allowed_sha256": "534f723a7e8d906e9c1953915fdca8c2cc4a9c8519886ce9eacbeb3e70f68550",
+      "design_sha256": "1721ecffe2e8bec843d609fc97829e8d27a00dbee7232c062fde0c4bef96a9f7",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "a29082b6a1fdecd8ca04fc06e49f2db5227af848a90f3110dd9fe10b82dda051",
+        "SMFVI_GF": "1f72aae9659d4c65045b787584571d5f41e3c688d2d43dc4cc4c3e981deb3e0e"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d69ecc73d1f66074ba5b048c155a3d8b864609e93f0027974f90eeaba0bd6696",
+        "GF_no_graph": "cb3190976472b5534d93dfa974a0d2a9ee50ed6d2da450a3d1245fa3652c6f65",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "1b2af4a96526f7ebe7c48460f76e271e447f8bd12b73c44a9464e2674f878c14",
+        "Panel_ridge": "d5686ebf6f233e17c72c1b3e7eaa5d499c99e79babcb3ea3490c2e793ff3268d",
+        "SMFVI_GF": "1a0499a5687a9952a3dbac6d2a0702a223dcb60ffd3b9fd7f9d806a529deb358",
+        "Shuffled_source": "467191b69881f26e1b254f4fa6049507ee32fe39d172f7dd3842233cc9825280"
+      }
+    },
+    "coarsen_humantonsil_f2_a50_s303_m128": {
+      "allowed_sha256": "3e65b83c233300f05bb8b58ea884eeb5dc59a367aa80d41cd37db7aa109311a7",
+      "design_sha256": "5604c7bc9c0f3a129aaec0a61b2bee7bc1e61c2425794b976527d15f10bb9727",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "a95553cd2c010ad61c563e32778ae18da5e4ec91cfcf230209711ca19c300802",
+        "SMFVI_GF": "5ede28a5a4b2fa8efef08d2bf4edd0676eb8392541240dd0e186f24d642d22e2"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "09d4db21018f45256193e3fd6832668f52a2c7a2866eac2c36c64b78ffd596df",
+        "GF_no_graph": "33e7f240d1f571198814b165b3da888d87a8d78f0dc784ac7eb1ca365b120630",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "c689710f5d43183b1905198cf2da4751282ae232baefab4c5bbbd26c935b3a2c",
+        "Panel_ridge": "6ae787878e33702f667c0c5aee593ac0a9ec2f0b6f3d5a9705bea2a05308f0c0",
+        "SMFVI_GF": "2d7d4f26089b237a7ff93d098ac8786d983080c603af77e2f9a1310df155c6ad",
+        "Shuffled_source": "185a8fdf41f5583cea77c9d887ced6d4e606cd795f1ff263e1e613ee0405dc84"
+      }
+    },
+    "coarsen_humantonsil_f2_a75_s303_m128": {
+      "allowed_sha256": "001168fc18e93be13508b25e7292b5412d8cbe051595a17b54aaaba8820dae66",
+      "design_sha256": "0c95fe7873c87a8af16e4af22ddf6c12d41172c278eaefaae6bff9fd46db9b20",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "0f8f70823d53808efdd7f5f751c58d315a8cb2e4843a04e4eb77f4ba6af209ef",
+        "SMFVI_GF": "282cdbbeb67deb00a5369cc4c256453a7b54790d9b4d97f810a8f629fa54e9d8"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "61686056f6c80d163aa9d62fa5ac7e3e32eca5d8d2bf7979baa29208c76b74ac",
+        "GF_no_graph": "4dbc18dc720d6259227e314c538a42fe3d921fcc80ad2d1ee505b1cbe2c7f91c",
+        "Mean": "0e8b6361f65f3a92b0b60346cdeae7b0be67185dee6322cce11fea73b602e6dd",
+        "Overlap_depth": "686823b76aef54c6cb8628fdc0a71427fce1eb6203fe034f9663db58788c342a",
+        "Panel_ridge": "27fe1699b69e16ad8cf8a7315e61cf10db327f46b147255e7c43646849d923fb",
+        "SMFVI_GF": "baaf4fd055b5200dbd9ec24931fbe753375ddef1c2f2101bbd89238f60eebc57",
+        "Shuffled_source": "c5f6ef716e3d076eb2f1bca958cd0292d4c6765791a25c3c92fd9dda9e8345d9"
+      }
+    },
+    "coarsen_humantonsil_f3_a100_s404_m128": {
+      "allowed_sha256": "dbe468f7fcca6cf7d1acb64f5a4de04761715d694a7133d8f604cb2136d1bf9f",
+      "design_sha256": "118a10bb0cfc96f88669adb6bbb59d994c54eb545de289a085229c9bd68a20d4",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2453399467084d981e98e04995c8d2cb60e6ed5d65d57aa12419231357eae28d",
+        "SMFVI_GF": "9fc3e76aa42edf2bbe8dd3bbd1ad9929d1dc90fd9966a0df3747d6cd0452fee2"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c4d1e5c4679c959c2cc362e0d4d6435f76ff986db67e717c9479735fa80d2f54",
+        "GF_no_graph": "1a9c406169a940046624b453f5443cc36ba6a52068135b8c4762b890cdba27e0",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "8bc3ff1e894a099d7fb0c97821105e53bd4f700b90aee81a79aaf4be0561b25d",
+        "Panel_ridge": "2c96ac8c8f17741efb9aa68534392ea70db4865151ba2f0c28e742e807455057",
+        "SMFVI_GF": "d139deb9987764e6e630fdd7f3f4a022e5eae6da4afadbcbac4ca75f0b0c0f3c",
+        "Shuffled_source": "72e85bcc8fe1e5fcd26c6ff3cea6ebc5e61c259a748e025b2f42b73a5773b630"
+      }
+    },
+    "coarsen_humantonsil_f3_a50_s404_m128": {
+      "allowed_sha256": "21ea704b666a2a2a1be47ee73172b98781036801a8c2ae2599b84562a4b32714",
+      "design_sha256": "8a0d45efd4be99d2c8676ff85520ce87e964d639a19caaca3b92d13485527be4",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "af53ec6f697a9f71d874bc663ff4ec80086e3908840abc2ace02d598a077f236",
+        "SMFVI_GF": "2874afe7eb4be7ef36d9803f9a83773611a362c4269b895d87a5a32807b4c116"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "822cbf339e96f10b38ec6eb419c82178a4886d6250a5db3bea8f052b91666ec1",
+        "GF_no_graph": "073cebafd6ee04f0e8032e6a7e7d2e14eb0fb4bebe037065300524cde30dd516",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "1b5724510bfde098207ebbee2a087aebed962072b832d6b0d75f120811510488",
+        "Panel_ridge": "e269953bfb8780b2cad5d5bae0833ed8836fc126e89d469d51efbc4ab1f20f77",
+        "SMFVI_GF": "52154e5b82e814a9c0e0d58deb77cacdeea26f4aee3d2a61ed5e8db3b76476e7",
+        "Shuffled_source": "036bea9dbaccbc49e3f4d585ae13b2cf21058475e5987e73a55ae12576d42b23"
+      }
+    },
+    "coarsen_humantonsil_f3_a75_s404_m128": {
+      "allowed_sha256": "755c5fdf586d867359e4e3ea3c2c78dcc92ae6a01a92ea7c43e707abe223a440",
+      "design_sha256": "d7f2c85d4af5816285a0cc052df18205d0286842c22dd0fb5e2d1d4fa8828c36",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "37d66b7e8b09873b9f12b1e6d067a78041f3a1eff77e0ae33637494817a9cb57",
+        "SMFVI_GF": "9f74eff61e5e66ddf2d2cad60dc28312c205e6d170b47bc6b884fef1d8b17e9e"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e6f35cbd741b92e98ece1cd0885edcaf31b4125cf91fe5d026106d8c746c6f93",
+        "GF_no_graph": "2d930a0c88ba4966163eefa2d56fb86402a63944c0d51150bac3bbface6779be",
+        "Mean": "9bae30e96016a9dc64164c74f390a3137eeb6ff5ee0bde82610aa8c5c8311d6e",
+        "Overlap_depth": "3992d6ccc3ef67611df1c79e3869e61853617dc1dcb7bcd4da5fb993253ee6dd",
+        "Panel_ridge": "df8542c04955725c2059505c2c00c3a39e645ffc833cc79d977f1a39bd3804ab",
+        "SMFVI_GF": "62b647d8dbd11dfd06b0ecbed424ad74b8ebabf2df0b4f977b7b39d443e4c17a",
+        "Shuffled_source": "9215dab6c19dd29eb0d073f91b6cc6eac5a7bc5cbd1831b24c88489901b5b474"
+      }
+    },
+    "coarsen_humantonsil_f4_a100_s505_m128": {
+      "allowed_sha256": "a170959fea4955c7537b794beba0cd21689f8f5dc6c2dc2062a04a5818eb77e6",
+      "design_sha256": "2fa031a83fd38955dc0b2ed92cd21c9f4b066c3c3d7d345469ecfdd9d0bcfd74",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "4aafd4e349adbbf184714c55e31ef26387c6413d480f5107886ab684fbb19a85",
+        "SMFVI_GF": "08deb04608ee9d5231c5c1498a7262ccf41a1e866ca3a3002a122b52fe8d36de"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "edd10f2816e427a5071951027e179a17b7ee27514104faefefc8d6132fc38967",
+        "GF_no_graph": "c4cabda489d447ca4f04e7d8c3c7220cd6fab4983c56a5de6e72a66d1df5a0e5",
+        "Mean": "abcf01ec4f9a36fb098a3b5b2998ea38628dd36f3c108cd71d9b464e8c1b48e7",
+        "Overlap_depth": "5a1a770d61745df470544f13ac8467ddb2c8afb75b946ea577775414adae207a",
+        "Panel_ridge": "d0ab1b0a2c9411b5aeb287c9b957f2c0a5c493e6b72c733d409d6409cfeb7b0b",
+        "SMFVI_GF": "1c8ef0620cbfbd12858b47f4e915bf354a9e4d6e594d5fbbf484e596381f9eb0",
+        "Shuffled_source": "39a984937d4f6da0743a5838e9de6b971e5d1056e41ef88d5c0e08c4d8883f68"
+      }
+    },
+    "coarsen_humantonsil_f4_a50_s505_m128": {
+      "allowed_sha256": "781469e85b1bad0126027aa22f921751d6255f793c01be187b097b87a2062820",
+      "design_sha256": "16707c39a0255c9dde63efa4b78b76f9b948c6e9a7178d642b80032290e4140a",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "e835a09b234ce369d61acd0e8ad7856275a12b3ce5b7bf0fab01c8a077a4343c",
+        "SMFVI_GF": "1676ce44523df8e3306804773b76de065ab1438386ef86023d1fc07f0d2b667b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "31fffa9ed6e139c025ea73855e97bad1fb313712932da93348ace3a467de36e0",
+        "GF_no_graph": "37a7e0aafefe973fdd147659a6bf8d37e7b405a4ac1f75926b59078958ab52a3",
+        "Mean": "abcf01ec4f9a36fb098a3b5b2998ea38628dd36f3c108cd71d9b464e8c1b48e7",
+        "Overlap_depth": "3a3a4b75b263fbc6563ba91ef5c78512c5188671eee23e630ae9b4ddb0042f16",
+        "Panel_ridge": "3859b65006bd37bb67dca6a9420d40b6a32a5e8cf29857030d2082277fcf2552",
+        "SMFVI_GF": "d90fd88ae639f42c004aca71d9c7cf0fb003e06c7e8326f270c1f4dd4a7900a6",
+        "Shuffled_source": "3d9d5892f04b9ecb7a4b83acfb3919c893b5b2117c0a0c7752987139ba3754d0"
+      }
+    },
+    "coarsen_humantonsil_f4_a75_s505_m128": {
+      "allowed_sha256": "92e180db7fd5c4f4dc3b103fe444dd05d3d39642a6af1fc92bfc4dacbe68025d",
+      "design_sha256": "038e952e62ce771cac4f9fe3af0199f243129c0520b56d05b2e7192bf4ccbc7b",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "4afb2abe0a62a9e17d89aa8069f3ca85ec84018827a9bf1d3a71a33ad21ef536",
+        "SMFVI_GF": "4aa4324b8b0d0405104d7c10f9a37bb2e4e180eb84fcdf93ec6dc86e019b9af6"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "7f0b4f60b61a9a8917ff6a401cfd75e78ac20ed28f78b307ed08ff942815c5cd",
+        "GF_no_graph": "7574375f9764d6a95c2f8f0cebdc804f694e8bbc9447df12281d926f2b55c683",
+        "Mean": "abcf01ec4f9a36fb098a3b5b2998ea38628dd36f3c108cd71d9b464e8c1b48e7",
+        "Overlap_depth": "6a21442df4b1811ab38ded465c8728b018799e2887e1b5cbb7ab0d58cf8980d6",
+        "Panel_ridge": "9b7f60bf3b8961f05ee79efac2ee1ab0917674b50ba85a4c7df87e832cc4dca4",
+        "SMFVI_GF": "e1deb0ae6064aed993b83028d788bda13934a180dd5e8b884c40cc050d38d786",
+        "Shuffled_source": "0fa6c90faf0870945821e77418d023edafedac226279e500e68c28fee3ca2cdc"
+      }
+    },
+    "cross_visiumhd_bladder_f-1_a100_s101_m256": {
+      "allowed_sha256": "092ee937fdafc4b2918676b711b75876beb89c3e698d1deeceef7e49d9a941dc",
+      "design_sha256": "b1a016f498d06f09e2c96dc5b2e113d1b77b404733955689ad0b215de95a6f48",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "53f7259b975f2aee6da7de923c17e2248b5f54a408e1ba57e0d091da9d635ff7",
+        "SMFVI_GF": "b27f6b726fc1da1e76aab3d4b02efd144b4540157c90a0854512e2a29f6d0137"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "d4549533b34dc06ffa4d1d3588ef01eb9468dd44860bd5ee1d380b456cf82082",
+        "GF_no_graph": "35f7b719a73a76d5cc680f3c2b6786437ae22afc8e27c06b4cbdc5b34b4b6758",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "abfa531137f57ba7896f21a974889eeb76c3f494d58507340a0a322e45564aaa",
+        "Panel_ridge": "8516a16009171bdc36d29a8048fc537ebadb2d9a46a5d9488ef9d75a094a1375",
+        "SMFVI_GF": "796ee9cc5dba31d8f9ea62ab6890fb5bab94c945a1e0e0693f754098fb23202c",
+        "Shuffled_source": "7f5de5e1e0f550b02c5e83577c855afcd7dcf1a59803eba995f8811db6781512"
+      }
+    },
+    "cross_visiumhd_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "ea77914e16d44cd2f4dd8ddaf3a9c56618e1a99264c6e5e84efffe00edab41db",
+      "design_sha256": "390b581277e9dfa0c1db80913fae2b47900f96955956dc62837ec8584c2ad83e",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "1206c97411200002202732a4e9f8cce110651fc6e8ae1ac17b1e0d60b939f666",
+        "SMFVI_GF": "81566205976c537de87d6808cefce59dc64bc27e413e19e00dac3ef71e6fd314"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "064260e16cd22d6f3266e9af7abc741d3e1f3837d501c1598263183b895d4d7c",
+        "GF_no_graph": "71b43e840902bd5eae02c69bb1f3e778fd28842052664f75a762cc4754955641",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "2de30fa0e9da7d0e1f1f27c229a4513f4da73c1259e0fbeb905d386ccd83c5ca",
+        "Panel_ridge": "3feab2182dd8a53f44cd6616379a031ad956566b08ebc94338aebee128cc3004",
+        "SMFVI_GF": "d7d642bc0437020913871c1618e8a31c0deac446624aafca8c3629e4ca6037d2",
+        "Shuffled_source": "c1d613363935071799a6d20c2ac16fd72eace2d399f92babdbde151f9cf63ed5"
+      }
+    },
+    "cross_xenium5K_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "de0f494081c7af85f570c4e780f5e4716bafdb1292357b7bc84a7a817e357faf",
+      "design_sha256": "7b216313c13f4aa780a1d88dbed678c74a6bbd2ed827cabaec39acf0612004d5",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "7a2ca91725f8a4420952d7751c5509522b4b8c01dd3185807fb2c918482bb077",
+        "SMFVI_GF": "7810917f99f50e12d70f42f1dafdadd62ef60e83ab2b1ec0782129b64110b2ed"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "68c3c013756d21f0485e09a07296b072f19c9f8767ab6020f6e06b8192dd23c6",
+        "GF_no_graph": "8b3084392bef322f7c6594c6c826d6024144983a5ffc7802837733649cdc3e22",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "2ebda776645ef979a440371afb1f7bdbbb18ff1a0d9f587f4548ec984d2b310d",
+        "Panel_ridge": "088ce7dabf905d3bda513716b2f738785e4c6a3817286de5c82332aff0915ada",
+        "SMFVI_GF": "91903d8f475a4aa15890f81f2e517bd3f68e8b2f1f6d02acf2a69030558b34e8",
+        "Shuffled_source": "27158f6b95e4de1fca68f8c51c4016c3941371cf6ce2f4f060b83d09a1b2ead8"
+      }
+    },
+    "cross_xenium5K_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "843065047e02600ea65ea76cff95a6153933effcbfe67dee5dc7876813053817",
+      "design_sha256": "72856b1b7837a049d55bf0d1f30375016c61a1abb68f292955c56188a1ea6f2c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "86553060089736e268759becaed4555dcc5d9b7917c2e94e63ab41fbe8ea43c1",
+        "SMFVI_GF": "608593a8d9406efa954fb3b9ce12aba79830768d197e2db29f1249e8c70ef6e2"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "8ec15a37a2c4c219981216676b63606341bf347000c914bd73b06ac7cc1511e0",
+        "GF_no_graph": "5d919f31a61dccdfd8f8e689b7d2279cd9a7cfc7780d15b65f7b175f103daabb",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "7c33cded3383724e8b8f5b1d34193648ade250bb8c31b6b86e9fb5d50a62fc7e",
+        "Panel_ridge": "9141c6d11c04d41716094391397aa47a76ba8e66a52f941860b8dc632bc55b5b",
+        "SMFVI_GF": "f1edb5c76306cee4393746be7b1bed0a317dbc455aadeb5ab8a8e4c333a8c808",
+        "Shuffled_source": "33246f3aa986a7559a793569acbff01c98c7e11846f55a0df73526ee820b623d"
+      }
+    },
+    "cross_xeniumMT_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "24ab110ef3dce2f9304b2f45dbdaa8560be3b258986e9c66e59c51b524db9478",
+      "design_sha256": "2614ff55adfded5c64bc0cd1eb08c6d00ee72d90f3c53553eb143c8be6d25955",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2f7dc5fa0d4d5df34fd48973f5bdf7e376d6f9c015c29ed868983cca91513c37",
+        "SMFVI_GF": "a7330a71610716cec05ee95b7fc567e84ccb633a8c5c605cfdc43b7ea619be15"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "b6c04566f3eae1f6f47a5b3bfdb09a02080a7cab544d5cfc564856292c2fe9fa",
+        "GF_no_graph": "60ba8fac66dfae63ac5c38dc427c120c5b920d2d60904bba907a470269a17d6a",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "9e7fa3e3eb3eed45a1082d2c943667fb8594f8aca6d0fed4b228dfec856bbd73",
+        "Panel_ridge": "3a0a632722ae81fbaf376b5f5790230eb6f709705a61d62f29d14c738b867a2a",
+        "SMFVI_GF": "e2afe03de456d0510acaf107d376a14fd75b27c17fc87495b02ba1674ad6c076",
+        "Shuffled_source": "6473d9e296ff9cc48fdd24c3c7f780f78b69454ea0efcda55a9658fe9df2ab85"
+      }
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s101_m256": {
+      "allowed_sha256": "dab8f26b35d407e87b8c95e447f2b7445960495f83c7019bedb3b33c97ed5595",
+      "design_sha256": "76697cb933adfcf27d08f8318efe454b3b58cd9188e2678c2741750fb4fac55c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "b8f6c5b788b4542a8f9567b91d20ba15c5eb59114c72209525c596ead7c316eb",
+        "SMFVI_GF": "7a229d24ad99435b12a1479507a1fe2fc02b98bacbfbbd51ce6ddd725a1a807a"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "638e1dd458f9430e5c159c3a87ef297e565eb7c5dbf1caf77c29c2bda46c5a0c",
+        "GF_no_graph": "a25042b20ac10a5729c5abebff8331beb32a65bfd16e2a41afa4279fd6459d1f",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "be1f2d3226e4e220864acec9a4a4665b03931aa02757a1386f88c39cb8e02ac6",
+        "Panel_ridge": "cc8210915fae48f0cd9b229a45b7c3f3bbe15221533bd81a137c92416056b160",
+        "SMFVI_GF": "de5208cc102f2ae9bf0e746ebe590b6195998105d465147917ff02ae8a5192cd",
+        "Shuffled_source": "12dfda6a0887525cedb3467642b9eb93503090053f5e4d335599debe45d02562"
+      }
+    },
+    "cross_xeniumMT_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "82bc0206361f66eb8d7d0e9dd613efb4ec62fc537e0cb328b0c343abdd74f77f",
+      "design_sha256": "59dc58859653b6d10743b5b280ca327423b98425caba7aa47e15640bde675788",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "32f415cab90467e9270f5ca92c432fc77b2f280dbb64728ed20b9e1584e33697",
+        "SMFVI_GF": "3f199dfb119b828a5f91c0ac4c02f231d26b897cb869033192ffd54d39bd798d"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "5f39d4f35a200d497537dee14910aa557017e3255b37a94eb09b15636e200515",
+        "GF_no_graph": "1b933d93e6b81fda506d709fdc7c0d7551c92160c9bcc7cdbc04f01e6e4559be",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "559e67d767c5cefc4aba2afc669feaddd3071fbd22d9fd0e6b359b4d881beb39",
+        "Panel_ridge": "3fdd48e27fe2aa39b638a6717e3f637c4df59b5ba5e3d47b4661fb84c315ad40",
+        "SMFVI_GF": "a55bcd7f5228fb6c263f3be41f9781b90d2e82087679b024a8305d2f42c71c11",
+        "Shuffled_source": "4a86c35c72075b3dcfcbb8e0e1e8a27a230ca47515d64c7478a00e8843a65a1b"
+      }
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s101_m256": {
+      "allowed_sha256": "6e2533f457d93cc8bf0b4f1bd5f1f7e6644b9cf1595d098671cdefd6ceb6e97e",
+      "design_sha256": "16b1ff1d11bca6b83ec4bdd93a73d9c121d1b41fecdaa1fb7aa4411b0cfebc44",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "44b31945c1732ca1c42a33b59a2ca64013e62151081cb70b33e0d081a7921c35",
+        "SMFVI_GF": "050effe4973b3bf8ebeab74ec1db77f59f0c0d6446aed8589185dfa4ecc5f7b2"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "4c4bc72649dfbffea4b0ee63c60cb3bb2a054ef29b7f27918d467b1d2dae3788",
+        "GF_no_graph": "6c9781ceb1b74a97304a0d83bf19c863dc582cd3fc19be377e07f8f83b4d2816",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "d57b678863fa1a8b93e18d90c25f0d5ba35c974d7d45fa49493288c42312ae2e",
+        "Panel_ridge": "0e8438eed2a800b0107fbfab1cab98a1516bc91f9f8242a3e235bd0d52e7187a",
+        "SMFVI_GF": "2b212f9dd50148f7a972a132898ca6d4e6ea02503ac65dd190e3dd5ba8719006",
+        "Shuffled_source": "6aed1e2797700c63ecf76e09a4e5384ba003c1e9e27ee9a7700367c424dffdab"
+      }
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s101_m256": {
+      "allowed_sha256": "275174a65dae1824bc7b3fe86963e0cade7de1816091c01ce73736d5b50092c1",
+      "design_sha256": "a2fe71296dc70844c5a3fd62fd41c9bb4609ee050e6c7f941efa968f13f68138",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "99a25877de44626bd58bc7137595c1e7451e082ebc0ecf907df674a56459bd7f",
+        "SMFVI_GF": "a211ab30db446eb5bf1e28e3922821d1c591625937bdbfde4f2e7d341a62735f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "2a1a428ec2eea57291b269432678936e72c8b4eac67f3d25e95710faef6713b6",
+        "GF_no_graph": "f01dc26c811e029b53c31c04809dc949931041d3f1977dfa70d7d624ba6c776d",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "eb473fe8391fef37e334310201f06f1f3001345f40ea977e2b21f4a12ec859e2",
+        "Panel_ridge": "609ef60dc6063154621ef7838b2ab86ae3a8cd1586cda60eac2463512926f524",
+        "SMFVI_GF": "8bddc6edd4c006d414eb90806dfca02499f180fb398a8042c1f7964355293ede",
+        "Shuffled_source": "c4d812d318d1142c1aa36d0b0639b14e4358ba45c9a8265403fc7bb394ea6a35"
+      }
+    },
+    "cross_xenium_bladder_f-1_a100_s101_m256": {
+      "allowed_sha256": "b4ada070f80792c4b9b2e83267bca8b82932503c00c2c9b2b7f2bd0589275585",
+      "design_sha256": "3f79d44184a7a1cf806216264c16ac3eb8e62860469c79205929dfe0325ca04d",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "9d8e3eface9020dc634f0cb517e9e0a271d05d660c670fc2be460b8ec2e40752",
+        "SMFVI_GF": "1dc87ae608f12e3079443bb84d7ad3964a9e68603783bd63e1bba2a6c7446a5b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f62aa3a208cffdad8579b633841daf2d8ce4fcb4c9ce34d7743a36c1db5d1ca9",
+        "GF_no_graph": "fb3ee92da282318b04f92f1249efa8cdf8890e49041b735dd3dd17d78208f819",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "7f4168c36390198afd161d38a7ee58b38e4547fc3d43f2d878685cf1c185ed7d",
+        "Panel_ridge": "e2c2022f6495e57b750d0387e48e03b222762315493885ed2224a269ebf33020",
+        "SMFVI_GF": "0827f65b2be526396fca5b6080a154dfc55021d0b48196ffd5074d2f487f4c75",
+        "Shuffled_source": "29c90c121cfd6b7b46e109d6a7713866b2c54384671949f8e2d5dce4282e132c"
+      }
+    },
+    "cross_xenium_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "372baaa7e355b1cf3d2b9444f70a623e160cd3eb6df35929b13fb0f0238c352a",
+      "design_sha256": "77782cd3aca983b14d683452275f32fb957463585ae845cb0f3cfd87453aeff4",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2f7dc5fa0d4d5df34fd48973f5bdf7e376d6f9c015c29ed868983cca91513c37",
+        "SMFVI_GF": "a7330a71610716cec05ee95b7fc567e84ccb633a8c5c605cfdc43b7ea619be15"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "183deb708c7a479e23b66bb3d7a8a8493c0210655185a4a28e9cbc2d923baaff",
+        "GF_no_graph": "7713fc3fd979d952a2606d2d8cb0c28020f7c0fb3a822b8752a3a047dcd36ef3",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "16c49fb68f7e2583fccff31ee8e7ce7b59b585820df64adb1909e250abae5370",
+        "Panel_ridge": "af7d1ae05a62211370f625430828a3af8a556f2c26764913b73021c47e7fbe34",
+        "SMFVI_GF": "c3b7c1e13a533478c663c011831716dcf566cb43dfdb9fdb5ebf73f7a2e21702",
+        "Shuffled_source": "4635aca7e5b861e3b62c15832d4b3a7c5f9418c9e0ebb6d3cb798971e32bbbb1"
+      }
+    },
+    "cross_xenium_colorectal_f-1_a100_s101_m256": {
+      "allowed_sha256": "1d7786852f7422e254401c67ac53138d0b99d9b1fad07bcc247e1cd1b8c93348",
+      "design_sha256": "6f36ccacce5c6eeb7a45ad1cc7b7cc20d8c4ac6b3312ddf3f96488b726d7ebc6",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "29c7bca6e71773cb23366d942e553201c36d6c199878bb4d9ea615783eed756b",
+        "SMFVI_GF": "57197adde7dcb0e461e27c68e314d791d47c8614ce7656db9cd1c5e04a31cfb8"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "5528dc09da74ecce699c05fd4267c6218a4f4d98f41c41cd56b55d4c22008468",
+        "GF_no_graph": "99a357516d2436534165635dff5e4a027c47bed2760aff85202f5c487ed351a5",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "15ae64f1bd20b72553392e4d29878a524058ea2f092d30ebbaf8ee8cf6efb8a1",
+        "Panel_ridge": "8e20e4d59930ae1e06a2b3b1ee8794f11e0321711d0ceda9fddc5537be81ddfe",
+        "SMFVI_GF": "5bcf4d2994ca0adfe1b268e2e273a116e6ab950c52546f7d223bd68f0af28c73",
+        "Shuffled_source": "771b9c7fc2a74807e611ae72a4c28da4e8f4d2c5a921723845dbf67c0200121f"
+      }
+    },
+    "cross_xenium_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "1219fb4d5c3dd864c72ba5af9839a6ebc815c1c008deea3103e4928bbc497b5c",
+      "design_sha256": "6dfd374f9d0b711321867bff382b23fd7f7aa217c51f524215e4500abe9ca335",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "4fa4baf8d8c6aaa5b06ea9f5759e42adbe3e8e2a6944b6187123fbabbd875c73",
+        "SMFVI_GF": "92b6e166f53b6946ccb8ec0e956eb81894eeff24ef1cf2449923a94d12f08172"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e23e74a0115e848f43bcf0716eecde984b03301eff588d5c0ab0b2731099cd21",
+        "GF_no_graph": "d283efcd7abe837bb0f678c3919c9cd37a25793edea36736e2c217fbf740c2b3",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "95e1fd9a3110a5c62dcee5f246838a2ca95e3978aeb6524e587d5bebd918fc83",
+        "Panel_ridge": "c6e00bbd953c5a2010e5016a203b9a9507f780a55e208cce1ba644cc67c4a551",
+        "SMFVI_GF": "a4892069a146edc22372a6be67f9f25362d48ec56b69f07bca05f51f654b3e1d",
+        "Shuffled_source": "8e7743de30089c7173e0c66c5b96894968dfc50fcf5da9ef0ef3a0e38cf5f818"
+      }
+    },
+    "cross_xenium_lymphoma_f-1_a100_s101_m256": {
+      "allowed_sha256": "64313dbd20357c19493c2d6bd358e11b70255e3ca039366e0563b260854023d4",
+      "design_sha256": "95492bf83fca0ece5c1949f96815c97730c9532cbe8a16b664fb04e5884f347d",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "9ace525391b04f5c5c255dbf1a8ec0646deae11fcc2797e368db27ea9270173f",
+        "SMFVI_GF": "390c49a03e132cbc9f0e2b75c89042dd0e04faf995bfbd1d2bcbbe7c426b71f0"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "0a1b76469551a93f538c59a39fd3a77abef731ebb00561fb7d076fbbc5da7642",
+        "GF_no_graph": "abe6a9f0edfadb39a27870f50b4156c7c84433466e51e40d8b7546b42d589d35",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "688d8a846ab200d5e8dbcee42ebe0a9dd2c4e92ccd5abb7dd4bfa4cfdd48b769",
+        "Panel_ridge": "aa4a93c54263b18de8ad7aedb32b20338bd95884a001f43546dae3522b4317c8",
+        "SMFVI_GF": "983a94fa8d1b0422fc5130f4853002ec33302189f1d0c499a746ffcb91584c88",
+        "Shuffled_source": "567625d7ebe751160b725a6d69f71f83b8e4680f190f96eebfc6f061fcff6272"
+      }
+    },
+    "cross_xenium_ovarian_f-1_a100_s101_m256": {
+      "allowed_sha256": "628670ae189898b7a5588ef3a7f7c3993024dc31c813d6f432354286b65ddeab",
+      "design_sha256": "8482bfbc03cf1d4d33a4d315ebb3f3ebcecceb631140884ff14c5f7e146633a3",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "99a25877de44626bd58bc7137595c1e7451e082ebc0ecf907df674a56459bd7f",
+        "SMFVI_GF": "a211ab30db446eb5bf1e28e3922821d1c591625937bdbfde4f2e7d341a62735f"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "29e942b0d58858af2dd0a0d0b0c924d76c0b521e2996f036a53e8c2d5a0f3603",
+        "GF_no_graph": "7e91b395978fd09e56f72784860ff503cb9a4f5ada95baa0ce3ca646f45c2e60",
+        "Mean": "b205075d83a498c2efa3c28e5fa69a466b5d804fca9535f6982481ed0f268b7f",
+        "Overlap_depth": "8a33eb678449003a1c1378ebe7f048a52d1f50402515a76f46bb4f71169b6b1e",
+        "Panel_ridge": "9cca9f0eafabb1725ef21279b4d65bf1ed6cb896b1a496a6689aebb4cebb360a",
+        "SMFVI_GF": "57b5a840314e51f19160714dc69c36ed1a6a997a8d50359063dc4921182008ca",
+        "Shuffled_source": "69df6f3552e1f8ce075adb25464b6086210f474e83d6ea35e9d92d6d82b0804b"
+      }
+    },
+    "donor_GSM8875080_f-1_a100_s101_m350": {
+      "allowed_sha256": "8f0513524fcbfd128b8cf6df10371a1b1e12a498ecd89f98f6cf23ad4073821c",
+      "design_sha256": "3a976fc9293df7d12f8713ac01b9d69114bc5f69a025510a57c55e03c4baacc8",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "75f315f7455cb6fed114150af640012cc9ee6dfc8b4e17986a140deec078d14b",
+        "SMFVI_GF": "4cb94aef1ab09f0f463d73068c8befd3f87e4c5518ee31a8dd7180b9e37dada7"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "41eda7d7f64939b9b6534c1fc837f35ef564c568776ef5e0f96ec96c52abd018",
+        "GF_no_graph": "8c4fb9b4209d88b2dfbfb0725878985cfcf7a6041de491333dd14967ab365d49",
+        "Mean": "c7903f44bc6a7cea6526088902220cd38f9a65c440813b3058231cef784a8437",
+        "Overlap_depth": "52e7b6c6007b5e8840857a4ed194a1ad5343e7c07d9731d6ecf41e008fcb1d5c",
+        "Panel_ridge": "fca6ff6c8c28fa90e88ccb5f16d3b9ca6fc0de920ff19668dd79a7911ccca920",
+        "SMFVI_GF": "eee952eb4e09619464e82576fb7922e3e696d059f54def4e2de2b86e10ad020f",
+        "Shuffled_source": "93482e10e7e8374d22e3cfced55f40e008071bf45bd96d125cfaf9240bb8bfa0"
+      }
+    },
+    "donor_GSM8875081_f-1_a100_s101_m350": {
+      "allowed_sha256": "50cf35d4965c65506e36899991db25ad4342e752655ead28875a89a9f944198b",
+      "design_sha256": "1e7a3d457eb5178540744b7410191ed9a004076fde37e4d54b73b41918d9ebc3",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "b7a25cc6331fb5d72dee27112132d1825afd8d38f900e92962c8422c63399a00",
+        "SMFVI_GF": "6e8d97208e3bd74bcd64f092d54fa4a1aa20fe33f3d8e1497b4745a1fe126683"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "874943094b7301644365d20133f1d596b7cc92e671c15e4446675b4a0a8ec3ef",
+        "GF_no_graph": "25261fecdf050ef6264630db5e724e3e3b5ffa0bbd8c9dd2967626c1b00160a7",
+        "Mean": "ac0169485151206991aa2df1a5234de1a65ca9683a816022c9b7d423238686ad",
+        "Overlap_depth": "c81a19d4ef249c898082e225df52c663b4ae92c245c98691a59275e99f060501",
+        "Panel_ridge": "eb8c5c4a2426ee93b5a4e4b27a89d30ded25f1892e71a1c4a0420afb5a2442ca",
+        "SMFVI_GF": "ea8fe4af2b9ecfbb08f2201d5f2801aa62095d4d227613e17acfa71d90e64cb6",
+        "Shuffled_source": "7428f73765d3e8c4c1de371466d9668b2f5228a4eb66c57edb885275b382908b"
+      }
+    },
+    "donor_GSM8875082_f-1_a100_s101_m350": {
+      "allowed_sha256": "0a3f55f1580ad7d3eb01c49d8848053af31d8889a54cd4d94216c6a66df8b1f0",
+      "design_sha256": "69ba6db6abefd39e62c17d4e8d8b863f1c617c56a16f1446a515a576c9be0522",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "52f1f775e4019d229f9375ee1a37ce76d67b065296085fc919efcfdaf77c1570",
+        "SMFVI_GF": "e78c67cd503b5e085afa584eacaa05561d7b12d0a3beb3c660b00d76a722edc7"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "8d81b45e21d8a34a9b41b5908f0f6734974e70a9c99fd78c974395507455f413",
+        "GF_no_graph": "21010518856a1f5de9a90d599fb0ecbbcffc17b51bd62825687a841957ae4787",
+        "Mean": "a06d1ee713201412db7611643c3b99767866be778d483664aaa9f6dcaca1c9de",
+        "Overlap_depth": "ed3293fa29ae765acad9842c1fda6009a7b8846fbf9904bf97e9ca904a1d877d",
+        "Panel_ridge": "ccbf5e85c681f55c15997998728fdb52033a85116164e74de137c5a4b5677132",
+        "SMFVI_GF": "446ecbfb381768b4dd06f480eeba0af3a57c6e108cd2a7ac944bea2cc5a6eee3",
+        "Shuffled_source": "a7fbc043ab27d8845955bddb6cd4855b1f6ba29cd12b379cf8f19e3ef47faf51"
+      }
+    },
+    "donor_GSM8875083_f-1_a100_s101_m350": {
+      "allowed_sha256": "ee1a0f96936f42eb9c29c30bbb108f1306f8b5f7ff9cb0e0da81ea22087610ac",
+      "design_sha256": "46cbf2af1f0a07bdc199c090996d9842283a185c0a79413a117b48cbb1d1f2aa",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "9dc99af80c887389c182a62727aa1fbf50769c048d286c4e532bbd37c146f634",
+        "SMFVI_GF": "ceedfb77ab766686002b2b164b8503094b33ed5517ebfe3e57dfed98b8ea2cae"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "6c57f22d50951d0b2be836e85a8850702d8e0b66c9c03345778c3012f517c3d1",
+        "GF_no_graph": "4277f1cdeeb5a4f9baaa374eeb4d41efc66640f8542e91518700b32ded1b24bc",
+        "Mean": "86a8f2c00b73da8a044167a1ac6b3f2284da3f5c74c5eb947a7124ef927e41f9",
+        "Overlap_depth": "a3a700f3ee61dccfd5c649bd7580d0d515cbeaa09bd45699a2d624673df27bb2",
+        "Panel_ridge": "0563f9a5e2c1aadcd1157618b71f46f660e026ffdb5b1a2e5fcfbdc83e575509",
+        "SMFVI_GF": "6a0fc792fdda6b0db7157581ba65fa50ed5dd529eff7ce460b55c93c49287288",
+        "Shuffled_source": "192128a16ddc6fd979010d2f06825bdf2657ab25690f055b18be935f6b9f86b4"
+      }
+    },
+    "donor_GSM8875084_f-1_a100_s101_m350": {
+      "allowed_sha256": "88ef48b8b2b8d4acb25eb33d259d8d2a3c96db793b8f993827f6f46cf6273017",
+      "design_sha256": "71792da3148c1fefaf2485a8b4ac9c5edcbdee0b4b0a5d81ceb5bf12be189696",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "7f37b4780bbea564ecb16e482a5402ae392ea410330c1128f4ad9569c794c31b",
+        "SMFVI_GF": "90ec4cc468ceb8e13a8089104087ddf3d406cced689a0175a120540a534ebc4a"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "b27479e4b5c2163b938c954038bcedd47fcb8f737af914b3fefc2c58b1687238",
+        "GF_no_graph": "3c3d480d79decdddc9f281ccec7830d00aa5c83f208b376c0bbf0b414f79d937",
+        "Mean": "059a2c6279e732f397abb4613ea2e38eefdac256d9acefdde84702fa3bec33de",
+        "Overlap_depth": "17a3fcf8aa505854ab4d0aca4ec2eddc25d916f061fd23fe03a6bf1a3d1a236a",
+        "Panel_ridge": "1e2705c2d33a0591cdd7406d6aed440ea7beff1a298302984c57989905309a21",
+        "SMFVI_GF": "b00f78cb189c3e89ab851fc6bd8761a131449134c32bef565c8c99dfc6411b62",
+        "Shuffled_source": "0f7237440ec3a1de342f01d9764839848d4cd8c230db7c2a094537c55ad0a47f"
+      }
+    },
+    "donor_GSM8875085_f-1_a100_s101_m350": {
+      "allowed_sha256": "3138f6cd6846d86ebdd9f0c457a8c84c04a0f0101a99a1a12c991a5d5ac39318",
+      "design_sha256": "0f57495943e8801fc7c55fba945fe341e2633c1aa5fe5ee355f0001adb19933c",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "7f37b4780bbea564ecb16e482a5402ae392ea410330c1128f4ad9569c794c31b",
+        "SMFVI_GF": "90ec4cc468ceb8e13a8089104087ddf3d406cced689a0175a120540a534ebc4a"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f9a4235c9aecc3f8bb1b9ec3d60fa28d4a072a842529e5424832782868ddbd6c",
+        "GF_no_graph": "90f432c676cef50b17dd0991188b2ef1295564049c94dde2b680190c0c5dd7ff",
+        "Mean": "3b4d00152f07699ccf37a37eefa34bb487fb9d204f86c280088a6bce49426540",
+        "Overlap_depth": "49ef49b3ecb22b4cfb21e067990252c4339f313e63b98b1ef7d065c375aee02a",
+        "Panel_ridge": "8a2d18a3f8df0bac0ea27c11494400587effe9dcc2517b79fabeb893012ef7e9",
+        "SMFVI_GF": "c6914aa31447d965cf2e5d0cc5f589910aef323bc1edfab3c2f7de920559439f",
+        "Shuffled_source": "01b07b1e9d2f48f657db5ae56176bfc115abedcd129eddc7a95e98e8b420840c"
+      }
+    },
+    "donor_GSM8875086_f-1_a100_s101_m350": {
+      "allowed_sha256": "df175a659c02d57d62dcf992f9620f491f02ffc743552a231afb769d6119ad5f",
+      "design_sha256": "252dd8a56699a34f76c487caa0af2765199444219958a68155199749aadd5ff3",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "a80efedbbd946ea9141c57bbf6908321d7974d9bc6be1ebbdfb8fa2c87efe73d",
+        "SMFVI_GF": "37cbb230a3126185357b069c600f40f1a438ca9124ec5874fb2c0539ff396f15"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "952e94a7a1cb3817fcd8a3029ac09cbfb4e87f34fd42392b701ce3ee7ca852e2",
+        "GF_no_graph": "0dfc49958e115ef18827f98acc406820770b83cd73deddb3e74e91e0154851bb",
+        "Mean": "4bd737d0bc8f18ac51040301be593ea3d819eb37b07352cc1037e191f9a58b73",
+        "Overlap_depth": "a47623cfc055a1be2de96c2cf625cd5b68073393fd2ca304d9bc0240753a50f3",
+        "Panel_ridge": "4f1ceba83f6e475948e9f432fbad711ca04efd52e79fcb3e38fac1967f9d76f1",
+        "SMFVI_GF": "e9a290ba2e258b9c392fb83212c4f9b19fa683aea1966112f64ea97876236136",
+        "Shuffled_source": "b1568a81c997e0e34440e9c7a74cbe35e5f7be0f03b525a088865ee84c8e20b4"
+      }
+    },
+    "donor_GSM8875087_f-1_a100_s101_m350": {
+      "allowed_sha256": "7d32c5c9e88bbd1eae258b95fff71fdbd43cb38fb9a6d325290a15b83ec92e56",
+      "design_sha256": "9bcf84089e71fdc95a38c4104176e08d4cc6b3b46e474a28b06693f6a5827c25",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "a80efedbbd946ea9141c57bbf6908321d7974d9bc6be1ebbdfb8fa2c87efe73d",
+        "SMFVI_GF": "37cbb230a3126185357b069c600f40f1a438ca9124ec5874fb2c0539ff396f15"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e747632cc0c436e9cf0878902c7510bb066d03e36d793219a76a50a7812e54b9",
+        "GF_no_graph": "30a9b68f2f0cbb37f7aafbc1a4499cdbc744a4967c602bfa638770e9f055eadc",
+        "Mean": "30d3fba26fa9f90703103aeecd003d1adde0b289e5eb03b4da4aa1431bfb6a25",
+        "Overlap_depth": "7f38240e6c632029e6191d31c5faaf20fedb91c2fca23103524bec9497ff2d74",
+        "Panel_ridge": "e83214f2984d085d9b03bbc8a665e0fa7c16d163b7a0634a596df04af10abcd4",
+        "SMFVI_GF": "f73e492bd464524ebc48849bdded9ebf0cb34264f959d1a900efa6773640da82",
+        "Shuffled_source": "19bc5a064a1fce3f6821c279d62a9f9eedb8fcbeb27fa38f85b9961bca6db621"
+      }
+    },
+    "donor_GSM8875088_f-1_a100_s101_m350": {
+      "allowed_sha256": "6ae725fed4e1745da7ab06071d3d5ef917d633a9b6eb9e264f823da866c0f27e",
+      "design_sha256": "2a02b2b6237e6c99b6b5f3cdbba9b4c3fb929b737fabcd504a2b0645b634da7d",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "475aa0f81c63a813c49ee1450dfc5e2ac443fecabd787c082ff27536619de3d7",
+        "SMFVI_GF": "cfbbc4e43933546d75851a675b5943c9624351dd7c5c5ec67c9d6845a1446e76"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "0820b84c74266f6b4d835c06df3e8f838a7746bcf6fc185962c5216a79925ded",
+        "GF_no_graph": "06ec2790d84d064b21db1c0cc5ede91a1de992f1d8ddb7b5f57826f7ec57d2ef",
+        "Mean": "5479621b39b90650d9e641d5cbb51de2e03b2d99b0a4987ee2a2843c1dfeffd0",
+        "Overlap_depth": "185b1c540294a5999e99df3952785a6c81a4bf917c7d8ed6ace5ab9c9791d2c5",
+        "Panel_ridge": "d1a1f93cd2824256552aef8e0288dd72b40161552dedb342f6508cbc20f76b0b",
+        "SMFVI_GF": "a2c56364efb115596ca1b12fe5439da6fa0a9f28c53a56005a2101077ef05773",
+        "Shuffled_source": "591d2a1b0791ed3184699ad769db2f7f016e7a9379711e234b444a6407bab5c6"
+      }
+    },
+    "donor_GSM8875089_f-1_a100_s101_m350": {
+      "allowed_sha256": "89a228e77809b72edef9a230dcb84232b03e34bf071a990400c9aa6c2356e101",
+      "design_sha256": "7e091457c64bfb40a8c067a327292d286294857a0f8cb10a6f3633c547d3c4fd",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "2277c68a4085a3b9177db7402942f1e6ddd8816e712984011e454369f89a3d65",
+        "SMFVI_GF": "35dd49d0234aad60574e66f33e9bc83666778713ba96625c48da09131904aa99"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "4cb291e6f79e0393e64682bd1328bfe284b2446c161d654a64cb22633d1185db",
+        "GF_no_graph": "4c779d3630f2b403de99c231e9d3d16a7859caccb9db81d7279f70b5f735bbfe",
+        "Mean": "87d320c724de659f56a7733846dc4edd0dd10833c08b26f720baaba908255c1c",
+        "Overlap_depth": "c6dcb9549b9c9cda94a80698af2130e670f42c9b8f6530a5e9e6977146861dd8",
+        "Panel_ridge": "3b9c75d4e312c5201094dce630c5e43e707703530e3aeaa1e535213a05fd9d83",
+        "SMFVI_GF": "9e545d838a33b914cd6d112deb2f07f038440006137b8a1c77d2ef96662e1861",
+        "Shuffled_source": "e2b8e21dacac8a47b8ccefe20f643dee021718e4528e9bac914fd84e06bcc080"
+      }
+    },
+    "donor_GSM8875090_f-1_a100_s101_m350": {
+      "allowed_sha256": "31b40da38b9158e8794115a228e9e99209af9bdad182819fa9e2348c607c0045",
+      "design_sha256": "5489f4ac997a24e694c242eee15cd367682c58cd431221f4478a128e3722bca9",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "b55ad60196acd478f64537554d94b6d32e5e86813957304ff37f4f657a01ae81",
+        "SMFVI_GF": "f0d12b4a4ac773b337dc2d57735e8e5c6fba68073119e68b4813bb4c95ede7d3"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f0623b5822fa2009b0e077aafefb2b89cce71bd0533361c35ef91fd6f423fac3",
+        "GF_no_graph": "6ad00440bfa6d08828559330db23271cf105a26dfb61d10f9fe2278eca25833f",
+        "Mean": "8ec0015bd2bee35fb19a255863bf971cf8c6ba0028c6813f955fe90b5c4d1649",
+        "Overlap_depth": "1ef287bd784f45e9e123fbe51b7e276d2662ccef63418dbeb06add9ed4ba4d0e",
+        "Panel_ridge": "73425b1608ed5ef29bb63f27fa971d33c642374c1ca690b8131c4f8c70c09310",
+        "SMFVI_GF": "2ea2019b652a09bef5261ff2ce5ac52744cae241734f10862348145334fe8cd5",
+        "Shuffled_source": "45f6ec770318cefd3f8e70dd87d2a41e36f5db5938b03253095758c16eb434d9"
+      }
+    },
+    "donor_GSM8875091_f-1_a100_s101_m350": {
+      "allowed_sha256": "dcdbd9c65e5d8e533c4d6c7405b41779f5059720be28cb12cfe16ce3ebdc3113",
+      "design_sha256": "0158e6c6efa695f22b3ac3c4e23cb48e428812faa68e13a6964139db734220bf",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "11ee07420eb9cc9ae9170955f92589b39f058abc8247a19cdb686f761848a1be",
+        "SMFVI_GF": "6c5c465f805f1a143cf85c884caed4dc8c244a7aaa966d9509993abd82f7a34b"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "a1d0489fe5380769fa4156ac1e0ff9efa3c06416c101ccee9cd6ee7f5a62bbd9",
+        "GF_no_graph": "26905662d11d9efdb3366986c9efa4ef7a8d1494bd207773e103ac2a29e3c05d",
+        "Mean": "7ff77b0fd23b4da196dcca39107f39b63ec7522ba31eb024b782e4d6c8e4b6e1",
+        "Overlap_depth": "f67d71682db1d8e5960bfb32a297fa68a9585a881042f98388927cf496784530",
+        "Panel_ridge": "0d55c10038385417a30b68766af2f002f94f55f76ff3174d95ee5ebd0366bd0b",
+        "SMFVI_GF": "8dd47eec1e5f0e642224e5cb02895e4f902767c83d8b21d139a0194699813fbf",
+        "Shuffled_source": "660c34580bc992f5f1c4022c443354ec01f5966efa37b3aee61a33355d687a11"
+      }
+    },
+    "donor_GSM8875092_f-1_a100_s101_m350": {
+      "allowed_sha256": "8df9344c001d6e81c4a45c25b98e4b1fd94b88aafcdf6977204b8c1adddc8331",
+      "design_sha256": "5c4160a33f0055d5ea15b4266c9e0101f73f1414deb7cd86130975fbd400b946",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "5bcacffdf5a879203d68b21ee928f1f8752a95d260c271c0765ec9d990873239",
+        "SMFVI_GF": "c342ecacb522631965e6aeb6cf50ad32dba4b2aafcbcfa141488d96e8cd33ff3"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "0a31f8a99234ba9e7550d6ebf89bbd34e06cb9140a5cdb959e64c57ad8d72af8",
+        "GF_no_graph": "341664b5d5beb0683a6d3f6b2044dbb58f5d639f86914b14323e8871e11dcc70",
+        "Mean": "30360e38a48c5ff6065f5d051dbc3e82b343ebb001bba6383c36b5a31c5766a1",
+        "Overlap_depth": "698a59a561ad33914aa8f11842202dbee0fc8f5078469610ce2274419905e49f",
+        "Panel_ridge": "c6f4383f7d5ddf21120dec88856d1175fb6030e0d552961c3784bd741a0e292e",
+        "SMFVI_GF": "b0c448a23a5c9fa27aa7d465c09643367b4f4a26588a0dee82ef302bcb1e6e7d",
+        "Shuffled_source": "a460fb934f02ca6e66114ea37ce1354024460852a983d46d9b3a5a8b0b041344"
+      }
+    },
+    "donor_GSM8875093_f-1_a100_s101_m350": {
+      "allowed_sha256": "40c2a7ed9e732555ae200983d465c5eaaba168b13c7270bce2c36d502f287e21",
+      "design_sha256": "30448085f6e73602d985deea6a117f2f7f6bcac7b39dea9dcf6a3b42b64462ce",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "1e4a48fd7431dd12f850fb19e37ba1c607d0a9338bf960723eff46a5c2cd5803",
+        "SMFVI_GF": "718580e504a5c766ff88390e2b1773d88c5deba43e5888cd0fdf31234d6e622e"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "ebb477e478faf19999179c4abbdcdd0c953060dd553a0a4c6e3081b599433611",
+        "GF_no_graph": "ae49999e7baa7d0482e83165322aca066755faee10c7ec238bf27d29ebe969a8",
+        "Mean": "644db9f82b74ae044a93e1b9a847a984221950625eac3195ed753cab9609262f",
+        "Overlap_depth": "3b18143365d51f61e630a1af41de4a56298e14eb822543d25d1d4f3d723eb059",
+        "Panel_ridge": "9ab063f3aada8afe93adcfb780e664cb747668b25e687e33db3ba8776f1b7432",
+        "SMFVI_GF": "c1410d503b9765495fd1b7fa4b481b3ebf3010b8301e0503e38fb4a59c4a3e93",
+        "Shuffled_source": "8042dc9f4cb31a23775d1db1322a256fe3fbff0cac24fbe9d1cd1cae161d2601"
+      }
+    },
+    "donor_GSM8875094_f-1_a100_s101_m350": {
+      "allowed_sha256": "5ecb934a042d3507259e37895e3c687772a8a97db55ce6f65b8bdccf76d9bb77",
+      "design_sha256": "4ec250f2680ecb372eefa6b87a7cc251da2d93e9e20b84da2d2ad702e5a83d12",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "42d3e588942e0d14b0272bdaa60c162597b2887a28bec8cc2c4d1fbb244d8528",
+        "SMFVI_GF": "61cf1b7bb49b27941c7a4c2d0b37c63e67315820e7f2ac02d9f1c381a818ab1a"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f26749ff1b98d1040e8a8869972ef3c55628109e2f948c9ae71914494eae27a5",
+        "GF_no_graph": "891f0fa2e4f7052ca653c6118cd8590b3b027cdd672cd84f0d0929ea65d8c3a9",
+        "Mean": "1242c09f5757f7945bb79bea0bedf8aef2414cba5ce42096fe55200a8649291b",
+        "Overlap_depth": "905faedb02194c8b87b45a32410014c9a91b5415a143901772aece2fd2116a8b",
+        "Panel_ridge": "3325739008631c6dc92e7b19e5c7cb03252333cefedd968242f62f9a0f07ef66",
+        "SMFVI_GF": "23e731f266d6ee8c7342e4d69a65bea5002234d50ebe511969d01737489c7e37",
+        "Shuffled_source": "2ee1c7f0b102bf076dc78e9da21a6d5de9160de1f72a52421928238c8f0e1a1f"
+      }
+    },
+    "donor_GSM8875095_f-1_a100_s101_m350": {
+      "allowed_sha256": "3b636749d42f2243ca2c51ac4ece05e5d3f7b60760c204727d62545a891d8500",
+      "design_sha256": "5254c6a7a7d41193224a2dbce45763a4b31ccb39a9421a650fbd253522045568",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "0ac7ec032ad9d0d26e78b237609c331e9908038cc01797c0b2d00295a55282c4",
+        "SMFVI_GF": "3eaf4a2f97d98f04b19fb9943a6b4546809f168ee854292f7f045c9e5434ec03"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c848f955774dce69758f832a1b64a493f4ce4f4257d8a4c227a0d132b4334f60",
+        "GF_no_graph": "8ff41a51e18d63b855abe51163ede0664ecb5438576110100c7dccbb68ebf257",
+        "Mean": "93830e8502bcf568b1def6c29850f800bd0ae30a5bc8bf7b83fab2e489591274",
+        "Overlap_depth": "da0cb93bef88ebcab1afc0a2ef73effa282c07562a91507eab77114de1eed326",
+        "Panel_ridge": "642cfd697e46dca033587167cb17ae4a876caef72a39ea60b71dff212eac0206",
+        "SMFVI_GF": "3d6031b2cd10fcf8e98970324caa46ee1e6c757051bf510ac9530e122b3f0a93",
+        "Shuffled_source": "94609d79840a4b0303313cc85281d8f70887b086f6a0efbcb552a1a9a84eeddf"
+      }
+    },
+    "donor_GSM8875096_f-1_a100_s101_m350": {
+      "allowed_sha256": "32ceb61b628de93cd3641c5089947ca107085c2757e50f8362ddaf728e2eba6f",
+      "design_sha256": "bc90a77138912533a3a0f65324048d151bfefbfdd5c67b888e9bb88f4e35ebe7",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "6782b15aad2bbdc7d05fb3b93f29b25dd87028178a0a4e59984f85d4a1528df8",
+        "SMFVI_GF": "a4c0781678f07973d250a79e7250e506895be2428e765606c1b26c216fd13663"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "1b8450df6c5f66e550c437cfe5ba9972e8edeb86e8e4fd17a1d96f9504706b21",
+        "GF_no_graph": "69b2a19674768376c7d298e9eccb3f18ab1a6bff6067fc11ac335504d5a4eac7",
+        "Mean": "17e6b5ab23f224b74c2d5a622e7a77f230e97e5502b235b12301c5750e19553d",
+        "Overlap_depth": "2b88fe032538c4170eaf1c7cce10c14dcc9df1552d8fe2d87a680feda803a088",
+        "Panel_ridge": "46e3e0204f3264f59686d9a6d9fcc97c19cc45f441ffc7641275f98145ab4da7",
+        "SMFVI_GF": "a139be7f7bf79fe632e5923587394b68555d6d6db82f12e06e6abc154ea47495",
+        "Shuffled_source": "c878823f84fc72196bd92c0aeaa3a0c9f8e6835a5596700d7dd975f36956280b"
+      }
+    },
+    "donor_GSM8875097_f-1_a100_s101_m350": {
+      "allowed_sha256": "e355a6e98df319fe43974fe092d9e77431b3f3809918e7c8402ebf1f4287d454",
+      "design_sha256": "9af1b04fc43f906adbf61f82d3de367d999e6abff31397eac8a4040acf2bd5f5",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "9dc99af80c887389c182a62727aa1fbf50769c048d286c4e532bbd37c146f634",
+        "SMFVI_GF": "ceedfb77ab766686002b2b164b8503094b33ed5517ebfe3e57dfed98b8ea2cae"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "04e9577f5ccfd28aaecffcbdc618932fedb068d7d7c03535ade06f8541aeafa9",
+        "GF_no_graph": "ecebcb481bd5d7615b768df1d8812d7c397ca7648496fa75cd4d5da63c5fd5e3",
+        "Mean": "cc72eec5d0c3575c844d5b2900e293b02c96529406cd4253296d409b1fcbbb39",
+        "Overlap_depth": "5b2fce139c946d70d7e41a1fb8054a5825a93d7432a730d33226446cad41b1d7",
+        "Panel_ridge": "f431774d7815e0d395e9b86f92baeb7a731a29cd9e4760fd38210cbbee8520eb",
+        "SMFVI_GF": "65a5e5c254d2fd2622b79f519b13194ddbbc6d67f6571a51704b1c4366e214ca",
+        "Shuffled_source": "336ece968ccb7ac6ed93ed75829998e88b3ca2fda173f32aca98a0ac5e2f9402"
+      }
+    },
+    "donor_GSM8875098_f-1_a100_s101_m350": {
+      "allowed_sha256": "dbb78fa19a63ca59bbd3b73774606235ab4a37baa946cc614c56662eb1df6669",
+      "design_sha256": "8ddcd002eb240b4f9aaace8463671f92fe6f1781d8b8ed77c654eecb0b422f7d",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "42d3e588942e0d14b0272bdaa60c162597b2887a28bec8cc2c4d1fbb244d8528",
+        "SMFVI_GF": "61cf1b7bb49b27941c7a4c2d0b37c63e67315820e7f2ac02d9f1c381a818ab1a"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "c11caba48c4896cedf529cec8c799ca154da5002430c890e16701acf7f38ed74",
+        "GF_no_graph": "457dbdaa537f1cd4bd72a0d93677bd7dc41993332faa33328a747a1895cf0978",
+        "Mean": "2d94526ea8cabcbc4f2c99a65c33e9d2a2d379e2c9d55bf5c0ee82b392771ad3",
+        "Overlap_depth": "ffe69098e42d5c810ba02844ee404f4f2218239e7488fdc6a05d32f03d250b72",
+        "Panel_ridge": "a06b6325c16628dc2a4e64395897a32684e13767b8fa0863edb2d9adce6fdaec",
+        "SMFVI_GF": "c307cb0dbf06edfcbad65a475e4ac8a002bacc1dbe5374fc4f90823705165eaa",
+        "Shuffled_source": "bd57f6e85337414418afb0a8aefd0d653210d69a348e70d2cf7f45e99f64ba78"
+      }
+    },
+    "donor_GSM8875099_f-1_a100_s101_m350": {
+      "allowed_sha256": "16936ce258c71922bbe9114bf5a74024c4359947238b48c2764564e5779e8e5f",
+      "design_sha256": "cf6078b37d127c6cd0c9381227f85663c3f1d3805939dbc9734a070ecaeb59cb",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "0ac7ec032ad9d0d26e78b237609c331e9908038cc01797c0b2d00295a55282c4",
+        "SMFVI_GF": "3eaf4a2f97d98f04b19fb9943a6b4546809f168ee854292f7f045c9e5434ec03"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e724530aca28df8dda9f15a19b2e8c6ac21269511b73a565c609a3b5c9416cbd",
+        "GF_no_graph": "be1d1857d6f4073ab579a18832a0917ef69ad3610477f22ac0674e8f39b7b106",
+        "Mean": "745bcf7f95e80bfba263d3c534324b64bb70ca644b18d96780b31077a10994aa",
+        "Overlap_depth": "87efe4e3aa8a6bb970a34c32243f2442184d4c70a2f4f14522cc5c1a305861ab",
+        "Panel_ridge": "752d29d060580b47a0e020e6a17e2cfccb5694b98c047d1cb89b10c01919dbd6",
+        "SMFVI_GF": "1768f7c99e22bd091b3f3f5e2635b2fa99f69b23ef7534fdd5f0d81b7e9acaf9",
+        "Shuffled_source": "5b0249f5e0004b64d509fb34409c2f3b52b551c3af61b5924008d1d31068aee6"
+      }
+    },
+    "donor_GSM8875100_f-1_a100_s101_m350": {
+      "allowed_sha256": "bd720eb312cd34c3fdaaed7b5bf193fffe8852b628afc017717085f896e93336",
+      "design_sha256": "91eb52ba6a64bee12a7a011f8d06dd345be4cfeb0da8f3aec08c053df01f4e78",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "6782b15aad2bbdc7d05fb3b93f29b25dd87028178a0a4e59984f85d4a1528df8",
+        "SMFVI_GF": "a4c0781678f07973d250a79e7250e506895be2428e765606c1b26c216fd13663"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "e3594d42b46407c60519f24a0cebfa0c3ac5c87e9110cd66c80bb29d66caa5f0",
+        "GF_no_graph": "53b107519157aa97437033eb514b5d5d1c41efc782486d72f01d6c8c74020bfb",
+        "Mean": "c14ab3a0470d6173b0c8267aa4d36212ba0fc58d8ea2cbb0849d94ea9578d043",
+        "Overlap_depth": "dc67ebd48fd0aa36323ea779e13b6faada2dc2886296ba9cd1b417ac719e27ba",
+        "Panel_ridge": "17c32f06208bf8e78b590ee26b7cc186bc211d9c6d80eb82527eb08a4ba228e0",
+        "SMFVI_GF": "4cf4012b6a686c4373772949ebb4c8f54ddbde21a9c9d7929b9a149860279e74",
+        "Shuffled_source": "5a7cfae140b8374222f9305a3a440ba42aaff304a9fe280443403c3aadcf7f18"
+      }
+    },
+    "donor_GSM8875101_f-1_a100_s101_m350": {
+      "allowed_sha256": "631a512202539c40f1452ff94501da74b8ba98d79e6ff8dbfce9db16204ce0e1",
+      "design_sha256": "1b420256d1c1e292d3102c51969edf5cd56c3ff12d980f32029943f47ef484f7",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "52f1f775e4019d229f9375ee1a37ce76d67b065296085fc919efcfdaf77c1570",
+        "SMFVI_GF": "e78c67cd503b5e085afa584eacaa05561d7b12d0a3beb3c660b00d76a722edc7"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f816cecc73b8d38a591d6d29351c069618a6d21ca6661ce82fcdd3beb4e96daf",
+        "GF_no_graph": "ae407c1d6c6cbe3d29f06090710b99709f8603b664f1319b68c620f6b76bebb5",
+        "Mean": "ecb3e645a56b09c6c1eeac59bbd62e76bcbc6424fab816c681b6e6d7dd7bd491",
+        "Overlap_depth": "088d576b9e27ab2bba671a27e0c49cc3f17cb964f76fd1ebea018e0a75a902b0",
+        "Panel_ridge": "ecd68ba087578e3d9154d4114f0f2ec42675eac8278af551f9e006bdd40eda4f",
+        "SMFVI_GF": "31ce12b34936c2e374f8010113bf0d13abf1f7b17e815a7134c07dcbb6cf20e1",
+        "Shuffled_source": "3517293c04d948071d06edc80da3885e20b549a8e6599ada5e5f77780d8fb260"
+      }
+    },
+    "donor_GSM8875103_f-1_a100_s101_m350": {
+      "allowed_sha256": "aff4a84d8211525196d811b6fa2223d7194f7b19eebabc4a3f51bb365343b926",
+      "design_sha256": "4933b9383092eedd947987d781b3a8a04e3054c6af63c3df8819f86e59218c1e",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "cf0dddb2b0811c74ebef9f52adf37b74246275327c60817c1d5ad13470dc09e1",
+        "SMFVI_GF": "a9ec817b23a224047a209aab6798cc1701875fca38d468b9e6e3735bcd6568ba"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "f90857c2beaa19faef77ede3c334c0669eadfb89976fdc605c571114d06155fb",
+        "GF_no_graph": "d03428a5a962b1c935d17a7e2066a544bc809274540815e7476f80a6d1679912",
+        "Mean": "1daa9de79b60fcb96533b20f8dafba05a947ca1371422c84515a2509c150f683",
+        "Overlap_depth": "c46442278a4dc03166f1100e8830edf83a2d60aa58d41cc9d9fb71b83a0e195c",
+        "Panel_ridge": "4e4ba547ce5bcd97d2210dab11adcca25c81e5aa5721d2f739cc5e6056481d13",
+        "SMFVI_GF": "9718e080a12bb8f02827103a5a93e7532cce351284bf3e8ab7f7081c5ce5f25d",
+        "Shuffled_source": "3df2d79305ccdf9363230c9421970bbc24deb1fb22d2011c26c753a2378a8095"
+      }
+    },
+    "donor_GSM8875104_f-1_a100_s101_m350": {
+      "allowed_sha256": "020cb1e1b86d85cc7ef48e51e36c0b17efb39ce4ae878712d97904155ecfe27f",
+      "design_sha256": "6e6e094fd86e4e0bbe39c3419fd2ef32d2ba45bb5024b74b89ceb1f35cee73e7",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "c93836a59bbe1c8c7dbcc744c76026dd4eaaf3073f156d277c4cde8809cc2f5a",
+        "SMFVI_GF": "5a4a3dfd853b97bed6cfbc7c61e030eacd3d36adfc3e7db3ff23bf03bf31ac53"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "ac321ca1274b6106e8453ed2ed95d980599507f2283ca063bfe380cd708a4914",
+        "GF_no_graph": "b8acc9c78e5a885a6366aa29c0bc09795d0b511ee1f93d316606d3ae26f2da2f",
+        "Mean": "a8ce837a6160806e1a4a1d12372b678e3b1cc09e7a1dd2f9d62a83eeca62e646",
+        "Overlap_depth": "186ca5d4994dd5b474a8f58bd926ebfeb957b995d22b802b324dd679ec35b3c4",
+        "Panel_ridge": "23590bfd1938875ffefda37ca3752560f54ee93cb5f67242f83bcf964325c180",
+        "SMFVI_GF": "5dd584d32428027c9015430c234bb4cf129c265faa662f1405cc81bd246bc876",
+        "Shuffled_source": "e9336c1b8def1f9fa6557c0001089afa7179e4857f20f0a9b04b833d0da87d57"
+      }
+    },
+    "donor_GSM8875105_f-1_a100_s101_m350": {
+      "allowed_sha256": "7a9153fadbd388246328862f343517587031b004a01d76df5f72525a23141674",
+      "design_sha256": "7bb097c2eece921933c7ef335cb56d870a7118afe14147840c1862837f77f57e",
+      "max_abs_diff": 0.0,
+      "parameters": {
+        "GF_no_graph": "4d53ae4fa1307e8c2bd8ad4ba57603bf7d9a3a66c55adf9d679d7fb3e56abaf6",
+        "SMFVI_GF": "97db9110cfdc5b914f33b03df6623845aa097062463f4fc6134ffdcd00a179fe"
+      },
+      "predictions": {
+        "Certified_design_TSVD": "bdca2e65dbb0c16b4fcb7e1d85cf92c9ac73727aa95d79bb926f9367bb062864",
+        "GF_no_graph": "f4742315cc836b6bf56dc0296d5c33163a25db102e8b07eea27f50d6254908e5",
+        "Mean": "b75b9ca42a1849a7e859da0189f1bb648bfbd688c4bbd9a9da2a30c69f88ff55",
+        "Overlap_depth": "16703beba6e41c104f2bbfc4d514b7972a8c4de5cd88678b52e251f13761bb5f",
+        "Panel_ridge": "b0ec26831597ac0b17c2e07efdfeb20efadb0e4f142610ad034d83595758e0a7",
+        "SMFVI_GF": "f3407447a1419eb2e8766ef86a5441fa9b48cd64a2b0256930d4622ef4c450aa",
+        "Shuffled_source": "2f5058be5b58fc221cf6bcfb19ad3cc80bfee2116e23abded2b958f8d8b27bfc"
+      }
+    }
+  }
+}

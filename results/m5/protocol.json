@@ -1,0 +1,59 @@
+{
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 20261231,
+  "c1_guardrail": true,
+  "designs": 560,
+  "epochs": 60,
+  "family_size": 8,
+  "gene_programs": {
+    "drift": 0.0,
+    "noise": 0.05,
+    "radius": 17.435595774162696,
+    "rcond": 0.0,
+    "tolerance": 0.25
+  },
+  "heat_order": 16,
+  "jackson_order": 24,
+  "k": 12,
+  "libraries": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0",
+    "torch": "2.14.0"
+  },
+  "local_methods": [
+    "SMFVI_GF",
+    "GF_no_graph",
+    "Certified_design_TSVD",
+    "Panel_ridge",
+    "Shuffled_source",
+    "Overlap_depth",
+    "Mean"
+  ],
+  "method_evaluations": 3995,
+  "model": "SMFVI_GF",
+  "pcs": 32,
+  "python": "3.13.13",
+  "source_design": {
+    "drift": 0.0,
+    "noise": 0.05,
+    "radius": 1.0,
+    "rcond": 0.025,
+    "tolerance": 0.25
+  },
+  "threads": {
+    "BLIS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1
+  },
+  "torch_threads": [
+    1,
+    1
+  ]
+}

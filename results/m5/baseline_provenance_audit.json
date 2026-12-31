@@ -1,0 +1,1936 @@
+{
+  "additional_poison_replays": 15,
+  "compatibility_files": [
+    "spamosaic/MNN.py",
+    "spamosaic/__init__.py",
+    "spamosaic/architectures/__init__.py",
+    "spamosaic/architectures/wlgcn.py",
+    "spamosaic/build_graph.py",
+    "spamosaic/framework.py",
+    "spamosaic/preprocessing.py",
+    "spamosaic/train_utils.py",
+    "spamosaic/utils.py"
+  ],
+  "fits": 75,
+  "m2_annoy": {
+    "binary_sha256": "4ead20c5b204d23262baa56bc53e141788f54b9453879b4828fc898a18b0b78c",
+    "metrics": [
+      "euclidean",
+      "manhattan"
+    ],
+    "name": "annoy",
+    "neighbors": 10,
+    "queries": 25,
+    "version": "1.17.3"
+  },
+  "method": "SpaMosaic",
+  "official": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "annoy_probe_sha256": "70f1a4938e770ec746b25fd1f390799aadf82edb9cc0c6f80c19e94ae71114c2",
+    "environment": ".venv/m2/spamosaic",
+    "git_sha": "cc1336755de8d1ddd1337b3cd67c9d41a61c2cb4",
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "import_notices": [
+      "`torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`."
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "source_and_runtime": {
+      "spamosaic/MNN.py": [
+        "003f83bd123c03dccc1bc766a01bc030a6b3671786b5093c48f8071e58df1eab",
+        "279e5eb71bcd8bd15470c86ede9ff32ee1e7bc026d70a534f45a30d42d899fec"
+      ],
+      "spamosaic/__init__.py": [
+        "18cfe5cf81fabbbce34bf766ed6f04e02d560e37789f565bb775ff104e099712",
+        "49b3d1d2a6e688824373e0010bcd4b60e9412784829bd6fe56ffe6d876681e5d"
+      ],
+      "spamosaic/architectures/__init__.py": [
+        "6b5fb267828a92cafb43d7cdec809d6fd33b8e3945adc86f44cf0e963aa16458",
+        "0ff6871be506927e2eedd8afd1b3bdeeeace6cc10f0d51a1272c99382428ec3d"
+      ],
+      "spamosaic/architectures/gat.py": [
+        "6b6bfba5b18c23df39c997685dcc4dbed4941f21fc4836d52699ad0af2df203c",
+        "6b6bfba5b18c23df39c997685dcc4dbed4941f21fc4836d52699ad0af2df203c"
+      ],
+      "spamosaic/architectures/hg_lgcn.py": [
+        "fffd68e4d0d6554105b7a7a187023fa95899042b11decd6f3d4d8edadb3a3de8",
+        "fffd68e4d0d6554105b7a7a187023fa95899042b11decd6f3d4d8edadb3a3de8"
+      ],
+      "spamosaic/architectures/hgt.py": [
+        "e2f976ae89e90610db2f8fd2716ede46f485cf210f4b91b831b79673eb983f0b",
+        "e2f976ae89e90610db2f8fd2716ede46f485cf210f4b91b831b79673eb983f0b"
+      ],
+      "spamosaic/architectures/wlgcn.py": [
+        "73e6bb197b64bb381e7342acd7518d1eda48f52b0cbe30a16a3fd7ad58203ebc",
+        "eedba8bd9e1f894fd97b796fb98e412707ed1cf27136264f4d722d97036bf74f"
+      ],
+      "spamosaic/build_graph.py": [
+        "c7fe6132bf173dc4c1f1f981cffa05d8dde40e3b1659f6c69d975371cda787de",
+        "da86db3e86887c8a6527b023725061bc6d10475f19a5199af6efbb7e19bee7e3"
+      ],
+      "spamosaic/configs/wlgcn.yaml": [
+        "0b1d09cbba7ba739032cfb39af7a8f0a4312e714ae2283f882c73d24306446e4",
+        "0b1d09cbba7ba739032cfb39af7a8f0a4312e714ae2283f882c73d24306446e4"
+      ],
+      "spamosaic/framework.py": [
+        "a5b90dc08f41188156006d026d4ede02604c64ee192c9c9a5dc714a52c6a3d6d",
+        "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21"
+      ],
+      "spamosaic/loss.py": [
+        "173c42fe7ffa32dbd7035b63d7b79bde9df66e7b10837bb335987e5a136af032",
+        "173c42fe7ffa32dbd7035b63d7b79bde9df66e7b10837bb335987e5a136af032"
+      ],
+      "spamosaic/preprocessing.py": [
+        "2925a4f58ea7f46450cabc7508fd291a2a5ba9bd34210bfb71b28c3bdcfa12f4",
+        "e779ada5b5c3e0051d372e1299a942557bce7b4bcf20a30d5133a85a38dd696b"
+      ],
+      "spamosaic/train_utils.py": [
+        "6d498c71241315bed8b0cdd6ae0ddab4241b64cf0042029c69bed00d0b8761da",
+        "c9151c55620cf4dcf0eb6b96079df9999b21dbd3c04957bc96150352ec1d6192"
+      ],
+      "spamosaic/utils.py": [
+        "ea1e4a501c04abe67004a6e91d789749780afd41e28a29fc6e7a534f9ddd0c70",
+        "fa827e787971306aeffadc4b73565a6ab7f0a6ad0e8a0f2866d66e8529e6bf18"
+      ]
+    },
+    "upstream": "https://github.com/JinmiaoChenLab/SpaMosaic",
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    }
+  },
+  "parameters": {
+    "architecture": "wlgcn",
+    "epochs": 100,
+    "lr": 0.001,
+    "mini_batch": 256,
+    "neighbors": 10,
+    "temperature": 0.1
+  },
+  "poison_replays": {
+    "cross_visiumhd_bladder_f-1_a100_s101_m256": {
+      "input_sha256": "45268550487b094b6054ddd2f4d1ce03edd408d2a70b34bc9d301eadff48415d",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "0588eeb45e17322aa70985bfe7bf700533b3aaaf7d2b1a9cc9447f79d1270a61",
+      "state_sha256": "cc74096fc31be1b7d1df9475b330bb06f1f73d592126df1b78b101e7b72c63fc"
+    },
+    "cross_visiumhd_lung_f-1_a100_s101_m256": {
+      "input_sha256": "5485b341685b16244c38782ef30f3bc3bfcdf4fdc873f4675f6a12cf121f33f1",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "fa88005b569423f705f4965467f6b06a5120f06a9def12e5e86ba445182fa923",
+      "state_sha256": "c18833722338c002ad72bbd1a05c0cbaec370a10426d6beaf1a599b7ee43629e"
+    },
+    "cross_xenium5K_breast_f-1_a100_s101_m256": {
+      "input_sha256": "828a835709582ad2fcdcb1807d4caa572e04aaff984455c12255fbf2569bc0e6",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "a53067f7434d8c2d0082235b78f8b912b2040127ef8f746a5beb7cf964b8fb0e",
+      "state_sha256": "5d3a1367e7a5feee0fe6c2958e2a7a4a42c49870fa88d257d1c755d19e244771"
+    },
+    "cross_xenium5K_lung_f-1_a100_s101_m256": {
+      "input_sha256": "2691e9e9fbfb312ff45d7e287eb751c568396485ae8b7ea2cbd28e58cc9f8a60",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "ac428a55bbde9a4161bd22a5fb5a0508f180ededa8998706d9999ce1cbaad40d",
+      "state_sha256": "b3365a90685ff1e298372910624489c450a2034f05c3a106dfb5aaa04f8ff597"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s101_m256": {
+      "input_sha256": "e1a4a53dde56c9e4cc1b209f43e98ab5950d842c40f4cbd169681880f391b995",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "39ff30263bd2b926927379b8a03ce0ce6b9005436709a31b6b9bba65eb5ee05f",
+      "state_sha256": "6b3e320b7cc7a12226383950dcdc8a1e61f0648b73deaffc99ba965474a0c7fd"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s101_m256": {
+      "input_sha256": "23d54d98f8cfe72290fdb5aae34d2eddc838062336840a6510e84e9d7afb05ca",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "65df2e03cb291687656ed04f9f2b6ddbc7aeb7602c29b39e8d54ff46e11ada58",
+      "state_sha256": "12096762b04a69e43e4317cc8290bf87bcbf26af633726ae58f12d4caf5ce24c"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s101_m256": {
+      "input_sha256": "1bddd19246027eefa3d89773cfea60bc805081993b8b82198bb33c590e7acaaf",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "8a7bf19f6405401e2cdab5de29dd6222c78ea4b025fd847d0e79f1dbbceadbbf",
+      "state_sha256": "52a721f244ece9421201e25de17a9688aeaa1da1312bac945875439ef183f76e"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s101_m256": {
+      "input_sha256": "d4547acd0259f674131c2ace0e6daed2198660846ec06d33e305905fe83e5e88",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "687261656c11dea4927d221be214a65983111981236577da7180a88fc1176aa2",
+      "state_sha256": "1b21240cb7a1cbd975472513a9db2cc82576e61e96dee6c5abde373ba7800d4c"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s101_m256": {
+      "input_sha256": "a3c5052cb9bfc516a137c3d02b550b011aad9c9b125dc311d21d9f15ccf2f19a",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "6acf1a069a41210e7d5889da3f85d7b3285799d8e786d4afc98ac62cdd6b3723",
+      "state_sha256": "4ac0d7586d4cc92c51c3ccf0f968a0e458316b2dc826acc252965387fea0424c"
+    },
+    "cross_xenium_bladder_f-1_a100_s101_m256": {
+      "input_sha256": "2f36711e4e6b0cb5ceb55531d1451d53e0e51ade224dac69b0f092356cc08b83",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "7aad8dd127a7ae3d5a0c66de42a3608e19895b2b8e086a56a644850320a5860b",
+      "state_sha256": "69a50965030bd2f4e9285788934d32eea08e5359d627b9f39609dbadd46071ea"
+    },
+    "cross_xenium_breast_f-1_a100_s101_m256": {
+      "input_sha256": "81639a4eb3527c3b9d879c715edba421e08f359f07a4854f01231e7c51d9e403",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "f9889816764c6d6a00045ef56e085ed06ea1daaf623bed7e25887b42737b14b0",
+      "state_sha256": "d24688bd2cf51470c4cb2791721d041f6fe8bcc3ddb8f8adfcd8c51cf2f3948f"
+    },
+    "cross_xenium_colorectal_f-1_a100_s101_m256": {
+      "input_sha256": "0e5c5883626d68bf26a920a752f73b3ee2e36154c447dbd590c875e7d1f325aa",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "2504d14033e49c57ff9006f85252ff0231d475b4e1777fabe4bd401f289756ed",
+      "state_sha256": "bc4c711d6fb42d71f177deffed272678151e126ad1e6d4ee2036421dea0aa486"
+    },
+    "cross_xenium_lung_f-1_a100_s101_m256": {
+      "input_sha256": "5b588522ef69a4604fb5d9551ded772b8c89287f29a048dfae917f0a4ec0e628",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "e63479abd702d802b456407b4ea93c71636772b20113bb4bd897be8909bc0a5e",
+      "state_sha256": "ecc17c4616400dc9d7aa63d62e68aee6e57086586478e02d17edcfadd6a1735f"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s101_m256": {
+      "input_sha256": "771e3fc95e88591cfba5009c2e128ee9c8c23911d02826732b9e0a1f5dc38e53",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "ca759c9ba44d0d574da5da67fd4ad95e93a7917831105ca6587a98b7059eb16b",
+      "state_sha256": "4d9ef6ee00ba39b4d9dceded963da0c86f41dcd3a00df9986b2201972797d2e7"
+    },
+    "cross_xenium_ovarian_f-1_a100_s101_m256": {
+      "input_sha256": "9813f4e330aba05f0d1c21e3916f9884a178f04c8c03e736161c7e862ce60fc2",
+      "max_abs_diff": 0.0,
+      "prediction_sha256": "0df6cf59bb4b866eaaee65b0a2fa2d9395b216547531bb87f69f0fe9f73bf3e5",
+      "state_sha256": "1e7d979b37b6d24a00251379366363085eefe7d3c60fbb70c7b399ef52da8b50"
+    }
+  },
+  "python_notice_policy": "Upstream deprecations recorded without modifying the fit.",
+  "runs": {
+    "cross_visiumhd_bladder_f-1_a100_s101_m256": {
+      "allowed_sha256": "092ee937fdafc4b2918676b711b75876beb89c3e698d1deeceef7e49d9a941dc",
+      "design_sha256": "b1a016f498d06f09e2c96dc5b2e113d1b77b404733955689ad0b215de95a6f48",
+      "input_sha256": "45268550487b094b6054ddd2f4d1ce03edd408d2a70b34bc9d301eadff48415d",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "0588eeb45e17322aa70985bfe7bf700533b3aaaf7d2b1a9cc9447f79d1270a61",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "6b7e182674df526571ad9a4efe8588c54598170bdba70a3599a23486ae648545",
+      "seed": 101,
+      "slide": "visiumhd_bladder",
+      "state_sha256": "cc74096fc31be1b7d1df9475b330bb06f1f73d592126df1b78b101e7b72c63fc",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "6645425d53324e1add5ffd675286ab1beb7bacce5384dbe9343700540083a6dc"
+    },
+    "cross_visiumhd_bladder_f-1_a100_s202_m256": {
+      "allowed_sha256": "5a583143aae57ee4b8ceb343339d6fe828428ddc759d658f7f70711724b0a6ae",
+      "design_sha256": "9d4b0604ae55a7842bf9695a1c5879b3e16980abf05594cd2264ca94e4ba857a",
+      "input_sha256": "da12f67fb578215fb0a5d305f92849bfcde66d03cd69974bcd8b500c8656d135",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "01a34ca273d94238f839176ef8167f0ad96db6f3faf0c0e9d8473c2a97ce14ed",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "face0577541a28f4f5f8a538f7683907dccdb0e46cf190f1fbca751981bff840",
+      "seed": 202,
+      "slide": "visiumhd_bladder",
+      "state_sha256": "2396cb853f5e07b584b74fbf01286016666ffa81f864b80b9b95f9cbac04561b",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "29cc4fa4589d3562e43255f44530697b08acd04754b0e0172a7bbc3c25de33b3"
+    },
+    "cross_visiumhd_bladder_f-1_a100_s303_m256": {
+      "allowed_sha256": "0530b0949a6756bad47075b3c2fb02194d22bc953bdda91e281326b62ce5244a",
+      "design_sha256": "dcbc0629f136879e66ad964fb4a9fef4abb8b5acee06bcc7f74ede262f4defab",
+      "input_sha256": "baa7508527250ecc29c69e887660ab037ee22c186473171a42b3aad639d15964",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "2d41c7bfeaba27c7b1dde88a7e21210c09797ceacf7986e9cec691aefedae00d",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a181dc9e2d2cc15ce25f585a1ca3d3d6514db4980f85a84212a83197da9e9fa6",
+      "seed": 303,
+      "slide": "visiumhd_bladder",
+      "state_sha256": "7224aeed54c6616e316e7b06ed79b00d45567936481f838aa36f1f5bbfa107c3",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "3c3b9c0724c916411bc6f80b070141d9a077a243fea119d75a794c6eb9232ba5"
+    },
+    "cross_visiumhd_bladder_f-1_a100_s404_m256": {
+      "allowed_sha256": "8641124372bbe1bd04197b01b35f493cd2da06de41dc2d20bf210b4ee22a164a",
+      "design_sha256": "65b5bddcc30e52db525c43ebdd1e9de69680cae4590860bb1a99ec05bceabd7e",
+      "input_sha256": "159edf1c05d986a2aac1f5741a614d3f06c83383097ca64047826fae5fb761ac",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "16101fcccb6fd370c496b1365578590b26eaa94959e0be6a1e11f9144bb63ccb",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "8386917e1a433a46af169084b499bda68473f0e50de9fc9dcde52b8d0ff1de6a",
+      "seed": 404,
+      "slide": "visiumhd_bladder",
+      "state_sha256": "4add96a26638395130681c2d88813894a3ffd8a9071295fb56b6182a09148456",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "b5efa61502d3ca96c42787856c3425ddc54bc55f622074ea1ad32d112004cddc"
+    },
+    "cross_visiumhd_bladder_f-1_a100_s505_m256": {
+      "allowed_sha256": "8b07cbbd72ff11947a4b1e01eee537990eaaf7d6012531f2f33c8885ef0e5647",
+      "design_sha256": "af1e38e61c48414cdcafb6c1ab60f6080a4c551c382760d94580524c9f981b78",
+      "input_sha256": "14e200bc0ce7f83e6f47b59f520084d846c2db66e7040ac4a0ed56e09aee196a",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "11bb23d4af36cbba9cc5ec8f881311ee6269e367011cd35fcf7ba4e85b612f6f",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a36a64d9a0214ecef953ff4855d8a159d0e32dc99bbe6987e3817b728da3d2c9",
+      "seed": 505,
+      "slide": "visiumhd_bladder",
+      "state_sha256": "729a25397fbd57091ceca8b63c505d7e1dc37ce90f57c48b5fc1191a250fa62a",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "015f78da49ac0cd71a61204a39d59c9bc501d22e8ffb6e4db0cdb01c383d21a1"
+    },
+    "cross_visiumhd_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "ea77914e16d44cd2f4dd8ddaf3a9c56618e1a99264c6e5e84efffe00edab41db",
+      "design_sha256": "390b581277e9dfa0c1db80913fae2b47900f96955956dc62837ec8584c2ad83e",
+      "input_sha256": "5485b341685b16244c38782ef30f3bc3bfcdf4fdc873f4675f6a12cf121f33f1",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "fa88005b569423f705f4965467f6b06a5120f06a9def12e5e86ba445182fa923",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "f2dfac53d1b1738962ab0b645b34a4deb7ae9be27e100c96c73cc968e81a8fed",
+      "seed": 101,
+      "slide": "visiumhd_lung",
+      "state_sha256": "c18833722338c002ad72bbd1a05c0cbaec370a10426d6beaf1a599b7ee43629e",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "56617a0afe97b43922995e4d236f01850cce2b3cf19c13567807c59f6166a674"
+    },
+    "cross_visiumhd_lung_f-1_a100_s202_m256": {
+      "allowed_sha256": "11840cb672c20b07d6b59b85b2a8867102aaf5a64d235760a0ac29b831fd8600",
+      "design_sha256": "08304da635adb074c02b59b1dd2590ccc4eda6a848fd743a44572dd4f2a650f8",
+      "input_sha256": "2240051d5f14e0f62ae3bf145b5c73f9c03b8c4c83eb5ff516a2ee6823e23a31",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "0ddff7d9e8f3efbcddb73858be4157678c8881e616f1f133b6999e45d7d2a150",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "ee06c23b78dd1f7193acfdd8173ded0c6a08212ee5961ce788c82de51803099d",
+      "seed": 202,
+      "slide": "visiumhd_lung",
+      "state_sha256": "25e8dbf92b9c02772188a4f7da5f86d3f58405470caf926159807084c8c81a72",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "d109da9a23ad26b89fa2aed96a31924fbe85116233130c36f588df60aaea6d02"
+    },
+    "cross_visiumhd_lung_f-1_a100_s303_m256": {
+      "allowed_sha256": "9eaaf8b1a6cf4d2ceca6d0450dd4d7f92c57b70493e068e0a5901747426d9f02",
+      "design_sha256": "476ce6d48cd2c61795ee8c374ea7120e52f06751712af55dc9f004ade11500a7",
+      "input_sha256": "26b70bb5984a75a54bf61df45f4dd441a0b63424d9dc6b5ce47a15e7fdebdfd7",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "4ceeeeea10da250150ac99a9d7014ecc20bc17d111fff51ae9d3df348d377d4f",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "7391363d01ed7dfd4204f995211b36597579b5d6f4b1c2f91c36b5b54d83e3ca",
+      "seed": 303,
+      "slide": "visiumhd_lung",
+      "state_sha256": "2f82128d8dbe74006219ced3e6bfddec2ce303a1cebe6acf3a39e5c3acb75fd1",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "0bd4de5ede9359300bd3e19867b91dca4d0c38f6e2d564184dd9ea7aa8c2ffd0"
+    },
+    "cross_visiumhd_lung_f-1_a100_s404_m256": {
+      "allowed_sha256": "f74e130b5a768852532d50b5138e2fefa635afc029517ce6f44bb0407d4f7516",
+      "design_sha256": "6a19cd1ec81e420ca52794b95c35dda9d3be6679665e4a32d1e5fea7eae9e320",
+      "input_sha256": "4d7e9dd955df50036fc23114698e001ce6b76f799e2c310c58e986cadebdcce2",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "85e9e00f3f740671e72e4ec5a628f6ae314368e01e5b2283ffbdd43315afc4ed",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "1c99dac48f588275c5190e1179f5a3a7f894777e189cdc551ce70a0e0e3005d0",
+      "seed": 404,
+      "slide": "visiumhd_lung",
+      "state_sha256": "7ee4d644eabcf00a5f92875d221946acbcf81c57800e7e037b71cb942c1a5159",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "0c2631bfce131041009ed6c2927ab0459a92be8222d1c0cb86aed9b248e57cc1"
+    },
+    "cross_visiumhd_lung_f-1_a100_s505_m256": {
+      "allowed_sha256": "8f063b05f5aa797fc5d0a2853164051f6cae835c38974bb9559340876cba9e2d",
+      "design_sha256": "e85d0747c8d4ea337b12a887a0f9933976e544a983e149d3d575bb9fe48c9772",
+      "input_sha256": "2b9ae968efd79aa82d29773d86c30e2f97e12e17d57c760ca909983a374ae16a",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "2ed07ff138e1b8a39923dcefd85c14d5066570b84bb25d9310d98a182fc3a16f",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "9c21f71e942e847fd09769d06e0575df057052385dc6af5fa966c2d8396ed534",
+      "seed": 505,
+      "slide": "visiumhd_lung",
+      "state_sha256": "b1a20ed6d873804597dd325bca732c71a36a1936c3ef55d5ca67ca322a2fdcb9",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "0e4a28b6b7ac51fb6d97c6b57ebb06b268ccd123969369f181db2bf48f4539aa"
+    },
+    "cross_xenium5K_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "de0f494081c7af85f570c4e780f5e4716bafdb1292357b7bc84a7a817e357faf",
+      "design_sha256": "7b216313c13f4aa780a1d88dbed678c74a6bbd2ed827cabaec39acf0612004d5",
+      "input_sha256": "828a835709582ad2fcdcb1807d4caa572e04aaff984455c12255fbf2569bc0e6",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "a53067f7434d8c2d0082235b78f8b912b2040127ef8f746a5beb7cf964b8fb0e",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "01048c181bf14c9dab68bb0a546033bb7616459fa14610e4215eccfa8b3e3c01",
+      "seed": 101,
+      "slide": "xenium5K_breast",
+      "state_sha256": "5d3a1367e7a5feee0fe6c2958e2a7a4a42c49870fa88d257d1c755d19e244771",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "d8423303a811f9bf99e63592907f1847c2598b807563e6f1b66c89abacce7d28"
+    },
+    "cross_xenium5K_breast_f-1_a100_s202_m256": {
+      "allowed_sha256": "7544291257239869b3f3675c815835de0656af52edefc080cb3b0c7f6151b209",
+      "design_sha256": "a8e68007516f040829bcd3752cec638b3706fec7d199e0f193b779d7b071dbf8",
+      "input_sha256": "9db5a6796131f1c78bc59b499cf151f833b62586cc6a321adf66f8f8e44d54ac",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "724a61fbfc147c8fc2b9a4d7d6e8792496e4666cc16586c0e4574e069ee16f60",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a28cd2a46415fe04a7137bf2cebbccf27ef498ec21e6fe59858245f9c757e369",
+      "seed": 202,
+      "slide": "xenium5K_breast",
+      "state_sha256": "94c09cb0bfbabf4349d897c5b8704a696e2f103f55f4850fdfa2896a058949fe",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "3f187f2fd4dd659ef23efccdfb6e7986cf47ea4c8667e380c81886da8717b51c"
+    },
+    "cross_xenium5K_breast_f-1_a100_s303_m256": {
+      "allowed_sha256": "851e612fc6906b5213a6b39786de18b348bcf79043ce6541200eab4365d11eb8",
+      "design_sha256": "ac0a75ee37a2bf76c2dfbffdf43171a7a3ae30cecfbb3f4fb89915d48b7102d7",
+      "input_sha256": "8e0c54192980a1d087f0edfb8931fdfe03c8de95c9121555ea9a372cfb0b5bba",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "479c5086cd26967a5a5b0e74b96af7f3cea3d95ed8c2e3429a82d8d09f1ca030",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "4c2f5c6413b7fd1debf9edd514739807e27a2e598266151c470dfddcd38f991e",
+      "seed": 303,
+      "slide": "xenium5K_breast",
+      "state_sha256": "09f10f67df473cd68f951e66c7a745803b58cf1aa94bea3aa824e20c5dc0207a",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "80b85f9cb50a75a42c32a67fec5c286a9bb99ebd547267e8b5fbf64bfca2ae47"
+    },
+    "cross_xenium5K_breast_f-1_a100_s404_m256": {
+      "allowed_sha256": "4efabc20de7d7a60567e543e68f22a997a9434ea32465907038ec3a3f2f79f50",
+      "design_sha256": "9fe24ef829bdc22122f7445150d59a81b3a6972aeb05d7b13bd34efbb4d14636",
+      "input_sha256": "d75019f903fc4718f25d795b0f25683c04912f76ee39654164990cc7c278272a",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "e80373df6fc77c1a967aedaafbf9b8cd4bda59d69a0645310329c540d412ab82",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "5aa5afebdfc3a75080a7d94a1a7b5bd63f11e0dbc0e6153a1589884761471729",
+      "seed": 404,
+      "slide": "xenium5K_breast",
+      "state_sha256": "3e8d4721b5b88415af091b96f635649fe48db425522cb154cb42e808ba6a784a",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "9220387bb509ebd369d48af3410073b47367dacb39a18267a85aca8a5d020207"
+    },
+    "cross_xenium5K_breast_f-1_a100_s505_m256": {
+      "allowed_sha256": "5345e1b43a584276ea79d83eb44e28f9f765b1557f36571983b7c6d00716c0c7",
+      "design_sha256": "ab83b2de452f0115d8e5325d6d16f51265e63d624b0affcf2f1d6b741119f07b",
+      "input_sha256": "1ec191f5c21527ce33abec79ed87b681085ecd541bb65ea44a44033c76cf2fa9",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "b8dbe7bbf8a50d1ae4b2681dfcee4e62f10c01445127d5614eaca548e34f162a",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "69970ab0920838def987747ebce41c11609bae62f5a32bea46be9195e7b2e414",
+      "seed": 505,
+      "slide": "xenium5K_breast",
+      "state_sha256": "ea9a12e2567187498a31d9ae0d15e835c1434d38cf27e24ea7e1aaf64f3250dc",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "57ccd7319236b662dc3dec18fdf57d96fb3ce4d6af56a5634678891ccc0688bf"
+    },
+    "cross_xenium5K_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "843065047e02600ea65ea76cff95a6153933effcbfe67dee5dc7876813053817",
+      "design_sha256": "72856b1b7837a049d55bf0d1f30375016c61a1abb68f292955c56188a1ea6f2c",
+      "input_sha256": "2691e9e9fbfb312ff45d7e287eb751c568396485ae8b7ea2cbd28e58cc9f8a60",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "ac428a55bbde9a4161bd22a5fb5a0508f180ededa8998706d9999ce1cbaad40d",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "54f0ca43452e25f210a9e8c7ea97ad6a63b7a24029dfa35c269c28b4d1712bd6",
+      "seed": 101,
+      "slide": "xenium5K_lung",
+      "state_sha256": "b3365a90685ff1e298372910624489c450a2034f05c3a106dfb5aaa04f8ff597",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "11c9c45ac40020238c1846fea57045680283504be0d8b2204b82aded0760e6d7"
+    },
+    "cross_xenium5K_lung_f-1_a100_s202_m256": {
+      "allowed_sha256": "92c81bf234b4c354a90ff01a885b3be53009adcd37c12466790278606d3489da",
+      "design_sha256": "f4227d9d722692580a5aeb15051c448073ed5382064d1613668364b31892ebc9",
+      "input_sha256": "0e97af6425ed71134c78a7b13c3a5f4d75a592b8c6aa9109593731381dc70e35",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "cff622b12276f614aed1f3187498bd22f3b69ce00bdedfc40cf1af22c9692b65",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "b9b57fce048ee7b9405a7894c2dc7b51a53c5e7d06db523090f9c864630a59b3",
+      "seed": 202,
+      "slide": "xenium5K_lung",
+      "state_sha256": "8d39c786f49c144be8d1f1ac7d7236574737e3f765217611eed383ee2e4fbac3",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "44b1a93be7661f5d3556248e613846d9ed36d282e408b7ab411d8725325271c7"
+    },
+    "cross_xenium5K_lung_f-1_a100_s303_m256": {
+      "allowed_sha256": "f9481d63d80f10d451191af2fcdb3b76007d5931247e91b44fa12f4dfc484078",
+      "design_sha256": "83572685d2336cab9052d3685e32d52247759f9466c9ff0f0224c4986afd33e2",
+      "input_sha256": "ead9cbc20d6e2b447985bea1caddf97862b198cc22096a701425ba5a89e936f0",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "ee071bdec256860bdd76099268218d4acd6c30906e47046963a332db2af840c9",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "c23bcd75fcb22ebe1c3db5d8dc9871b0cf49e2023485e6ac9a46b20991adefed",
+      "seed": 303,
+      "slide": "xenium5K_lung",
+      "state_sha256": "84bb054513e83b2ef006b7a715f50a934ee993e0d464492ceadb825229d1d47e",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "87bef9211d0e2520b4b1d31c65f11349014e2908b5426f23fd37b071166e9a8a"
+    },
+    "cross_xenium5K_lung_f-1_a100_s404_m256": {
+      "allowed_sha256": "4ea9275cee7aebd0e669dce8f2b96f44965f0928ed385c05773e42ac4d8a2421",
+      "design_sha256": "aabad16b933fbfc3a25ccdfcbf6c9fd0d3df7614ebb679abd342cfefa8c5707d",
+      "input_sha256": "7955a9165960beca311359d223d8a06c03308313d03682c52cf6f55092a604d4",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "5754809e437a6e54740f74b96fd7df057e8b0a57604ec865fd27025d3a962fd5",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "33d7e7cf2d3150f0eb589baaa20ebe1eac855ee87b65e4f247ede6b6e3542854",
+      "seed": 404,
+      "slide": "xenium5K_lung",
+      "state_sha256": "b0df1ca1c2ebecadfde10e08d7d707dd52532b042731f9de9e4f64a645e28268",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "53107c51bfd1185543cb834a0bc6e135f2c19b6c3e0485e6a982a1c970371104"
+    },
+    "cross_xenium5K_lung_f-1_a100_s505_m256": {
+      "allowed_sha256": "8df165c51945b54bc92bcee9e9cfd338320b456b30f8e6e3bb6b0b9d6fb5c76d",
+      "design_sha256": "a39be821444ae9563f62801b4299c8519c56a6de754b42160f2ab52bd5fba721",
+      "input_sha256": "de620934223d1da86f212493fa5a0c72b802fe55fbc8b420f397ee8dc6cada88",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "323fd6254ae483104a6b3a95bec934fad5ee59a3bda73d1605051ad7ce95e543",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "5a87b16dc6278855643dd917964b7c27a3bf1e470544f6ed052f943c38c6c585",
+      "seed": 505,
+      "slide": "xenium5K_lung",
+      "state_sha256": "7612856fe038b926e213523934208d9b6a7f059a21018e34979f4a4f0c8ef08e",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "0680006a2eb508b7c6227a98de7e7d78779dc72b97549bc27643edc0cd4799cd"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "24ab110ef3dce2f9304b2f45dbdaa8560be3b258986e9c66e59c51b524db9478",
+      "design_sha256": "2614ff55adfded5c64bc0cd1eb08c6d00ee72d90f3c53553eb143c8be6d25955",
+      "input_sha256": "e1a4a53dde56c9e4cc1b209f43e98ab5950d842c40f4cbd169681880f391b995",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "39ff30263bd2b926927379b8a03ce0ce6b9005436709a31b6b9bba65eb5ee05f",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "77cf7506e7a37f799932f1110016f1886a3603ffab82ebc5ee6cde382f85bc99",
+      "seed": 101,
+      "slide": "xeniumMT_breast",
+      "state_sha256": "6b3e320b7cc7a12226383950dcdc8a1e61f0648b73deaffc99ba965474a0c7fd",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "c7ced88cea3d5754f9d268b9fad920b0249d98cf3ed9fa837530ab364dffe871"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s202_m256": {
+      "allowed_sha256": "c98468b513529aa48ea596e3db89cd9697c78f497b0763862de87e4d6b8eead7",
+      "design_sha256": "fd22fa560568d92df39906869d8b28560154245448f1a0a17a881b42193f2cc9",
+      "input_sha256": "f97a6a706316f672beefecd9ad99e92279d9dc39f502ba94da45491e470243b7",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "5c9cd6090b37ad07b87adcaecd6a85a0296af55398b2a78749516fbb3d8b70ba",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "d1a38ac46b1b49f06e88c695740fa86555e964a4d4cadbdff072ad88f1e3c70c",
+      "seed": 202,
+      "slide": "xeniumMT_breast",
+      "state_sha256": "7e59643ba821bbc789c759921e362ce38abc891deb75700d9b99ff3945731337",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "4931689ac467b98eebff97775ac85b55760946279a04bf1f8c1615bc588a3647"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s303_m256": {
+      "allowed_sha256": "13594e31244e9d7e82669a835ce3b73e649454bc06df4b53019b41b11967dea5",
+      "design_sha256": "89b99cdf0f570451ab768977c4b75c525cae435012216edccb3b2377d3704282",
+      "input_sha256": "a6590508dcc74b3110479d2691a404b4e4692de497815dfc0e0d2583ee685af4",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "b21a3e33f617e4bc3262345cbcb732242eff758e79908ece8abe511a92d3c224",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "ad732e12a0358eb4161f91a126c644ff400b5ca849c1b7c54ff4d6d8dee37ad4",
+      "seed": 303,
+      "slide": "xeniumMT_breast",
+      "state_sha256": "973152d4eea8e31db00d75ae3d829a181fdc50e73afc44b9be1264f6070a5ee1",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "bd64052b010d230721b2762963804533ce0b1bbb1b45ec62fcbf15a8f817cd14"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s404_m256": {
+      "allowed_sha256": "9f552bd3248f4b2aeaedf539fae482a3d19d03449b4a02150fde646eb54f1046",
+      "design_sha256": "304635507377093876473216c83f25093fea92110f0078e22d079076f24e6f1a",
+      "input_sha256": "ea5371641c6755dde2a6b44d9ede6c07e6e659ddb752fb3882630c2c96e78fdc",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "f02e4cb6dfd607adc32d9e0638246728a1ea67ca9f7dca9c55ca1a6df2c7a012",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "2ce24a291c3bff9a83a332bfc9b1e03e340b1de9897cb97e1fb37598c8100701",
+      "seed": 404,
+      "slide": "xeniumMT_breast",
+      "state_sha256": "21b06e9e1f607d3a54d356bb91d2dc2b6f987327dbda8da6d08e5f9beff260b1",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "63e3099ddb04fd027c93141710919b7f84c5a49d0c8b9d0baa10b9b31d13f828"
+    },
+    "cross_xeniumMT_breast_f-1_a100_s505_m256": {
+      "allowed_sha256": "9da176fda11ac9dd0d40d9fd205e83ad01b42727fa0b356683664294f5cecc81",
+      "design_sha256": "57549ec70ef44845b92b742a7d2e7a948389a9eaf77bb89f88d8eee46edc0d51",
+      "input_sha256": "20464c4be2e65343615e38fa2ba70f2b82ebef9757440a9a2c7e5e2583b456f6",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "f7a8a5bfb34108b3565b62589f400e1ff1ac0db56f746b234ca986e8b70250c8",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "7646f47c6afb09cc57b3c5cf8d0d92e1ee858fdab8521de8134c5c9cee661737",
+      "seed": 505,
+      "slide": "xeniumMT_breast",
+      "state_sha256": "ffb9a48330fa14d5066e4b74c678320d578096f56ac8992c201b070bf3b6eae2",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "39194f3a31049faac612bd36e3802d31df844d1ebef8ae70c90c0d11e84287da"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s101_m256": {
+      "allowed_sha256": "dab8f26b35d407e87b8c95e447f2b7445960495f83c7019bedb3b33c97ed5595",
+      "design_sha256": "76697cb933adfcf27d08f8318efe454b3b58cd9188e2678c2741750fb4fac55c",
+      "input_sha256": "23d54d98f8cfe72290fdb5aae34d2eddc838062336840a6510e84e9d7afb05ca",
+      "n_a": 3517,
+      "n_b": 4096,
+      "prediction_sha256": "65df2e03cb291687656ed04f9f2b6ddbc7aeb7602c29b39e8d54ff46e11ada58",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "21af689eb8a5a3d88c1d15740c9680c539173fc792eeaa0af60143398de7f803",
+      "seed": 101,
+      "slide": "xeniumMT_colorectal",
+      "state_sha256": "12096762b04a69e43e4317cc8290bf87bcbf26af633726ae58f12d4caf5ce24c",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "c27426a11fa987be46566b142352bc69da6135816161454d6fdf31d941e9dbed"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s202_m256": {
+      "allowed_sha256": "596ff26713e4f665af7ed6e6a84cabe5343dacb8b0108f18597ad19b64311dec",
+      "design_sha256": "10b6aa3379848f3635d12c08eeb6852998aa69e0067a0d046cc34c6b6b396d01",
+      "input_sha256": "52d956324c1a3d43190f2ba5d5da6403b604231c13e683e17232a65945baa109",
+      "n_a": 3517,
+      "n_b": 4096,
+      "prediction_sha256": "f7c358ca0550cb1c640b39b2ffac46a0451bff4328ddc3c9d826f5dd0312b5a0",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "1776be4a2da522acc5ceca8bdcbfb9195a6f5d2465074443ba7f369ea338af01",
+      "seed": 202,
+      "slide": "xeniumMT_colorectal",
+      "state_sha256": "8020612bbd37da7bad2ffbae7542081270d3fc050dbd8be9608fa2bb9170a051",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "f25044f2f5695701d98dde28cfd7d428a81f5790d666295c752e2214fe617e1a"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s303_m256": {
+      "allowed_sha256": "ea0725921bda16e70e7f9f0790ddf3eb1fb86f01f0f26b4bd8559b2e107f09c1",
+      "design_sha256": "8b65e82b39668c9c7ac054c2552947b4258fa8302eb8a49460e85fc2e889b2d2",
+      "input_sha256": "19a0c76707920b7b895341eba05cba24098c85a1e24e849f395d05cf7008e601",
+      "n_a": 3517,
+      "n_b": 4096,
+      "prediction_sha256": "dabfdf66216d261bb8adad9391ad53d0e51632ae600960e34bdaa0a458c7c6c3",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "3cd841eebcb0387492906e5ce148079e46e2745fd8aa0b7bc05a53986636d381",
+      "seed": 303,
+      "slide": "xeniumMT_colorectal",
+      "state_sha256": "64790cb1bf5b7703e5c6d3c25459d2216df1e96d04977484db34f1361cb112bb",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "342814acf35dae2904e6a27fd7239c3ba2a27968fa4ee7808ef086a6d1267c30"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s404_m256": {
+      "allowed_sha256": "1889310e2c6606b63dd2298defdd2623f0482c382cd79ed646b62fb16dd6d06a",
+      "design_sha256": "aa634b495b64a0093fa125a4b70abab0a682d18b6929a825b96b99f46241b606",
+      "input_sha256": "cff99805944b796c3424a4f4c3a5d91e0fd73015fe2c9dc0a4c5fddd93848f1c",
+      "n_a": 3517,
+      "n_b": 4096,
+      "prediction_sha256": "921c6e6e62fa64f7bf08b325b048563d008cbf84cf91c8db5c3afebfd58398d3",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "e13a541ed09cf3d0501ab77f7a8a172760d88f72c6a74f9746b44d337cf56838",
+      "seed": 404,
+      "slide": "xeniumMT_colorectal",
+      "state_sha256": "faa623a49a11aadd84860849ad1c99702026497ebc2b56e96aebb38014607008",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "9c7b68b50b822bfa466d759f7707d616ce9028b8ed56e16635b77db57fa3db6b"
+    },
+    "cross_xeniumMT_colorectal_f-1_a100_s505_m256": {
+      "allowed_sha256": "1adbc83e075569f09b335f916ef119be6318ec9bfed9677939eda50070a91a59",
+      "design_sha256": "9180c4b8be96e488bc44a3486bd8a10d0de1ce61d2e66d5314c2ed707106b64e",
+      "input_sha256": "266f4543f9b398b581c51a9706f10f1ca3b931c001d1f566ba0582730f9e42c7",
+      "n_a": 3517,
+      "n_b": 4096,
+      "prediction_sha256": "e4cca463de6e7907502da781e6bafa0433a9cb725c061b8ec5d1050ef15cf28e",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "4be27b9efec52e0bb2cc02819dcee0e438f8702ba139c0bdaefaddd3e6982955",
+      "seed": 505,
+      "slide": "xeniumMT_colorectal",
+      "state_sha256": "3e3a99aff87a3b6dac5d97846dd19ca18580c35e39d9043c30a01e61d7195399",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "4841a5a3cd3f19008d1f9f98fc0b5dd1cc72cc411267e2ef7b421fcda116a166"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "82bc0206361f66eb8d7d0e9dd613efb4ec62fc537e0cb328b0c343abdd74f77f",
+      "design_sha256": "59dc58859653b6d10743b5b280ca327423b98425caba7aa47e15640bde675788",
+      "input_sha256": "1bddd19246027eefa3d89773cfea60bc805081993b8b82198bb33c590e7acaaf",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "8a7bf19f6405401e2cdab5de29dd6222c78ea4b025fd847d0e79f1dbbceadbbf",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "5cc6c70d9bef9ff7c2258542aa12b15880250fc79b6f3ff44067c05de21b55a0",
+      "seed": 101,
+      "slide": "xeniumMT_lung",
+      "state_sha256": "52a721f244ece9421201e25de17a9688aeaa1da1312bac945875439ef183f76e",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "52896b5e639a2f38240c8e4de80357c7a9a8ae37b0a6c5613233b143d3750b85"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s202_m256": {
+      "allowed_sha256": "514bdedc9a878c1499ab651710b7ff2540eeeef7ca55ed9227822aa817ad4448",
+      "design_sha256": "9c2641de6d724d2722b0baa86c02cda150e0e07a73850227b7e0d106b5c2119f",
+      "input_sha256": "5cb7c7a2669772b97313d800b595928068344bca9a9382c9f3316f29308b487a",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "8f0da4f66fc224a30310cfe91ba412703cbe5368992b6e7adc5af74fc316ef4d",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "f7060a85c394d88c2065fd2615aa7f938ca389f0ad973b1ddf0829112404f15e",
+      "seed": 202,
+      "slide": "xeniumMT_lung",
+      "state_sha256": "52f1f7c26842d6b5abfb9f818905f98b592cc78a061aa71af515c26677d4491b",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "8e285107fb5d468a1638ec5400a366c9230ed91a463dd0d50b3bc7733f919ff5"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s303_m256": {
+      "allowed_sha256": "6485715f80a631748176f80c81d149900df386c5e8902f2a1c3323fdf2737207",
+      "design_sha256": "01d7a175c703dba3d495bc0928ee50241b70c824e1e5b28a7f58e510ddcf1d30",
+      "input_sha256": "c4207b1c4d9c8016088895f3bee8e4b67a37096846eb0ef11b5722c610a9e611",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "69a0e60f50dc59bb07150d7007dc0f9f0a8ae354ae69f7405994f38ee5ab4585",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "5bb2871053be55ec45d8e4a300db1091a64e9dfb31767f57d3f497cdb11778a1",
+      "seed": 303,
+      "slide": "xeniumMT_lung",
+      "state_sha256": "3784f1a9cdc64df5960b61f649e0ab2f36af925a1998cf66ff2ee670ae3251b6",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "306031834cdfe5821f592303887d058e99584ac9893aba811e12c46cd423cb38"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s404_m256": {
+      "allowed_sha256": "d4790413430aeb5ab3d86b628854e1f196390a97555a220ce6b9eba86b488c61",
+      "design_sha256": "623cd14d92d15a1c9d273a17a94f38395c0d7c2bed1f84e501cb186df4065d0c",
+      "input_sha256": "432476748f743e4c3af6b099a5f3b8f06b23caab5f4de7005be96bf6920efd5f",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "2d04e8492c30ec5f5f2bfab274849f07e2987f09a6d32dcd1c59f8694621f86d",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "b04852de4552856e1b0d271e2c0275ac2c14203c86683bb774eb54f618a41048",
+      "seed": 404,
+      "slide": "xeniumMT_lung",
+      "state_sha256": "3ca01012023e51e890d3b54cd01996b52b7543e124095d7b8904f3e46a5c902d",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "bf76603f47dc02ad57eea6c70f4899f50f8bccb3fededfd8bf5d7c7ae0f9a37b"
+    },
+    "cross_xeniumMT_lung_f-1_a100_s505_m256": {
+      "allowed_sha256": "5050b9c5272f20c2f308092c36dfef898e079c8be118b41e662126f611b91761",
+      "design_sha256": "6b6005c4d1e26046c3ff1c119c47b7d9b1a346e71566f7b3000bf58c24e2fb1c",
+      "input_sha256": "209e056b7f2d414964f6d1540f9998796bcdb5cb39953235f2bf45504074124a",
+      "n_a": 4888,
+      "n_b": 4096,
+      "prediction_sha256": "9e8fca5f3b41d4fcacfe70b387eadb3225c31ef69baa70addd571231e109a297",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "eca660cf6c39ec448413256037a4eb6a24ed4f23a193af0075866c5277507caa",
+      "seed": 505,
+      "slide": "xeniumMT_lung",
+      "state_sha256": "4b729c21618f6c0ce5afa0c337417110e7f277ece89c2300d0c436e8505daf46",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "4f76273b89e18e030594c6a1d3daca06d63cba2eaac23fc44f4131e175a5a621"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s101_m256": {
+      "allowed_sha256": "6e2533f457d93cc8bf0b4f1bd5f1f7e6644b9cf1595d098671cdefd6ceb6e97e",
+      "design_sha256": "16b1ff1d11bca6b83ec4bdd93a73d9c121d1b41fecdaa1fb7aa4411b0cfebc44",
+      "input_sha256": "d4547acd0259f674131c2ace0e6daed2198660846ec06d33e305905fe83e5e88",
+      "n_a": 4823,
+      "n_b": 4096,
+      "prediction_sha256": "687261656c11dea4927d221be214a65983111981236577da7180a88fc1176aa2",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "1877cf168b65906c1352b2b8489af74b154445bfda1885df0edfaa1947da8674",
+      "seed": 101,
+      "slide": "xeniumMT_lymphoma",
+      "state_sha256": "1b21240cb7a1cbd975472513a9db2cc82576e61e96dee6c5abde373ba7800d4c",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "52887d0bfd36fa93e770b8c22d73926ea982d7332166c3d5faeccca720b344da"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s202_m256": {
+      "allowed_sha256": "12c287b54dcccefc1ae54c549814ecd4b6650f9d730f92781768d2340f3c2067",
+      "design_sha256": "16a435fbf3d054c428c481e2ba80eba45852316d5f698044c25c5917a4a7acde",
+      "input_sha256": "fa0eed9d347d71a92125bc36daa580e16669f3bacf8192485973b14d8651911b",
+      "n_a": 4823,
+      "n_b": 4096,
+      "prediction_sha256": "58297868f7dd9228fcce94c3e594c8a18a543a6767c7329326926b23a04c709e",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "dc5d4df2760a3d2be787cf1a02511924455931b941b0167e4cf30c2f169e2466",
+      "seed": 202,
+      "slide": "xeniumMT_lymphoma",
+      "state_sha256": "50670a94b3927108b8c047545122f4c23695073b7356e7985bd830a94a533ce4",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "1f92d3f877ed8ee653f75a91b4496a2c39d4d60727d202b9106c41bb5c4ac830"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s303_m256": {
+      "allowed_sha256": "38cee2410c3e9dc8408e764400ecd603e5038f5cb99ceef7038c9eb6c62991c1",
+      "design_sha256": "3a76a8ad4dbe0ced6cf200b429c20da9a4b77e6ce20eeb33d957a01f7f09f165",
+      "input_sha256": "b6666e747ab50ad2557205d16e244690e578dd634df47fc6b8c52981190cbb71",
+      "n_a": 4823,
+      "n_b": 4096,
+      "prediction_sha256": "9caca9c02e4ea1f40b04b4f0d55e036cb31075e069d0c8f7046161e9a1310266",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "ea7861e33e725434715a0d8850982ee56a2b245b93f14d58250a515e866d4998",
+      "seed": 303,
+      "slide": "xeniumMT_lymphoma",
+      "state_sha256": "4d5e6569f591e86b3ff9e1038639f85dc2421b6357589fd3c74fefad5ed02f2b",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "8f193256cd0e22bc72e24d9da5eb49d78977d9b1e93e0aeb2ec3c6745cbe2b45"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s404_m256": {
+      "allowed_sha256": "f3f910c0ab7313e758b19a245127038110b85b3e475a4716f83568d685d3c0e5",
+      "design_sha256": "89d5f2d4d16079743df3b73415a2c16c551a95065c782ab16380a9ebf2957268",
+      "input_sha256": "3ea6ced21b5ab994ba5dd6b4902de369b5d1fdf30d5b71a4d004c0133d439834",
+      "n_a": 4823,
+      "n_b": 4096,
+      "prediction_sha256": "3558b4b2fd0a31752bb7291d66dd73fd3ff0b416eca5a098586355cb97d7072b",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "1dc3a0c680826b2f28fbe7b05608170c2c0ede1f4b6f2112c3fd9748aae45bb6",
+      "seed": 404,
+      "slide": "xeniumMT_lymphoma",
+      "state_sha256": "8baf7ca2fff93f7fa211d4055e247856a6072c447d66e913595dec8038b0ed63",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "18264ddbb607581a553d0963436e990d6bc3a266a9cad91f35b7b9ecdc987030"
+    },
+    "cross_xeniumMT_lymphoma_f-1_a100_s505_m256": {
+      "allowed_sha256": "5fd1bca516cd8b302962e42de0c84803220a37a17a7071fe65144dc28fbe65db",
+      "design_sha256": "5d700c0a48a4abaff8e08bc60e8fd54e8ba9821c0f6169b7275d528303cd818e",
+      "input_sha256": "d80e746417ff4ac6cd76fd16fa9b46c69fcabd253622b6d80f4295e71114b41f",
+      "n_a": 4823,
+      "n_b": 4096,
+      "prediction_sha256": "e125f1bf1a7c6f0c5d034e5efb239e799a63010abcf269ae5a0114ba7f1bf587",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "12b9d27f66ec0d205aebbff8b3ed41d9e5feac5b89b641d52d6c77161c5a11ec",
+      "seed": 505,
+      "slide": "xeniumMT_lymphoma",
+      "state_sha256": "0e5e700c13bdb7a66ebdc455d88d7260b8f957020b9f5caa2407e9fe25b6bb78",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "5255de65806054bdc1a50568cff90da5665ee9ed3ddd631d9402452144a7c2da"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s101_m256": {
+      "allowed_sha256": "275174a65dae1824bc7b3fe86963e0cade7de1816091c01ce73736d5b50092c1",
+      "design_sha256": "a2fe71296dc70844c5a3fd62fd41c9bb4609ee050e6c7f941efa968f13f68138",
+      "input_sha256": "a3c5052cb9bfc516a137c3d02b550b011aad9c9b125dc311d21d9f15ccf2f19a",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "6acf1a069a41210e7d5889da3f85d7b3285799d8e786d4afc98ac62cdd6b3723",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "ce6340376c75235ecbef26a029c22040658d83c15df8edba4aa589442dcab1b7",
+      "seed": 101,
+      "slide": "xeniumMT_ovarian",
+      "state_sha256": "4ac0d7586d4cc92c51c3ccf0f968a0e458316b2dc826acc252965387fea0424c",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "f18f49731ce1df317183b8d46d88cfa7fa207b855f01592eaffc4ddaef2e51d3"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s202_m256": {
+      "allowed_sha256": "f697753de703e7e5b1add2e0818bae7ae8ca499b39a362cf6818e6cd75e8e9c2",
+      "design_sha256": "bbdabbc7473ed3517142e1c77e3ebe9ab5f2f935320aef372a5ef7c90111810a",
+      "input_sha256": "55adebe3cf9a73cda8716e96b0a35bbfeb0479b01641b207c623e24ba47e7776",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "64ff161beca606cadf304a8255337571edde548f924ed653187216c5d1bb730c",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "2a2a858fc77597cd3578fade565594d375654cb3de59f2bc7e4c5be7bc80613f",
+      "seed": 202,
+      "slide": "xeniumMT_ovarian",
+      "state_sha256": "540c76b4980078071a41ad5b926d920de46fb56913f6ecccef20c5c794eb75c7",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "363bb320139df6f8328d23398e8f5adcb765a9de9f335f257621469b9c611ea0"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s303_m256": {
+      "allowed_sha256": "623fa17547e4b958b9a1b78799fe5d85990f326cb87d92945407b0cce82433d1",
+      "design_sha256": "0a59c729ff7eee5076e5f0d47e9b3271c032bbc4dc78311f573aaff32e6a7e94",
+      "input_sha256": "73860839cca3460da6b5c5cfd53075ddf3685092a108cc020be8029d1605da6f",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "fdb1edce323d4f2349b624419d630ec1c4080457adadf285e75d793e80714c3b",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "347b2f45b564f70ba192523b9f399b09ffb3910cb11a6da9dc2eb07cdbbac962",
+      "seed": 303,
+      "slide": "xeniumMT_ovarian",
+      "state_sha256": "73ca40f2a2259bf8bb4a02110786acba7669083af5813ca549e44aa7bccbec07",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "deff06375472193d25576adf6bb4d9328d6839b42805ffb06159f01ae4a290ff"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s404_m256": {
+      "allowed_sha256": "e234f74e02eb252f6d4b32f38a14f179ce4da675b5a8bc8fab7117d65c86442f",
+      "design_sha256": "d420f680f82a0cbc6d2296bb955e88c133356ffa418672b46b2325efdeee5dde",
+      "input_sha256": "f50fb7c4e4ff576a82793805159371c6a8a02afc2da059f254c81baef6daa5b2",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "c18e6624ec05e5171f6a4d009c919274221f90905d5f6ad2048739834d35b3d0",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "db7354baedf3f57786d8f0f93f8ef5e908fc1888f6da396db6a2c3274d1c5f1a",
+      "seed": 404,
+      "slide": "xeniumMT_ovarian",
+      "state_sha256": "a86980517413e282f4b43b4710b9b012cc111ffd746f19ffe842df9c343fc7a2",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "aee614afca62956437077c90c2321d464b8db801836af0d69103222bcdc09e0d"
+    },
+    "cross_xeniumMT_ovarian_f-1_a100_s505_m256": {
+      "allowed_sha256": "0bd795f01afe0f10b22b15678ab4f063b36466ac26021411b39d12817618179f",
+      "design_sha256": "dd012b2ae4d7e48dfba2b7b4d3c55ca7dc13c959fdb32f348db8fbd4db132b05",
+      "input_sha256": "fc98dc63ce6c65ca866ed3620a4f883703402ccad000247c6917725df952ee84",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "4fe7e9be2bbb6cc05d1d1c948f7070a5d8071b6ed0edbfe72e24de36228aa858",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "f28bae6b9e8d92606a855c1fa17d00c0d951a5354d4b064052bb9ad54c761b2d",
+      "seed": 505,
+      "slide": "xeniumMT_ovarian",
+      "state_sha256": "0359f2704bceafd75d36ff642cf1ff6171189f5cc4ea0692d99e3b44fe646ef8",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "7ee6ce45ad5c2a8dd0b544b19eae60e334f35dbc2d7ecfc9e75c0328a7925e33"
+    },
+    "cross_xenium_bladder_f-1_a100_s101_m256": {
+      "allowed_sha256": "b4ada070f80792c4b9b2e83267bca8b82932503c00c2c9b2b7f2bd0589275585",
+      "design_sha256": "3f79d44184a7a1cf806216264c16ac3eb8e62860469c79205929dfe0325ca04d",
+      "input_sha256": "2f36711e4e6b0cb5ceb55531d1451d53e0e51ade224dac69b0f092356cc08b83",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "7aad8dd127a7ae3d5a0c66de42a3608e19895b2b8e086a56a644850320a5860b",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "3fa74d2c9af7d7ee96683a85f460a142cf987879fc7866627782e3573e4b446a",
+      "seed": 101,
+      "slide": "xenium_bladder",
+      "state_sha256": "69a50965030bd2f4e9285788934d32eea08e5359d627b9f39609dbadd46071ea",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "eb22d30827c9c46c25fdafcd956ae9c8c7637dcd2aad4d1f728b2d4f80e48526"
+    },
+    "cross_xenium_bladder_f-1_a100_s202_m256": {
+      "allowed_sha256": "03aec8020f93e227cf8b21a39fba2d80af8360e11cbceb67122cd1ca9dd9f97e",
+      "design_sha256": "95b61776818f49ddb684875e26da4a40de8e3e4bc54bc6b178b82aaf2daa15d7",
+      "input_sha256": "1bc3a84ba9114a34e27eeda258213feb65776dd4132f5546616c849c8872c214",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "e85f811c124ff85a15943fdc7ef61a528366a4cfcacc71c17345b070c6ac57ca",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "b0b5a04ce440e2cbf3e5b8ab35895e44fa868a1d12acf709f3216306b5246ab3",
+      "seed": 202,
+      "slide": "xenium_bladder",
+      "state_sha256": "45762f9b49db802ae27dd40cbdabf56e7d55623ebb82ca54f9ea076a297f3038",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "6e79a83c85a2fd8695a9c0b433309031b22f5ddbea1abc5db04404a3f0ba6b84"
+    },
+    "cross_xenium_bladder_f-1_a100_s303_m256": {
+      "allowed_sha256": "377b3e23d5e6531b5753d01ac2d6e59e6afd3f91b6f055c9f3b601c9248d26b8",
+      "design_sha256": "0f7d0c2ebed99202d553448e7f13f197e43fba42949b34c9182b50dbda875b5e",
+      "input_sha256": "bb11ea4c96532e416f59ec7b2983b92b4cfc7167de772dae03dc3bdd91867503",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "62a1466a50acd4f1ec09a8699ac21c5d7002c217c03f56de3d34825f9f522491",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "0e67f913ee0360c76baf2b497dcd58f0b481c5f59174f40426dcea152481b11b",
+      "seed": 303,
+      "slide": "xenium_bladder",
+      "state_sha256": "aacc2e6fe10180b779b60af3d8c7a62ddb2015d0a96e10daf5b9851690e44185",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "244b46a5b933dd615b798df438d321175046d7b55445f6b4f43783cef375785c"
+    },
+    "cross_xenium_bladder_f-1_a100_s404_m256": {
+      "allowed_sha256": "b68eaeb754dc296d40e74a0b9381c9fb2f13c169b64e93709462f6f609eff339",
+      "design_sha256": "31d4ef4bf37516f9d8126abf1430d3c0e30024241a12a5efcf2ebb30593e6326",
+      "input_sha256": "220221339c5f60f0de8d7cd7ec55d66dcdce53ad590dff7881de9140196047dd",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "aecea29b3ff04e1ae03a70778d07b7938db8959362bc0eb275879ac1cff990c6",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a78f90290efab6e173fb9d54b683b04909d8b03713139f0d287bcd99ef13b095",
+      "seed": 404,
+      "slide": "xenium_bladder",
+      "state_sha256": "968c2d41095df9711d3b75a90f4d6fde7b19ff003bf5055e09834662f15b4266",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "91914afd8e4088e8451c55ef0f7ac4ad2af0ebc3804f53f1ad57baf342aa1d5c"
+    },
+    "cross_xenium_bladder_f-1_a100_s505_m256": {
+      "allowed_sha256": "2e060dad0fe4d88c7859865b740b35f738fdd79d93a0462cb86cb78173368c1d",
+      "design_sha256": "5eb498b1733766d77682038ccf049e130e7f89c417e51a88d8d04d9ceb87f6e2",
+      "input_sha256": "0668a9c80d3e2de27e00362b1b35aaee795407dbf09ebdd0d70549b896bd3d72",
+      "n_a": 2428,
+      "n_b": 4096,
+      "prediction_sha256": "20468c5206266d4e33d026a5f0a30a4fac450bcdc6516e07d925d50c3bdfb9a5",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "883a1e4bcc39c81783ee659c9bbb254466405751fb970747496cca2a1ac3c164",
+      "seed": 505,
+      "slide": "xenium_bladder",
+      "state_sha256": "c2268e311db5fe27b132e96b378b6872376dcb0fcc41d8ba54f2028d12fcd71c",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "a1fb5236b939cc405e806f42c00574e999dbda3dfd158687453debabf55fb532"
+    },
+    "cross_xenium_breast_f-1_a100_s101_m256": {
+      "allowed_sha256": "372baaa7e355b1cf3d2b9444f70a623e160cd3eb6df35929b13fb0f0238c352a",
+      "design_sha256": "77782cd3aca983b14d683452275f32fb957463585ae845cb0f3cfd87453aeff4",
+      "input_sha256": "81639a4eb3527c3b9d879c715edba421e08f359f07a4854f01231e7c51d9e403",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "f9889816764c6d6a00045ef56e085ed06ea1daaf623bed7e25887b42737b14b0",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "feff57c4b80274d7efa21d492747cf24aa4ac21c3728cdbae378461e60f9abbd",
+      "seed": 101,
+      "slide": "xenium_breast",
+      "state_sha256": "d24688bd2cf51470c4cb2791721d041f6fe8bcc3ddb8f8adfcd8c51cf2f3948f",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "58422572da1e9c188ce1d3ea46d8d9f6e444fe354f8eb4305bb76668dd3d7094"
+    },
+    "cross_xenium_breast_f-1_a100_s202_m256": {
+      "allowed_sha256": "1245b2b146d6a96183ea5f3a4d7dd1009768a569db9b04524b73bbaed2f73eed",
+      "design_sha256": "4d5a2b910eb6f066509ef5e28e845eaf26c53d4b5a226214d1a0c174f88c6376",
+      "input_sha256": "061a6c4fcec49d7d47ed08cf94248b442099877a2e1b04f6e7335cf0493c2380",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "20fd4f6100c8e2f99bade30b1526279e1feb17f27159904959e8c333d5ba41a4",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "c2a3f0c1ce51733dbeac0e467c7d4c0015b5ec820c4e05ab4847dbafc3fa8f43",
+      "seed": 202,
+      "slide": "xenium_breast",
+      "state_sha256": "83cf20511146832b87cf0197586e71cd0dd0bc934c55c4133435600a0f89422f",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "685d3201bb7de95294bd307f20c27fd7ba5bd095c20f2a84bfd4052d588892b9"
+    },
+    "cross_xenium_breast_f-1_a100_s303_m256": {
+      "allowed_sha256": "1d3d439e3e74708ff2369f35ad387a746dfedb0d11f2877c5ce058637655099c",
+      "design_sha256": "f510cdd58bc911eef83470b168617690ac331be4d4d072f671808e5c16a9688e",
+      "input_sha256": "d199dfc8c4e298b0da1b8136e45d5cc98691687debe02021d57dcd34fbe91d66",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "d0601b4c441e86847ebc78336e0a86ba172923b6470762f1b056bdbf89b2e9ac",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a64881a95a55459b094448e76476f537499b7eb186335032c7a2d51c932451ec",
+      "seed": 303,
+      "slide": "xenium_breast",
+      "state_sha256": "ae7fe64731f49c923412e3e7e8a5b501b30d1667bee49db42a15ea7d8e9be3e3",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "e3ed2b0cc64f87900df41a3a36e513fd1e37b6c928588e5980007f1e7d286db2"
+    },
+    "cross_xenium_breast_f-1_a100_s404_m256": {
+      "allowed_sha256": "4829e3c806dc284385aa7168393b4773ad1669e4531c6905ab6f0f1895837e89",
+      "design_sha256": "53ba8c4c5f046310af15e0f5db120fe482b273e5368cbc89538c8f69c82da893",
+      "input_sha256": "6c370eff1f0ff382f0f6499fb30757bbcc7f16372f7d0c52353872ace3473f43",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "80ffb6c896aeca765fcc3e2337426361ea9e55ef4a9ecaaba35dc536e01484ef",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "346f2be0ec6ec3d2830c002cce2d505bbc632f4201c8b64a62269e87676d6019",
+      "seed": 404,
+      "slide": "xenium_breast",
+      "state_sha256": "e80eb7e8d7b0a240388d35244de7f7be215cdd94e437c149482a68b9298d79d1",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "f6c9ddc4eb349c6755c53351ee121566c0d6a184ccfcefb264e58b0473ace0e6"
+    },
+    "cross_xenium_breast_f-1_a100_s505_m256": {
+      "allowed_sha256": "c8b484624e84c97829699457931e4f1a66cf304a7819f5048b70d30d6900fc4b",
+      "design_sha256": "5690e161585ff291dccee3a525437e1dcd146837af557aa41a37b2cd61af1c4b",
+      "input_sha256": "678b2ac65168316e0db89af539a311f6818bec480f6812c9de222835b3e449d2",
+      "n_a": 4738,
+      "n_b": 4096,
+      "prediction_sha256": "903b5cb51ead9451f5d9437e0ad28262f7c80cf1242a97b0a53aac1a63663aa6",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "ad9177c082e48ea293bc297afee1b79bc490241bc874955b0877b1962c899f3f",
+      "seed": 505,
+      "slide": "xenium_breast",
+      "state_sha256": "b7ce2f5ea05d3b6392838f2cacbdb802209020aca0150e32d50be09789dc67bc",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "7089185d5e77c4464e28e1575eb3f07b1208ec0072d128a185e1c5f8428e8643"
+    },
+    "cross_xenium_colorectal_f-1_a100_s101_m256": {
+      "allowed_sha256": "1d7786852f7422e254401c67ac53138d0b99d9b1fad07bcc247e1cd1b8c93348",
+      "design_sha256": "6f36ccacce5c6eeb7a45ad1cc7b7cc20d8c4ac6b3312ddf3f96488b726d7ebc6",
+      "input_sha256": "0e5c5883626d68bf26a920a752f73b3ee2e36154c447dbd590c875e7d1f325aa",
+      "n_a": 4763,
+      "n_b": 4096,
+      "prediction_sha256": "2504d14033e49c57ff9006f85252ff0231d475b4e1777fabe4bd401f289756ed",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "594de249785d49c33cc52974c7781faf22d56521bdd19c145bb99eee2d2759f3",
+      "seed": 101,
+      "slide": "xenium_colorectal",
+      "state_sha256": "bc4c711d6fb42d71f177deffed272678151e126ad1e6d4ee2036421dea0aa486",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "1fd3eaee780a94f645e8de0ec7dae9668e445a4bd8af18a2734e189e9dcdeff4"
+    },
+    "cross_xenium_colorectal_f-1_a100_s202_m256": {
+      "allowed_sha256": "9eef40f8d3ea91088308d225db5ea6956a4bdd0359102f9ea2f889b9c0b2d198",
+      "design_sha256": "721f9fb3e7fcea9a3b1095fa18b85699d7807f37cea2886b0ac5bf61a15c63ad",
+      "input_sha256": "6c39102e99252dc21c9fb4cf7b2fdef34964bcf1025a3b67213c2aabe6e25fcd",
+      "n_a": 4763,
+      "n_b": 4096,
+      "prediction_sha256": "bcd57d4dd0574f12a2d79772633c1289701880089f7191952b8f1a8747fe78d6",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "b8c15d344233146ca69aec8511bcc1710bb76409b4f41d23746e4554f696f462",
+      "seed": 202,
+      "slide": "xenium_colorectal",
+      "state_sha256": "55189a5e47cd458ee626929facd865239f2c507bc633d052b3a00021f77d2d50",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "b5e730dae3f64ef58b7d789d3b2001396ab9f8e84955bd13081b78cd5b4b3d3a"
+    },
+    "cross_xenium_colorectal_f-1_a100_s303_m256": {
+      "allowed_sha256": "11a8e2c317b7ac1c13e0ffb763c32a003f4d799a807d2afcb68c4b1c41e7f9a1",
+      "design_sha256": "b755000d6aae62fbbe1c026825be37771ce235bc20a17dfb09e14316000d24b7",
+      "input_sha256": "6f17adb92b77476c5a7d6239e15544c0ddaefc62d88abf1308fa1071937bb662",
+      "n_a": 4763,
+      "n_b": 4096,
+      "prediction_sha256": "dffb90ae3f2e343cf426a84443e2798c83d555863a2833f0e962676df0746f04",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "5266fc90dade71fdd84811a101c1cc8abcee8a2e3fdb0e01a290b2b0e5ca51a2",
+      "seed": 303,
+      "slide": "xenium_colorectal",
+      "state_sha256": "b4637cedb0b7b8e7a195b9cd7844d9770aa532ce967295ad30d271511ed9b9b9",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "0ec76bb35e7271f1d69d41b3178c7c2f42e4c01405c9219c3bf4ed38cbbdc4c2"
+    },
+    "cross_xenium_colorectal_f-1_a100_s404_m256": {
+      "allowed_sha256": "da9092f6deda1f53864c62049d4c072ebf50de91692c35c3010f13b67e49bdc4",
+      "design_sha256": "5a781abca74b6b94ab347fdde1aaab69f63c8ecfb32a65e195392c13707fe7b9",
+      "input_sha256": "0ebeeb12f0418df5076fe796044cad081854729fd68c74fc1397a4c671c5a70e",
+      "n_a": 4763,
+      "n_b": 4096,
+      "prediction_sha256": "2048a2f78caa5c8b46a0217c3fdb2925dd13c932c54f616a80bb7c83cee6bd25",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "69ba98f8ea264586e8188a8f48848fbd2d42b025e3f6261f40cc766493db95cb",
+      "seed": 404,
+      "slide": "xenium_colorectal",
+      "state_sha256": "b927a6252b93ead7d8d4321192d94560e3714bd9356a717c6b10daaced95bed8",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "59d8ac09f4e0640eb28344aa5a72796314bc0d18c6e660678cd95b14b2323578"
+    },
+    "cross_xenium_colorectal_f-1_a100_s505_m256": {
+      "allowed_sha256": "6b81b5801daa729443f6d5bc239993cf5a9045af73b91cef172ec6036ce9dc00",
+      "design_sha256": "317840f5ddf27d097993d2239d5dab711a996e945bf7e17f482e5fc62b21b2b0",
+      "input_sha256": "0ef9587e2d6bf38b2a4c28e4a5fb2581ccfe229b2c5371c3f9d35caa2ecc0973",
+      "n_a": 4763,
+      "n_b": 4096,
+      "prediction_sha256": "4ba66a7a1d672ebf471f64b91c079a5a6e521c1437f980921afaeae5c51669b2",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "eb0cdacd84cc3a619dc93c048541155c27b4277bf1dee7d08a06709fdabe7213",
+      "seed": 505,
+      "slide": "xenium_colorectal",
+      "state_sha256": "f8624c72470f7beb745a23c3f193fde369233ccdf05d6b51ef5b6a89f6fbaca7",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "926c7ebf6dd574b069bbda8eb46d9783aaa44b6bcedcf420913d98cefad3ec0e"
+    },
+    "cross_xenium_lung_f-1_a100_s101_m256": {
+      "allowed_sha256": "1219fb4d5c3dd864c72ba5af9839a6ebc815c1c008deea3103e4928bbc497b5c",
+      "design_sha256": "6dfd374f9d0b711321867bff382b23fd7f7aa217c51f524215e4500abe9ca335",
+      "input_sha256": "5b588522ef69a4604fb5d9551ded772b8c89287f29a048dfae917f0a4ec0e628",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "e63479abd702d802b456407b4ea93c71636772b20113bb4bd897be8909bc0a5e",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "a22f5e67eb8fbb519c27ae88b8b7993d111976080cc303c6fcd17c5782b2d606",
+      "seed": 101,
+      "slide": "xenium_lung",
+      "state_sha256": "ecc17c4616400dc9d7aa63d62e68aee6e57086586478e02d17edcfadd6a1735f",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "45549e8f5a14fea1bba368940a7c40a169133f09d16d7c19ff44a5a0cfdedbae"
+    },
+    "cross_xenium_lung_f-1_a100_s202_m256": {
+      "allowed_sha256": "bf45893b0292181f45c46949044d90076e0b6094b94ede39a2aeb9f3780f833a",
+      "design_sha256": "66019b3a4b4b87272288a418d5080cb1782a44b715f63c65f903096bce416e95",
+      "input_sha256": "03abf90ca689c0b5d5153eb17a28ce92c09ea711bb614842c4cfa3865ff52b5b",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "8c5f0c9bfffe3eb60e6cefcf767d4f25f18b183c9708c997cc56338f8fb0dd38",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "d6295d4969390c9e23e78dbe467fcf382c9b25b245f2d7fce276027110d4c2e1",
+      "seed": 202,
+      "slide": "xenium_lung",
+      "state_sha256": "d3d474da32cc3448e8c6a36478ea452a50ee7bc55abc391207b4671ff0f5f845",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "fae537643184a06073ab0520c6b77ee3d40cdabc84d5fe8ec8da021f7994814d"
+    },
+    "cross_xenium_lung_f-1_a100_s303_m256": {
+      "allowed_sha256": "fb33e283bbcf767dcb33a6423bb9116a9395621f5abc600b96d916558973876b",
+      "design_sha256": "fd770ee3eb4a836952e2c349d9eec71b327194ee6f0b884881b318d79ec57bdc",
+      "input_sha256": "2c820d338e97e7fc1546f71607441408b9b25a857b4791119333137d9af06a50",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "760528ee308bdf21e9f8ea7271cd5b3a1c6b40aa17d3d158680e4a6a53d514d4",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "15521ac8e01d137cb555ea3a644b62b2bb22868f7ba87ddf160d31cb4f3359cf",
+      "seed": 303,
+      "slide": "xenium_lung",
+      "state_sha256": "585fd4614962e7d5b66cc6874497fe16ef2a1ac6317ea9f666f7ef4e946a0219",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "d28ec24046ff56c6b626944642cd5ddd8acdd9cc4c6180fdabd88eccf4d57783"
+    },
+    "cross_xenium_lung_f-1_a100_s404_m256": {
+      "allowed_sha256": "74e35edfd404e94c52a99c8607863a5c917a36bdb4683499bdccbc31840707ba",
+      "design_sha256": "6d488a9d8edc82bb11a487f4ebd017f0f7d8b55bfa8915df8944756d1d004d93",
+      "input_sha256": "66f2ea078fe524290fe2a42c0a4db7de581c8eabe3ac92a141122c4a71f85d7c",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "cfb7d1b46509a1a3e3787f57cc9c86d5e2b00aed5156deb80ca25ce3f69fb162",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "1292e925549e4ee9fce83b448696f0212ce38da19361fc57371dfd57feed5fd3",
+      "seed": 404,
+      "slide": "xenium_lung",
+      "state_sha256": "ab226735ed1b65c985ddc0156a650be0da50b233de1eb734a8c6dd8e177e6c18",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "3945a365101ffe097944a686099dde6a99424837dbefca68c492f9f64697590c"
+    },
+    "cross_xenium_lung_f-1_a100_s505_m256": {
+      "allowed_sha256": "74d8a910b70749184ab360433be1fde936b8b446923caef26d47f8b4c719a15a",
+      "design_sha256": "96ccee18fa7cd0ee6860621a97e1742b3895bfbcaf5003d172f776b7dd55d7ff",
+      "input_sha256": "e5ef1f0a02c2d2bc5a9c5a5885d201e02d2808a8fcfb76bb9c82b657bb4f032a",
+      "n_a": 4701,
+      "n_b": 4096,
+      "prediction_sha256": "b0f3515972bfcd0e4c7d9cbe01cfbb58cd37b61e1965e7a5d8b4daff1063003b",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "0dfd047c4ff372ade1ec1a247a8d56434b838d460abc5e9f68992de9c07626f8",
+      "seed": 505,
+      "slide": "xenium_lung",
+      "state_sha256": "7ec9a5c01bc0cede2fa8908271168b1e39d6887133a6365e206200cf0cd6b61d",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "23882aa18d4422db0a40167da0a89ff45892a356107aa8edc922bd0c799eb4d3"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s101_m256": {
+      "allowed_sha256": "64313dbd20357c19493c2d6bd358e11b70255e3ca039366e0563b260854023d4",
+      "design_sha256": "95492bf83fca0ece5c1949f96815c97730c9532cbe8a16b664fb04e5884f347d",
+      "input_sha256": "771e3fc95e88591cfba5009c2e128ee9c8c23911d02826732b9e0a1f5dc38e53",
+      "n_a": 4971,
+      "n_b": 4096,
+      "prediction_sha256": "ca759c9ba44d0d574da5da67fd4ad95e93a7917831105ca6587a98b7059eb16b",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "d7a545930be2d5faf3e7f3bc1516a97e6fd78a144ca90adedcb26cc5c0f73408",
+      "seed": 101,
+      "slide": "xenium_lymphoma",
+      "state_sha256": "4d9ef6ee00ba39b4d9dceded963da0c86f41dcd3a00df9986b2201972797d2e7",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "2b1a434c7b2167f440665d7c231a4a159773439c2694fc9c2eee1a2852cec856"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s202_m256": {
+      "allowed_sha256": "4fb5fbc33794e3bcd6eb8d931acbd96ef7fae59a558ab53903e9ac931b17f044",
+      "design_sha256": "3a6bf47c1b292efeded816182e2e23d8f8fe137f88627dea688a68752802acdc",
+      "input_sha256": "a325e53c00ac18a30f7de70715541e8a900c5f60f1a513d57df2635be013b1ae",
+      "n_a": 4971,
+      "n_b": 4096,
+      "prediction_sha256": "cb4504a7d4b3ad002d803a03b37acfc5657f1f0d2642f1a8f0ab9ea82a8e4ac2",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "92032bcd2eaec9156162c999efdb9f139fc4a66c85eced298b958246668aae31",
+      "seed": 202,
+      "slide": "xenium_lymphoma",
+      "state_sha256": "bf3634d1daa635a7b1c9a3959b515e81eefa2f55f220f924bc797b0086a03c1b",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "4e7da7e1d041abcf50db358d0e0e3ee5bc77baf1b4250458b3ac5d8aa91692b0"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s303_m256": {
+      "allowed_sha256": "34881b4b5021d8fe8e6bef308eb314634403da7640d9cc2bd5226e70a2826810",
+      "design_sha256": "7792c4a1d67909258418c576d29e2692d1b71ccdf20acdccfb99428dfdb9ad5f",
+      "input_sha256": "9f234ad935662818c752ac26672d855e8efa8ab01e6045864efce1f91e0814e4",
+      "n_a": 4971,
+      "n_b": 4096,
+      "prediction_sha256": "5f95231f5a2eb0908e912890167814e78053e61d345a02f221f51d69a657733d",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "879eb3da99afe565d2520f3307c9b2454e7b0d92bf8b101acdc4115a8b4d21b7",
+      "seed": 303,
+      "slide": "xenium_lymphoma",
+      "state_sha256": "29445df631daa291fdf8d9bd1948d7d9773796781bbebce4e1bf8ae4dbb6fccf",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "b04a02c46e61c8d88f55747813255040227b5aeeb15f5d174e231a08f79ae580"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s404_m256": {
+      "allowed_sha256": "f75cc344537364261a63d1cbf73e6ebf80c36af04362ebef69bb2221ae91209a",
+      "design_sha256": "5729a25b0b20272104b8f14a094b29f4eff51fee798807b3c346187f9f0507a9",
+      "input_sha256": "a75524e5c26d4ea997cbd70f4d6e8bc7f2f2cd062ffc3fdfca7c547995993327",
+      "n_a": 4971,
+      "n_b": 4096,
+      "prediction_sha256": "d80922287146b692838f725b54db915ad9cd4cd45cfa35d17d0e8c422b0beb34",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "b77ac1d002e3cecf4ad8cc29422ed231b243dfebddd6a7bd5e539ae335dd3d37",
+      "seed": 404,
+      "slide": "xenium_lymphoma",
+      "state_sha256": "ab830407071a6cea6fa38812e1c208009454f51441cf23e70347d45af6d3d871",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "ae9d94b8182e54059db9d4a1377868eecddf010d5c1ad50f64384c0dfae194f3"
+    },
+    "cross_xenium_lymphoma_f-1_a100_s505_m256": {
+      "allowed_sha256": "057c01b83ef8ba6022b317406e433ab9506889e56ec302b38825dc68997d1aaf",
+      "design_sha256": "3777110da425d183ee17113b1855ee8122a79e0059735be76a0893b886133807",
+      "input_sha256": "23ee116d105bc57d50385e48394c0235e6ce51597ea213f8c84320c78d29f330",
+      "n_a": 4971,
+      "n_b": 4096,
+      "prediction_sha256": "70c011b6256ee141354486f5261c9eca71b3539d24e35d8ffaf4a08a524b9b1f",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "95b42aab455d2d80fdd80298885ee773b9128dec46500a0cfa977903709f051c",
+      "seed": 505,
+      "slide": "xenium_lymphoma",
+      "state_sha256": "557bcdfee01ff32d4df685fb04583133cc4bb200d69a104d9b5a9c304207a757",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "2ecb9d9eca9bed32ce8cd2da232e2c58dd90ebc0ef658aadaf4e9cd895d0d049"
+    },
+    "cross_xenium_ovarian_f-1_a100_s101_m256": {
+      "allowed_sha256": "628670ae189898b7a5588ef3a7f7c3993024dc31c813d6f432354286b65ddeab",
+      "design_sha256": "8482bfbc03cf1d4d33a4d315ebb3f3ebcecceb631140884ff14c5f7e146633a3",
+      "input_sha256": "9813f4e330aba05f0d1c21e3916f9884a178f04c8c03e736161c7e862ce60fc2",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "0df6cf59bb4b866eaaee65b0a2fa2d9395b216547531bb87f69f0fe9f73bf3e5",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "cb2f806cff7e40cfcd7ea69f67322cb7fa636e0a7bbd3e1e7d94c30839f29e4a",
+      "seed": 101,
+      "slide": "xenium_ovarian",
+      "state_sha256": "1e7d979b37b6d24a00251379366363085eefe7d3c60fbb70c7b399ef52da8b50",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "636355679ec1e5afadeeb7a6ffb2033e5bb2ccd993e2277250cd6b6a7135b9ad"
+    },
+    "cross_xenium_ovarian_f-1_a100_s202_m256": {
+      "allowed_sha256": "652f5910e86db47e0b31bdf6d239542894a55a89feab704cd94d35be3995f09a",
+      "design_sha256": "818eae8343aa20db10d037b0f53c5247df14da20c748949272f433785af1db1a",
+      "input_sha256": "8d3f4e5388efa54133fdae2286b9fc04713656af70302db43342a8b485c8c282",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "02bc61b03d79c8967ddd22030f2d9d2c29b110502765cddfab968bb9d990c506",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "d146f4db8dcb8f476f28abdde3cb4fb2f5d2ade32718dee68069d4591ba27377",
+      "seed": 202,
+      "slide": "xenium_ovarian",
+      "state_sha256": "b9866ded596a0e315bf3e5096164405a12beabeeb7415b92cd4f64e444e6d71d",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "f556b6e5a1acf8c5330d53d1d9f7e365b076aaf43e3895946566fc8c5a7a4a6f"
+    },
+    "cross_xenium_ovarian_f-1_a100_s303_m256": {
+      "allowed_sha256": "bb73c4b8116a6322c27267b9af4bf11ad2f5851f1d2f84c0bc73ee1c2155600a",
+      "design_sha256": "876f07f3457f7f7fcc397f0be18a8a3dcf1508517870e2a17dc79ed91988314b",
+      "input_sha256": "cd5d580b4959cae72bee1c5cc27cae6916cc62ba8972e6bb8d705bef84faf60a",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "1d23be8672106d0eba2a03caa066f702f8440fa796f87ece94b68bd9edc5ba90",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "c459e25053a10c0091f6b324ec627cca823114594a0c2cd14ee0d1c16533598a",
+      "seed": 303,
+      "slide": "xenium_ovarian",
+      "state_sha256": "117454ee7501769f15c40660bf47abcbe97e4192df17b2dae3a1fc0992fccb70",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "2c1caaf3d9b47626834d53b5b8fd2788ec6e9682a0a421e04245d66e7e388f8b"
+    },
+    "cross_xenium_ovarian_f-1_a100_s404_m256": {
+      "allowed_sha256": "479590ae2cb8b9bb7eb97945909b02d7c45947c2227c224d928b43844f21276d",
+      "design_sha256": "1b9e8e605aaa0ed50366bc8a3c16762c67998a5ca8037b7562676972c8d255cc",
+      "input_sha256": "b7784daea4d03c931161141e95c7c3261b8b6383a235225cefcbf7637739bed4",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "4596b35000a97ab8195225584131025468767f69cd5d0db6b22f05d83216b4c6",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "9e82da62a09ac46a13bfa5728c3c240864126468990f0b95eb157dcd2fcf48e5",
+      "seed": 404,
+      "slide": "xenium_ovarian",
+      "state_sha256": "734e6649c5e3b19341b5125969df16cbc92cac72a0f2d2a5c30342844d2b2637",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "89b4d2beae6f78f371c3b8278c0d4ed80468c212b77cdded9c474ee6ebd2686a"
+    },
+    "cross_xenium_ovarian_f-1_a100_s505_m256": {
+      "allowed_sha256": "ffeb61578f738ad59d54d23b950bdecf2ee5f39617415eb16b65ca974518e24a",
+      "design_sha256": "b734be24d82e6f6022da254648a8394979f6e6194534a6593cc48c9b0fa5f5e9",
+      "input_sha256": "46aeaca9d65462fa1c5e4223b8f53eaaa887400d080cb0ec7b44b3a90270decb",
+      "n_a": 3783,
+      "n_b": 4096,
+      "prediction_sha256": "8133743e3279f00a4d0474e45eebac68856e99523fdd0c26cc92e808625ade39",
+      "runtime_notices": [
+        "Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15."
+      ],
+      "score_input_sha256": "10259e719eb2d14e6fd9dc4cc67deb35dc3f94dc924d7b8a215e14a0481b0862",
+      "seed": 505,
+      "slide": "xenium_ovarian",
+      "state_sha256": "23d0794953ce9fc9ddc879608dc6a73c947b3c5bd23d6faec0c49dafb161b31e",
+      "threads": {
+        "libomp": 1
+      },
+      "torch_threads": [
+        1,
+        1
+      ],
+      "truth_sha256": "61c48d592262f9d1224dba5f0fc93130a4832c815d22b945c0c74e92bdc89949"
+    }
+  },
+  "task": "A has both views. B has only overlap PCs and physical coordinates."
+}

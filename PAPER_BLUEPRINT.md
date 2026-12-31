@@ -23,6 +23,8 @@ In the 12 sections excluded from model development, SMFVI-GF had a mean RMSE of 
 
 **M4a update.** The M1 C1 latent met the shared biology cutoff but missed the marker cutoff on all five cross-organ seeds. A dimension-matched readout that retains measured companion variation at low support passed both cutoffs on all five. Mixing fell, and protein PCA alone also met both criteria. The paired reconstruction task uses a separate, RNA-masked evaluation. The sparse graph benchmark extends coupled diffusion to 100,000 synthetic spots.
 
+**M5 update.** We derive a sharp threshold for resolving independent spatial modes and a pre-training bound for a specified linear transfer. On 15 fine assays from six specimens, we predicted 48 genes omitted before preprocessing. At 256 shared genes, spatial correlations were 0.252 for SMFVI-GF, 0.330 for panel ridge and 0.250 for SpaMosaic. Within 55 µm squares the corresponding correlations were 0.161, 0.244 and 0.158. This comparison measures cross-assay prediction on unregistered sections.
+
 ---
 
 ## 1. Introduction: Why Reconstruction, Biological Preservation, and Multi-Platform Scaling Conflict
@@ -118,6 +120,26 @@ To avoid tautological unordered point-cloud homology claims (which ignore spot c
    - On synthetic multi-scale neural fields, coordinate-only MSE/ELBO cuts validation RMSE by **62.5%** (`1.010 -> 0.379`) and locks onto coarse domains ($r_{\text{coarse}} = 0.972$) while collapsing fine micro-niche energy to **$\rho_{\text{fine}} = 0.122$** (**87.8% lost**).
    - On real paired Spatial-CITE-seq & DBiT-seq tissues, monolithic paired SMFVI exhibits severe fine-scale collapse in Human Tonsil ($\rho_{\text{fine}} = 0.132$, **86.8% lost**) and DBiT-seq 0713 ($\rho_{\text{fine}} = 0.163$, **83.7% lost**).
 3. **Physical Scale Sweep on GSE263333 Spatial-Mux-seq (Exp 2C, $\sigma = 60\text{--}300\,\mu\text{m}$):** Monolithic neural SMFVI loses to linear Spatial Ridge at every physical scale on coupled $H_0$, $H_1$, and fine energy (`0.037` coord-only, `0.122` paired vs `0.202` Ridge at $60\,\mu\text{m}$).
+
+### M5 · Identifiability–resolution phase transition
+
+Two physically distinct fields can agree on all visible genes. Let $A$ be the admissible measurement operator and $T$ the requested output at a given resolution. A decoder on attainable observations exists exactly when equality under $A$ implies equality under $T$. For linear operators this is $\ker A\subseteq\ker T$. Any graph or embedding computed from the released inputs preserves a pre-existing ambiguity. In an unrestricted per-site latent model, any fixed spatial filter that detects a single-site perturbation inherits the gene-level obstruction.
+
+For nested observations a first resolving width exists whenever a finite width succeeds. Stronger resolution requests cannot lower that threshold. If $r$ independent coordinates can vary, fewer than $r$ scalar linear measurements cannot suffice. If the coarse acquisition observes the first $c$ independent modes and the overlap adds the next $m$, the sharp boundary for the first $r$ modes is
+
+$$
+m_\star=(r-c)_+.
+$$
+
+One coarse mean therefore needs $q^2-1$ additional independent contrasts to resolve an unrestricted $q\times q$ block. For the entire field in a Euclidean ball of radius $R$ with noise norm at most $\epsilon$, let $s$ be the minimum stretch of the observation map. At $s>0$, the optimal worst-case error is $\min(R,\epsilon/s)$. At $s=0$ it is $R$. Opposite signals on the weakest direction can generate the same zero observation, while either the zero decoder or least squares attains the bound. A count of shared genes does not by itself measure independent information.
+
+**Pre-training transferability certificate.** For a shared linear readout with source labels $y=A w+e$ and target $Tw+d$, choose the truncated inverse $P_k$ and $D=T P_k$. If $\|w\|\le R$, $\|e\|\le\epsilon$ and $\|d\|\le\eta$, then
+
+$$
+\|D y-(T w+d)\|\le R\|T-D A\|_2+\epsilon\|D\|_2+\eta.
+$$
+
+We compute the gains in feature space before neural fitting. A constrained source-only fit tests whether the assumed radius and noise can describe each A gene. Hidden target drift remains an assumption. The [Lean development](formal/IdentifiabilityResolution.lean) proves the implications under explicit algebraic, metric and operator hypotheses. The [numerical implementation](src/smfvi_ft/transferability.py) estimates rank and singular values in floating point. This certificate concerns the linear readout alone.
 
 ---
 
@@ -362,6 +384,32 @@ To prove that counterfactual gauge non-identifiability ($\Delta_{\text{ID}}$) an
 
 **Scaling.** Five single-thread Apple M1 runs at each of eight grid sizes gave log–log slopes of 1.023 for heat time, 1.016 for graph construction plus heat and 0.991 for graph bytes at 20 neighbors. At 100,000 spots, median degree-24 heat took 1.292 s. The graph and degree vector occupied 24.16 MiB. Median time for construction plus heat was 2.603 s (Q1–Q3 2.492–2.633 s). Adding a GF forward pass, nine trace estimates and a gradient check gave 14.152 s and 493.5 MiB peak process RSS. These are synthetic operator measurements. Model training, exact C1 support search and persistent homology were outside the timing. The [M4a results](results/m4a/REPORT.md) provide the full measurements, neighborhood sweep and replay differences.
 
+### Benchmark 6 · M5 hidden-gene transfer from 55 µm to 12–16 µm
+
+**Synthetic boundary.** The complete grid crosses eight block sizes, 65 panel widths, four loading patterns, four noise levels and five seeds. All 41,600 conditions matched the predicted rank boundary. Of these, 18,840 identified the full block and 14,955 met tolerance 0.25. The inverse bound held in 1,331,200 field evaluations with numerical slack $10^{-10}$. A second experiment crossed 400 conditions using a circular 55 µm source aperture, square target apertures and Poisson counts. Paired fields share the same hidden outcomes while the second panel is blind to four of eight spatial programs.
+
+**Protocol.** Nine coarse Visium-family slides provide labels for 15 fine assay outputs from six specimens. The 55 µm diameter of the capture spot differs from its 100 µm center spacing. Targets are native 16 µm HD bins and occupied 12 µm squares formed from Xenium cell centroids. On each target we take four disjoint neighborhoods of 1,024 sites selected by coordinates. Using assay vocabulary and coarse abundance only, we hold out 48 genes and vary the nested overlap from 16 to 256 genes at five seeds. We select B columns **before** bin aggregation, library normalization, projection, graph construction or training. The M4a sparse operator forms local and broad context on each section separately. We freeze predictions before scoring hidden B counts.
+
+**Results at 256 shared genes.** We average seeds within assay, assays within specimen, and the six specimens equally. The intervals resample specimens 20,000 times. Within-block correlation removes local means. Fine correlation uses a common coordinate-only high-pass filter.
+
+| Method | Spatial r | 95% interval | Depth-adjusted r | Within 55 µm r | Fine r | z RMSE |
+| --- | --- | --- | --- | --- | --- | --- |
+| SMFVI-GF | 0.252 | [0.213, 0.303] | 0.184 | 0.161 | 0.144 | 0.967 |
+| Panel ridge | 0.330 | [0.303, 0.370] | 0.252 | 0.244 | 0.226 | 0.921 |
+| SpaMosaic | 0.250 | [0.229, 0.272] | 0.185 | 0.158 | 0.135 | 1.001 |
+| GF without graph | 0.281 | [0.251, 0.321] | 0.200 | 0.206 | 0.191 | 0.961 |
+| Truncated SVD | 0.325 | [0.298, 0.365] | 0.251 | 0.241 | 0.225 | 0.923 |
+| Overlap depth | 0.185 | [0.138, 0.247] | 0.000 | 0.145 | 0.143 | 0.983 |
+| Shuffled source | 0.002 | [-0.004, 0.009] | 0.000 | -0.002 | -0.002 | 1.003 |
+
+Panel ridge had higher raw r than the full field in all six specimens. Replacing graph context with focal scores in all three GF streams also raised mean raw r in all six at width 256. More spatial context offered no empirical advantage here. A paired two-sided test has only 64 possible sign patterns. No contrast clears Holm correction for eight tests across two comparators and four correlation endpoints. The sections are unregistered. This design cannot demonstrate recovery of the actual molecules within a coarse spot or generalization to unseen patients across platforms.
+
+**Preflight.** For a separate source dictionary with 8, 16, 32 or 64 programs, the first identifying width equaled the program dimension in all 300 panel–rank combinations. None of the 1,500 scored combinations passed both the operator and observable residual tests. For the graph-based linear readout, 361 of 375 operators met the bound at radius 1, noise 0.05, drift 0 and tolerance 0.25. The lowest achievable source residual was 0.167. Consequently, 0 of 18,000 gene–design pairs passed both checks. Allowing separate A-compatible noise budgets yielded 0 passes with the other assumptions fixed. Even the smallest compatible upper bound was 0.454. Failure to certify is compatible with positive correlation.
+
+**Sensitivity analyses.** The three whole-section targets contained 142,463 to 167,326 occupied sites. Reusing the corresponding A-only fits gave a mean SMFVI-GF spatial r of 0.221. In the E13 embryo, tonsil and spleen controls, exact source aggregation excluded query blocks and kept a spatial guard. Mean r was 0.418, 0.355 and 0.336 at aggregation factors 2, 3 and 4. A separate same-pitch GSE293065 analysis excluded every section from the target donor and predicted 151 genes across 18 donors (r = 0.273).
+
+**Blinding.** All 85 real and 16 simulated local pipeline replays, 15 official SpaMosaic refits and 300 program predictions were invariant to replacing hidden B entries, including structural zeros. The maximum absolute prediction difference was 0.0. See the [M5 results](results/m5/REPORT.md), [provenance](results/m5/baseline_provenance_audit.json) and [protocol](M5_PROTOCOL.md).
+
 ---
 
 ## 7. Publication-Grade Figure Captions (Vector SVG/PDF + 300-DPI PNG)
@@ -375,6 +423,8 @@ To prove that counterfactual gauge non-identifiability ($\Delta_{\text{ID}}$) an
 7. **Figure 7 (`fig7_m3_field_blind_spot_audit.{svg,pdf,png}`):** *Field-Wide Blind-Spot Audit Across Published 2024–2026 Spatial AI Paradigms (Zero Proxy Substitutions).* **(A)** Field-Wide Blind-Spot Landscape plotting Black-Box Counterfactual Gauge Gap $\Delta_{\text{ID}}$ RMSE ($\epsilon = 0.015$) against Finest-Scale High-Pass Spatial Correlation $r_{\text{fine}}$ across all 7 spatial AI paradigms (9 official external models + Original SMFVI + `SMFVI-GF`): `SMFVI-GF` occupies the gauge-fixed, micro-niche-preserving Pareto quadrant alone (`Δ_ID = 0.0170`, `r_fine = 0.1545`, #1 on 6/6 real tissues). **(B)** Universal Black-Box $\Delta_{\text{ID}}$ & Retraining-Free Canonical C2-NL Rescue (Lean Theorem BB-3) collapsing 276/276 (100%) unanchored external runs straight into the Lipschitz floor (`0.1202 -> 0.0126`, $-71.0\%$, Wilcoxon $p = 1.21 \times 10^{-46}$), with inset quantifying frozen 110M-cell `theislab/Nicheformer`'s assay/modality context-token gauge orbit (`2.3–16.9` L2 across 7 real cohorts, Theorem BB-2). **(C)** Multi-Scale Topological Collapse Census across physical micron scales $\sigma \in [60, 300]\,\mu\text{m}$ on `GSE263333_E13` Spatial-Mux-seq (plus Human Spatial-CITE-seq 4-organ summary at $\sigma = 35\,\mu\text{m}$: `SMFVI-GF r_fine = 0.149` vs. Published SOTA average `0.054`). **(D)** Cross-Paradigm Counterfactual Validation Law on Cohort 4 Regime B Nonlinear Confounding (`n = 81` runs; All Regimes `n = 162`): zero-label black-box $\Delta_{\text{ID}}$ strongly predicts locked-test true neutral biological RMSE across all 7 paradigms ($\rho = +0.457, p = 1.79 \times 10^{-5}$; All $\rho = +0.434, p = 8.24 \times 10^{-9}$), with arrows demonstrating retraining-free C2-NL reduction of both $\Delta_{\text{ID}}$ (`0.47 -> 0.03`) and neutral biological RMSE (`1.058 -> 0.982`, $p = 1.06 \times 10^{-9}$).
 
 8. **[Figure 8](results/figures/fig8_m4a_sparse_scaling.svg) · Sparse diffusion and four-organ preservation.** (A) Wall time by graph size for heat, graph construction plus heat and all five stages. (B) Process high-water marks after warm-up and input preparation, through heat and through adjoint verification. (C) CSR and degree storage relative to the entry bound. (D) Cost of changing neighborhood width at 25,000 spots. Panels A–D use five fresh single-thread workers per setting. Bands span the middle 50% of runs. (E) Worst relative heat error against the dense exponential across five graphs, at three representative diffusion times. (F) Each seed must meet 90% shared biology and 85% marker R² retention relative to PCA. The C1 latent and the canonical readout use the same fitted encoder.
+
+**[Figure 8 (M5)](results/figures/fig8_m5_identifiability_resolution.pdf) · Resolution limits and hidden-gene prediction.** (A) Exact recovery with independent and repeated contrasts. (B) Identification, conditional error bounds and visible-data checks for 32 fixed source programs. (C) High-pass recovery with all programs visible or four hidden. Shading gives one standard error over five seeds. (D) Shared-panel sweep across six specimens, including GF without graph context. (E) Raw, depth-adjusted, local and high-pass correlations with 95% specimen bootstrap intervals. (F) Guarded coarsening of three RNA tissues. (G–H) Measured and predicted expression for 1,024 sites near the lower coordinate quartiles at seed 101 and 256 shared genes. (I) Held-out Myh3 across all five E13 folds. Colors use a common range of ±1.5 standard deviations. Clipping affects display only.
 
 <!-- M2 figures -->
 **[Figure M2A](results/figures/m2_reconstruction.svg) · RNA reconstruction in the 12 untouched sections.** Rows show matched section averages. Positive differences favor GF. The RMSE axis uses an inverse hyperbolic sine scale to show small and large differences together. Filled dots pass Holm correction across 20 tests.
@@ -391,10 +441,12 @@ To prove that counterfactual gauge non-identifiability ($\Delta_{\text{ID}}$) an
 ## 8. Reproducibility & Verification Checklist
 - **Formal Machine-Checked Proofs:** `lean formal/GaugeIdentifiability.lean` (Lean 4.15.0: **22 theorems** spanning affine, nonlinear, universal black-box readout, foundation context-token, canonical C2-NL rescue, and orthogonal low-pass spectral collapse certificates; 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms).
 - **Automated Integrity, M1 & M3 Exit-Gate Suite:** `pytest -v tests/test_smfvi_ft_integrity.py` verifies Lean 4.15 compilation (22/22 theorems), zero-leakage splits across all cohorts, continuous/nonlinear/black-box gauge invariance + Lipschitz $\epsilon$-stability, official zero-proxy M3 external provenance (exact git SHAs, `scvi-tools==1.5.3`, `mofapy2==0.7.5`, `theislab/Nicheformer` `model.safetensors` SHA-256 `65fff02a...`), 276/276 retraining-free C2-NL Lipschitz rescue, 7-cohort Nicheformer token-swap gauge orbits, cross-paradigm Cohort 4 Spearman validation, 6/6 real-tissue multiscale topology census wins, M1 untouched 12-tissue & decomposed scIB guardrails, bit-level seed reproducibility, and completeness/finiteness of all deliverables (`fig1`–`fig7`).
-- **Interactive Dashboard:** Self-contained single-file explorer with vector figures (`fig1`–`fig8`), Phase 0–5 tables, M1, M2, M3 and M4a results, official provenance & checksum registry, and all 22 embedded Lean 4.15 proofs at `results/SMFVI_GF_Explorer.html`.
+- **Interactive Dashboard:** Self-contained single-file explorer with vector figures (`fig1`–`fig8`), Phase 0–5 tables, M1, M2, M3, M4a and M5 results, official provenance & checksum registry, and all 43 embedded Lean 4.15 proofs at `results/SMFVI_GF_Explorer.html`.
 
 <!-- M2 checks -->
 For Milestone 2, follow the [reproduction commands](M2_PROTOCOL.md#commands). The [artifact ledger](results/m2/artifact_index.csv) covers all 2,085 fits. The [replay ledger](results/m2/checkpoint_replay.csv) covers all 1,470 neural states. Use `M2_REQUIRE_CACHE=1 python -m pytest -q` for the full local verification.
 <!-- /M2 checks -->
 
 For M4a, see the [protocol](M4A_PROTOCOL.md) and [per-run results](results/m4a/REPORT.md). Run `lean -DwarningAsError=true formal/GaugeIdentifiability.lean` and `PYTHONPATH=src M2_REQUIRE_CACHE=1 python -m pytest -q -W error` with the complete local cache.
+
+For M5, run `lean -DwarningAsError=true formal/IdentifiabilityResolution.lean` for 21 additional theorems. The [protocol](M5_PROTOCOL.md#6-reproduction) gives the input audit, masked benchmark, numerical checks and publication commands. Verify the [release hashes](results/m5/SHA256SUMS) with `shasum -a 256 -c results/m5/SHA256SUMS`. The [offline explorer](results/SMFVI_GF_Explorer.html#tabM5) links measured and predicted positions and lets readers vary the noise and drift assumptions.

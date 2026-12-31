@@ -4,6 +4,18 @@ Unified mathematical and computational framework resolving the three conflicting
 
 Includes the **Milestone 3 Field-Wide Blind-Spot Audit** across **9 official published models spanning all 6 major 2024–2026 spatial AI paradigms** with zero proxy substitutions (`scvi-tools` [`scVI`, `totalVI`, `MultiVI`], `mofapy2` [`MEFISTO`], `SpatialGlue` / `SpatialGlue_3M`, `SpaMosaic`, `MISO`, and pretrained 110M-cell `theislab/Nicheformer`).
 
+## M5 · Which hidden genes can a finer assay resolve?
+
+[Results](results/m5/REPORT.md) · [Protocol and reproduction](M5_PROTOCOL.md) · [21 Lean proofs](formal/IdentifiabilityResolution.lean) · [Figure 8 (M5)](results/figures/fig8_m5_identifiability_resolution.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html#tabM5)
+
+**The threshold counts independent measurements.** If the coarse assay determines the first $c$ modes and the overlap supplies the next $m$, the first $r$ modes are identifiable exactly when $m\ge\max(0,r-c)$. A mean and 15 independent contrasts resolve a 4 × 4 block. Repeating the mean never does. The [pre-training certificate](src/smfvi_ft/transferability.py) tests the actual operators, noise sensitivity and drift assumptions for a specified linear readout.
+
+We held out 48 genes on each of 15 fine assay outputs from six specimens. Models saw only shared counts and physical coordinates on the fine side. At 256 shared genes, spatial Pearson r was **0.252 for SMFVI-GF**, **0.330 for panel ridge** and **0.250 for official SpaMosaic**. SMFVI-GF reached **0.161 within 55 µm squares** and **0.144 on the high-pass component**. Panel ridge had higher raw r than the full neural field in all six specimens. None of the eight paired contrasts cleared the Holm threshold. These unregistered assays test prediction on 16 µm Visium HD or 12 µm Xenium analysis grids. They cannot establish exact subspot reconstruction.
+
+Run `python scripts/m5_certificate.py --demo` to try the certificate without an atlas. For your own count panels, use [the visible-input format](M5_PROTOCOL.md#check-a-new-panel-without-a-training-run). Read the source feasibility check alongside the operator result. Under the illustrated budgets, 361 of 375 regional operators passed. The least source residual was 0.167, above the assumed 0.05. As a result, 0 of 18,000 gene–design pairs passed both checks. The calculation does not guarantee neural prediction accuracy.
+
+[![M5 Figure 8. Identifiability, synthetic and real transfer scores, and held-out expression maps](results/figures/fig8_m5_identifiability_resolution.png)](results/figures/fig8_m5_identifiability_resolution.svg)
+
 ## M4a · Sparse diffusion and C1 preservation
 
 [Measurements and trade-offs](results/m4a/REPORT.md) · [Method and commands](M4A_PROTOCOL.md) · [Figure 8](results/figures/fig8_m4a_sparse_scaling.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html)
@@ -29,14 +41,17 @@ Five official method families cover 14 paired sections, three fully observed int
 - `PAPER_BLUEPRINT.md` — Complete manuscript blueprint with affine, nonlinear, and universal black-box counterfactual theorems, two-regime confounding, untouched 12-tissue confirmatory tables, decomposed scIB guardrails, Milestone 3 Field-Wide Blind-Spot Audit across 6 published paradigms, official provenance/checksum disclosures, and figure captions (`fig1`–`fig8`).
 - `audit_patient_collapse.md` — Phase 0 forensic audit of the 20,000× spatial variance collapse on GSE293065 (18 patients / 25 sections).
 - `formal/GaugeIdentifiability.lean` — Lean 4.15 machine-checked proofs (**22 theorems: 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms**) covering Continuous Affine Gauge Non-Identifiability ($\mathcal{G} = \mathcal{G}_{\text{tech}} \ltimes \mathcal{G}_{\text{shift}} \ltimes \mathcal{G}_{\text{mix}}$), Nonlinear Counterfactual Gauge Theory ($\mathcal{G}_{\text{nl}}$, fiberwise latent diffeomorphisms $\mathcal{G}_{\text{diff}}$, pointwise weighted C2-NL, rank-$R$ separable interaction certification, marginal vs. pointwise separation, injective link lifting, canonical orbit projection, exact Lipschitz $\epsilon$-stability), and **Milestone 3 Universal Black-Box, Foundation Context-Token & Low-Pass Collapse Certificates** (`blackbox_readout_gauge_invariance_and_shift`, `foundation_context_token_gauge_ambiguity`, `blackbox_canonical_c2nl_rescue_certificate`, `lowpass_collapse_preserves_coarse_destroys_fine`).
+- `formal/IdentifiabilityResolution.lean` and `src/smfvi_ft/transferability.py` implement the M5 resolution law, finite-noise limit and conditional transfer certificate.
 - `src/smfvi_ft/` — Core PyTorch implementation of `SMFVI-GF` (`model_smfvi_gf.py`), continuous & nonlinear gauge orbit / $\Delta_{\text{ID}}$ auditor (`gauge_theory.py`), **universal black-box counterfactual gauge auditor & multiscale topology collapse census** (`blackbox_audit.py`), scale-resolved spatial-feature topology (`spatial_topology.py`), programmatic M1 & M3 official provenance auditor (`provenance.py`), local M1 comparators (`baselines.py`), and evaluation metrics (`metrics.py`).
-- `scripts/` — Phase 0–5 and M1–M4a experiments, official-model workers, publication figures and offline explorer builders.
+- `scripts/` — Phase 0–5 and M1 through M5 experiments, official-model workers, publication figures and offline explorer builders.
 - `results/m1/` — Milestone 1 forensic hardening outputs (two-regime confounding, untouched 12-tissue confirmation, programmatic M1 baseline provenance + M3 companion official audit, and decomposed scIB guardrails).
 - `results/m2/` — Official benchmarks, four publication figures in `results/figures/m2_*`, and cache readers in `src/smfvi_ft/m2/`. The `scripts/m2_*.py` scripts reproduce the analyses.
 - `results/m3/` — Milestone 3 Field-Wide Blind-Spot Audit outputs: master blind-spot matrix across all 7 paradigms, universal black-box $\Delta_{\text{ID}}$ & 276/276 retraining-free Canonical C2-NL rescue tables, pretrained `theislab/Nicheformer` 7-cohort assay/modality context-token gauge orbits (`SHA-256: 65fff02a...`), Cohort 4 cross-paradigm ground-truth validation (`n = 162`), multi-scale physical-micron topological collapse census across 6 real tissues, paired statistical tests, and official git-SHA / PyPI / weight-checksum provenance manifest.
 - `results/m4a/` — Coupled graph timings, dense references, C1 controls, paired replay, Laplacian ablation and the frozen file manifest.
+- `results/m5/` — Phase grids, 560 real designs, 3,995 method evaluations, per-gene scores, canaries, [official SpaMosaic provenance](results/m5/baseline_provenance_audit.json) and marker maps.
 - `results/figures/` — Publication-grade vector figures (`fig1`–`fig8` in `.svg`, `.pdf`, and 300-DPI `.png`).
-- `results/SMFVI_GF_Explorer.html` — Self-contained interactive results dashboard with embedded vector figures (`fig1`–`fig8`), sortable Phase 0–5, M1, M2, M3 Field-Wide Blind-Spot Audit and M4a measurement tables, official provenance checksums, and all 22 Lean 4.15 proofs.
+- `results/SMFVI_GF_Explorer.html` — Self-contained interactive results dashboard with embedded vector figures (`fig1`–`fig8`), sortable Phase 0–5, M1, M2, M3 Field-Wide Blind-Spot Audit and M4a measurement tables, official provenance checksums, M5 spatial maps and interactive certificates, and all 43 Lean 4.15 proofs.
+- `tests/test_m5_*.py` — Resolution proofs, spectral bounds, poisoned targets, physical grids, paired inference and offline result files.
 - `tests/test_m4a_*.py` — Sparse and dense equivalence, autograd, a live 100,000-spot test, C1 controls, matched statistics, single-thread settings and offline assets.
 - `tests/test_smfvi_ft_integrity.py` — Automated exit-gate suite verifying Lean 4.15 machine-checking (22/22 theorems), zero-leakage splits, affine/nonlinear/black-box gauge invariance, pointwise C2-NL, topology non-triviality, M1 provenance & scIB guardrails, M3 zero-proxy official provenance & Nicheformer checksum, 276/276 C2-NL Lipschitz rescue, 6/6 real-tissue fine-scale wins, and bit-level seed reproducibility.
 
@@ -45,8 +60,11 @@ Five official method families cover 14 paired sections, three fully observed int
 The [M4a protocol](M4A_PROTOCOL.md#reproduce) lists the original atlas and paired workspaces required by the unified M1–M4a tests. The M4a checks can also run from a checkout with the [shared dependencies](m2-requirements.txt).
 
 ```bash
-# Machine-check all 22 formal identifiability & black-box theorems (Lean 4.15)
+# Check the 22 gauge and 21 resolution results with Lean 4.15
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0
 lean -DwarningAsError=true formal/GaugeIdentifiability.lean
+lean -DwarningAsError=true formal/IdentifiabilityResolution.lean
+shasum -a 256 -c results/m5/SHA256SUMS
 
 # Run all integrity, leakage, provenance and results checks
 PYTHONPATH=src python -m pytest -q -W error
