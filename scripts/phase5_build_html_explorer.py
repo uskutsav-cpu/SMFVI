@@ -206,7 +206,6 @@ def build_explorer():
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
   body:has(#tab9.active, #tabM4a.active, #tabM5.active) .kpis {{ display:none; }}
   #tab9, #tabM4a, #tabM5 {{ border-radius:10px;overflow:hidden; }}
-  #tabM5 {{ scroll-margin-top:160px; }}
   nav button:focus-visible {{ outline:3px solid #facc15;outline-offset:2px; }}
   @media(max-width:760px) {{
     header {{ padding:14px 16px; }}
@@ -377,6 +376,12 @@ function showTab(id, btn) {{
   }});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
+  if (id === 'tabM5') {{
+    const section = document.getElementById(id);
+    const clearance = btn.closest('nav').offsetHeight + 24;
+    section.style.scrollMarginTop = clearance + 'px';
+    if (section.getBoundingClientRect().top < clearance) section.scrollIntoView({{block:'start'}});
+  }}
 }}
 document.querySelectorAll('body > nav > button').forEach(b =>
   b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
