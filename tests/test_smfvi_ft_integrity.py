@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import sys
 import types
 from pathlib import Path
@@ -11,11 +13,12 @@ import numpy as np
 import pytest
 import torch
 
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJ_ROOT / "src"))
 
-ATLAS_ROOT = Path("/Users/swethasunilkumar/Documents/Codex/2026-10-02/smfvi-scaling-atlas")
-CODEX_WORK = Path("/Users/swethasunilkumar/Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work")
+_local = Path.home() / "Documents/Codex"
+ATLAS_ROOT = Path(os.getenv("SMFVI_ATLAS_ROOT", _local / "2026-10-02/smfvi-scaling-atlas"))
+CODEX_WORK = Path(os.getenv("SMFVI_PAIRED_WORK", _local / "2026-12-28/now-look-deeply-into-my-smfvi-2/work"))
 
 from smfvi_ft.gauge_theory import apply_continuous_tech_gauge, hsic_rbf, sample_random_orthogonal
 from smfvi_ft.model_smfvi_gf import SMFVIGF_Atlas, SMFVIGF_Confounding, SMFVIGF_Paired
@@ -68,7 +71,7 @@ def test_zero_leakage_gse293065_contiguous_split():
     donors = set()
     for s in manifest["sections"]:
         donors.add(s["donor_group"])
-        d = np.load(s["npz"], allow_pickle=False)
+        d = np.load(PROJ_ROOT / "data/gse293065_compact" / (s["sample_accession"] + ".npz"), allow_pickle=False)
         coords = d["coords"]
         sup = d["support_seed101"]
         cal = d["calibration_seed101"]
@@ -281,7 +284,7 @@ def test_m1_lean415_nonlinear_gauge_proofs_zero_sorry():
     with 0 errors, 0 warnings, 0 `sorry` / `sorryAx`, and cover all 18 linear + nonlinear theorems."""
     import subprocess
 
-    lean_bin = Path("/Users/swethasunilkumar/.elan/bin/lean")
+    lean_bin = shutil.which("lean") or Path.home() / ".elan/bin/lean"
     lean_file = PROJ_ROOT / "formal" / "GaugeIdentifiability.lean"
     proc = subprocess.run(
         [str(lean_bin), str(lean_file)],

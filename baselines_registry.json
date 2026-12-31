@@ -1,0 +1,788 @@
+{
+  "schema_version": 2,
+  "milestone": "M2",
+  "records": [
+    {
+      "baseline_id": "SpatialGlue_DualAttn_GNN",
+      "display_name": "SpatialGlue-style Dual-Attention GNN (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "SpatialGlueDualAttentionGNN",
+      "reference_paper": "Long et al., Nature Methods 2024 (SpatialGlue Eq. 3-5)",
+      "official_package_name": "SpatialGlue",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "2-layer symmetric normalized GCN encoders on spatial k-NN and feature k-NN graphs with learnable intra-modality attention fusion and supervised RNA imputation decoder trained strictly on train spots.",
+      "known_deviations_from_official": "Local PyTorch re-implementation adapted for supervised zero-leakage cross-modality imputation (MSE + modality reconstruction loss); omits official SpatialGlue unsupervised clustering/PyG wrapper (official repo evaluation deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "995ac3ea0285",
+      "line_number": 113
+    },
+    {
+      "baseline_id": "MEFISTO_SpatialGP",
+      "display_name": "MEFISTO-style Spatial GP Factor Model (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "MEFISTOSpatialFactorModel",
+      "reference_paper": "Velten et al., Nature Methods 2022 (MEFISTO)",
+      "official_package_name": "mofapy2",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Inducing-knot Gaussian Process latent factors with learnable per-factor spatial lengthscales plus linear view loadings (W_rna, W_mod).",
+      "known_deviations_from_official": "Local PyTorch inducing-knot RBF-GP trained with AdamW MSE rather than mofapy2 CAVI/variational EM with ARD sparsity priors (official mofapy2 deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "8ff79795b516",
+      "line_number": 220
+    },
+    {
+      "baseline_id": "Ext_MEFISTO_SpatialGP",
+      "display_name": "MEFISTO-style Spatial GP Confounding Baseline (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "ExtMEFISTO",
+      "reference_paper": "Velten et al., Nature Methods 2022 (MEFISTO)",
+      "official_package_name": "mofapy2",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Spatially smooth RBF-GP factor model with additive technical covariate linear loadings for synthetic confounding benchmarks.",
+      "known_deviations_from_official": "Local PyTorch inducing-knot GP trained with AdamW rather than official mofapy2 package.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "777c88052e9f",
+      "line_number": 99
+    },
+    {
+      "baseline_id": "MultiVI_CondVAE",
+      "display_name": "MultiVI/totalVI-style Conditional Multimodal VAE (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "MultiVIMultimodalVAE",
+      "reference_paper": "Ashuach et al. / Gayoso et al., Nature Methods 2021/2023",
+      "official_package_name": "scvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Non-spatial conditional multimodal VAE encoding complementary modality + technical covariates into shared Gaussian latent and decoding RNA + modality.",
+      "known_deviations_from_official": "Local PyTorch Gaussian-MSE conditional VAE on log1p CP10K + PCA inputs rather than scvi-tools Negative-Binomial/Bernoulli count likelihoods (official scvi-tools deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "4fea2494be11",
+      "line_number": 289
+    },
+    {
+      "baseline_id": "Ext_CondVAE_MultiVI",
+      "display_name": "MultiVI-style Conditional VAE Confounding Baseline (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "ExtCondVAE",
+      "reference_paper": "Ashuach et al., Nature Methods 2023 (MultiVI)",
+      "official_package_name": "scvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Conditional VAE conditioned on one-hot categorical + standardized continuous nuisance covariates for synthetic confounding benchmarks.",
+      "known_deviations_from_official": "Local PyTorch conditional VAE rather than scvi-tools MultiVI.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "937e9b242f38",
+      "line_number": 67
+    },
+    {
+      "baseline_id": "Ridge_Spatial_Paired",
+      "display_name": "Spatial Fourier+RBF + Modality Ridge Regression (analytical local)",
+      "provenance_tier": "analytical_local_baseline",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "fit_predict_spatial_ridge",
+      "reference_paper": "Closed-form Tikhonov/Ridge regression with internal train-split alpha selection",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Exact closed-form linear solver on Fourier + Gaussian RBF knots + focal/neighbor modality features with zero validation leakage.",
+      "known_deviations_from_official": "Exact analytical linear baseline (no external package ambiguity).",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A/B)",
+        "Benchmark 2 (GSE293065)",
+        "Benchmark 3 (14 real tissues)"
+      ],
+      "source_sha256_12": "0995b0e2075e",
+      "line_number": 54
+    },
+    {
+      "baseline_id": "Support_Gene_Mean_and_IDW8",
+      "display_name": "Support Gene Mean & Inverse-Distance-Weighted k=8 (analytical local)",
+      "provenance_tier": "analytical_local_baseline",
+      "source_file": "scripts/phase4_patient_scaling_benchmark.py",
+      "symbol_name": "evaluate_support_baselines",
+      "reference_paper": "Nonparametric spatial interpolation reference baselines",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Legitimate support-only per-gene mean and k=8 inverse-squared-distance spatial kernel baseline.",
+      "known_deviations_from_official": "Exact analytical nonparametric baselines.",
+      "benchmarks_used": [
+        "Benchmark 2 (GSE293065 18-Patient Scaling)"
+      ],
+      "source_sha256_12": "7a465684a051",
+      "line_number": 460
+    },
+    {
+      "baseline_id": "Original_SMFVI_Nuisance",
+      "display_name": "Upstream SMFVI NuisanceAwareSpatialModel (upstream SMFVI reference)",
+      "provenance_tier": "upstream_smfvi_reference",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "train_and_eval_smfvi_orig",
+      "reference_paper": "SMFVI upstream repository (smfvi/nuisance.py)",
+      "official_package_name": "smfvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": true,
+      "implementation_notes": "Directly imports `NuisanceAwareSpatialModel` from upstream `smfvi-scaling-atlas/smfvi/nuisance.py` (exact baseline, double-zero, and post-hoc averaging variants).",
+      "known_deviations_from_official": "Exact upstream SMFVI reference implementation.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "274f64a749b9",
+      "line_number": 163
+    },
+    {
+      "baseline_id": "Original_SMFVI_Paired",
+      "display_name": "Original Monolithic Paired SMFVI PoE (matched local reproduction of upstream paired.py)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_real_multiomics_benchmark.py",
+      "symbol_name": "OriginalSMFVIPaired",
+      "reference_paper": "SMFVI upstream paired multi-omics PoE specification (work/next/paired.py)",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Faithful local reproduction of monolithic coordinate Fourier MLPField + focal/1-ring modality PoE without zero-mean gauge anchor or coupled diffusion.",
+      "known_deviations_from_official": "Reproduces upstream `paired.py` architecture on matched folds/seeds with unified preprocessing.",
+      "benchmarks_used": [
+        "Benchmark 3 (13 CITE/DBiT sections)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "b9eb2dc5cf03",
+      "line_number": 84
+    },
+    {
+      "baseline_id": "Original_SMFVI_Mux",
+      "display_name": "Original Monolithic Spatial-Mux-seq SMFVI PoE (matched local reproduction)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_gse263333_benchmark.py",
+      "symbol_name": "OriginalSMFVIMux",
+      "reference_paper": "SMFVI upstream tri-modal PoE specification (RNA + H3K4me3 + H3K27me3)",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Faithful local reproduction of tri-modal PoE MLPField for GSE263333 Spatial-Mux-seq.",
+      "known_deviations_from_official": "Matched fold splits and gene panels against `work/extension/results/rotations/fold0..4`.",
+      "benchmarks_used": [
+        "Benchmark 3B (GSE263333 Spatial-Mux-seq)",
+        "M1 Untouched-12"
+      ],
+      "source_sha256_12": "fc74cd08e494",
+      "line_number": 231
+    },
+    {
+      "baseline_id": "scIB_Metrics_Local",
+      "display_name": "scIB Bio/Batch Metric Formulas (matched local implementation)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/metrics.py",
+      "symbol_name": "scib_bio_batch_metrics",
+      "reference_paper": "Luecken et al., Nature Methods 2022 (scIB)",
+      "official_package_name": "scib",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Implements ASW_bio, K-means ARI/NMI, k-NN cLISI/iLISI, within-label ASW_batch, and batch PCR using scikit-learn + scipy cKDTree.",
+      "known_deviations_from_official": "Local NumPy/scikit-learn implementation of core scIB metrics (uses K-means clustering & Euclidean cKDTree rather than scanpy Leiden + graph connectivity from official `scib` package; official `scib` package not installed in M1).",
+      "benchmarks_used": [
+        "M1 Decomposed scIB & Cross-Organ Guardrail"
+      ],
+      "source_sha256_12": "c5dd93c17940",
+      "line_number": 90
+    },
+    {
+      "baseline_id": "SpaMosaic",
+      "display_name": "SpaMosaic",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "SpaMosaic",
+      "official_package_name": "spamosaic",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/JinmiaoChenLab/SpaMosaic",
+      "version_or_commit": "cc1336755de8d1ddd1337b3cd67c9d41a61c2cb4",
+      "environment": ".venv/m2/spamosaic",
+      "protocol": "native_missing_view",
+      "documentation": "https://github.com/JinmiaoChenLab/SpaMosaic",
+      "implementation_notes": "Official WLGCN, modality-aware graphs, contrastive fit and impute on log expression.",
+      "known_deviations_from_official": "The query forms a separate mosaic batch with RNA set to None. Only observed companion views supply cross-batch neighbors.",
+      "parameters": {
+        "epochs": 100,
+        "lr": 0.001,
+        "temperature": 0.1,
+        "neighbors": 10,
+        "mini_batch": 256,
+        "architecture": "wlgcn"
+      },
+      "smoke_parameters": {
+        "architecture": "wlgcn",
+        "epochs": 2,
+        "lr": 0.001,
+        "mini_batch": 256,
+        "neighbors": 10,
+        "temperature": 0.1
+      },
+      "benchmarks_used": [
+        "DBiT",
+        "GSE263333_E13",
+        "HumanCITE",
+        "Osteo",
+        "dbit0702",
+        "dbit0713",
+        "dbit0719",
+        "dbit0725",
+        "humanGBM",
+        "humanskin",
+        "humanspleen",
+        "humanthymus",
+        "humantonsil",
+        "mousecolon",
+        "mouseintestine",
+        "mousekidney",
+        "mousespleen"
+      ],
+      "fits_by_task": {
+        "paired": 350,
+        "integration": 15
+      },
+      "verified_fits": 365,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/native.py",
+          "symbol_name": "fit_mosaic",
+          "line_number": 10,
+          "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+          "implementation": "spamosaic.framework.SpaMosaic",
+          "implementation_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "neighbor_search": {
+        "binary_sha256": "4ead20c5b204d23262baa56bc53e141788f54b9453879b4828fc898a18b0b78c",
+        "metrics": [
+          "euclidean",
+          "manhattan"
+        ],
+        "name": "annoy",
+        "neighbors": 10,
+        "queries": 25,
+        "version": "1.17.3",
+        "probe_sha256": "70f1a4938e770ec746b25fd1f390799aadf82edb9cc0c6f80c19e94ae71114c2"
+      },
+      "source_file": "src/smfvi_ft/m2/native.py",
+      "symbol_name": "fit_mosaic",
+      "line_number": 10,
+      "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+      "implementation": "spamosaic.framework.SpaMosaic",
+      "implementation_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "SpatialGlue",
+      "display_name": "SpatialGlue",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "SpatialGlue",
+      "official_package_name": "SpatialGlue",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/JinmiaoChenLab/SpatialGlue",
+      "version_or_commit": "7c976d811d27ace51ce47ae0ad94a068a7d222fa",
+      "environment": ".venv/m2/glue",
+      "protocol": "integration_with_ridge_probe",
+      "documentation": "https://github.com/JinmiaoChenLab/SpatialGlue",
+      "implementation_notes": "Official two-view dual attention. Joint cohorts use the integrated embedding.",
+      "known_deviations_from_official": "For RNA prediction only the observed-view encoder and attention run on query graphs. A fixed training-only ridge probe maps those features to RNA.",
+      "parameters": {
+        "epochs": 200,
+        "dim": 16,
+        "lr": 0.001,
+        "spatial_neighbors": 3
+      },
+      "smoke_parameters": {
+        "dim": 16,
+        "epochs": 2,
+        "lr": 0.001,
+        "spatial_neighbors": 3
+      },
+      "benchmarks_used": [
+        "DBiT",
+        "HumanCITE",
+        "Osteo",
+        "dbit0702",
+        "dbit0713",
+        "dbit0719",
+        "dbit0725",
+        "humanGBM",
+        "humanskin",
+        "humanspleen",
+        "humanthymus",
+        "humantonsil",
+        "mousecolon",
+        "mouseintestine",
+        "mousekidney",
+        "mousespleen"
+      ],
+      "fits_by_task": {
+        "paired": 325,
+        "integration": 15
+      },
+      "verified_fits": 340,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/embedding.py",
+          "symbol_name": "fit_glue",
+          "line_number": 79,
+          "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+          "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+          "implementation_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/embedding.py",
+      "symbol_name": "fit_glue",
+      "line_number": 79,
+      "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+      "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+      "implementation_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "SpatialGlue_3M",
+      "display_name": "SpatialGlue_3M",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "SpatialGlue",
+      "official_package_name": "SpatialGlue_3M",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/JinmiaoChenLab/SpatialGlue_3M",
+      "version_or_commit": "10d2f41f56902c80f5d038e9f75e123929f2db3b",
+      "environment": ".venv/m2/glue3",
+      "protocol": "integration_with_ridge_probe",
+      "documentation": "https://github.com/JinmiaoChenLab/SpatialGlue_3M",
+      "implementation_notes": "Official three-view encoder for RNA and both histone marks.",
+      "known_deviations_from_official": "Two query histone embeddings are concatenated for the same fixed ridge probe. No RNA graph is built for a query.",
+      "parameters": {
+        "epochs": 200,
+        "dim": 16,
+        "lr": 0.001,
+        "spatial_neighbors": 3
+      },
+      "smoke_parameters": {
+        "dim": 16,
+        "epochs": 2,
+        "lr": 0.001,
+        "spatial_neighbors": 3
+      },
+      "benchmarks_used": [
+        "GSE263333_E13"
+      ],
+      "fits_by_task": {
+        "paired": 25
+      },
+      "verified_fits": 25,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/embedding.py",
+          "symbol_name": "fit_glue",
+          "line_number": 79,
+          "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+          "implementation": "SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue",
+          "implementation_sha256": "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/embedding.py",
+      "symbol_name": "fit_glue",
+      "line_number": 79,
+      "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+      "implementation": "SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue",
+      "implementation_sha256": "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "MISO",
+      "display_name": "MISO",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "MISO",
+      "official_package_name": "miso",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/kpcoleman/miso",
+      "version_or_commit": "1252c6f4b280a0fd303c2a3e131e68b379acb3a6",
+      "environment": ".venv/m2/miso",
+      "protocol": "integration_with_ridge_probe",
+      "documentation": "https://github.com/kpcoleman/miso",
+      "implementation_notes": "Official Miso.train with sparse affinities and the upstream interaction step.",
+      "known_deviations_from_official": "Joint integration uses full interactions. Prediction uses the observed branches of the fitted MLPs and the same ridge probe because the RNA interaction is unavailable at query sites.",
+      "parameters": {
+        "epochs": 1000,
+        "neighbors": 8,
+        "sparse": true
+      },
+      "smoke_parameters": {
+        "epochs": 1000,
+        "neighbors": 8,
+        "sparse": true
+      },
+      "benchmarks_used": [
+        "DBiT",
+        "GSE263333_E13",
+        "HumanCITE",
+        "Osteo",
+        "dbit0702",
+        "dbit0713",
+        "dbit0719",
+        "dbit0725",
+        "humanGBM",
+        "humanskin",
+        "humanspleen",
+        "humanthymus",
+        "humantonsil",
+        "mousecolon",
+        "mouseintestine",
+        "mousekidney",
+        "mousespleen"
+      ],
+      "fits_by_task": {
+        "paired": 350,
+        "integration": 15
+      },
+      "verified_fits": 365,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/embedding.py",
+          "symbol_name": "fit_miso",
+          "line_number": 32,
+          "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+          "implementation": "miso.model.Miso",
+          "implementation_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/embedding.py",
+      "symbol_name": "fit_miso",
+      "line_number": 32,
+      "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+      "implementation": "miso.model.Miso",
+      "implementation_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "totalVI",
+      "display_name": "totalVI",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "scvi-tools",
+      "official_package_name": "scvi",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/scverse/scvi-tools",
+      "version_or_commit": "1.5.3",
+      "environment": ".venv/m2/scvi",
+      "protocol": "reverse_direction_stress_test",
+      "documentation": "https://docs.scvi-tools.org/en/latest/user_guide/models/totalvi.html",
+      "implementation_notes": "Official TOTALVI count model on paired support with a posterior expression readout.",
+      "known_deviations_from_official": "Native missingness concerns proteins. A zero-RNA protein-only query is a separate stress test outside that guarantee.",
+      "parameters": {
+        "epochs": 80,
+        "hidden": 48,
+        "latent": 16,
+        "batch_size": 256,
+        "samples": 16
+      },
+      "smoke_parameters": {
+        "batch_size": 256,
+        "epochs": 2,
+        "hidden": 48,
+        "latent": 16,
+        "samples": 16
+      },
+      "benchmarks_used": [
+        "DBiT",
+        "HumanCITE",
+        "dbit0702",
+        "dbit0713",
+        "dbit0719",
+        "dbit0725",
+        "humanGBM",
+        "humanskin",
+        "humanspleen",
+        "humanthymus",
+        "humantonsil",
+        "mousecolon",
+        "mouseintestine",
+        "mousekidney",
+        "mousespleen"
+      ],
+      "fits_by_task": {
+        "paired": 325,
+        "integration": 10
+      },
+      "verified_fits": 335,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/variational.py",
+          "symbol_name": "fit_totalvi",
+          "line_number": 42,
+          "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+          "implementation": "scvi.model._totalvi.TOTALVI",
+          "implementation_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/variational.py",
+      "symbol_name": "fit_totalvi",
+      "line_number": 42,
+      "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+      "implementation": "scvi.model._totalvi.TOTALVI",
+      "implementation_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "MultiVI",
+      "display_name": "MultiVI",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "scvi-tools",
+      "official_package_name": "scvi",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/scverse/scvi-tools",
+      "version_or_commit": "1.5.3",
+      "environment": ".venv/m2/scvi",
+      "protocol": "native_missing_view_assay_adaptation",
+      "documentation": "https://docs.scvi-tools.org/en/latest/user_guide/models/multivi.html",
+      "implementation_notes": "Official MULTIVI with an RNA-missing query and 16 posterior draws.",
+      "known_deviations_from_official": "The two histone marks use distinct bin namespaces in the binary accessibility likelihood. The experiment does not measure ATAC-seq.",
+      "parameters": {
+        "epochs": 80,
+        "hidden": 48,
+        "latent": 16,
+        "batch_size": 256,
+        "samples": 16
+      },
+      "smoke_parameters": {
+        "batch_size": 256,
+        "epochs": 2,
+        "hidden": 48,
+        "latent": 16,
+        "samples": 16
+      },
+      "benchmarks_used": [
+        "GSE263333_E13"
+      ],
+      "fits_by_task": {
+        "paired": 25
+      },
+      "verified_fits": 25,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/variational.py",
+          "symbol_name": "fit_multivi",
+          "line_number": 72,
+          "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+          "implementation": "scvi.model._multivi.MULTIVI",
+          "implementation_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/variational.py",
+      "symbol_name": "fit_multivi",
+      "line_number": 72,
+      "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+      "implementation": "scvi.model._multivi.MULTIVI",
+      "implementation_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "scVI",
+      "display_name": "scVI",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "scvi-tools",
+      "official_package_name": "scvi",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/scverse/scvi-tools",
+      "version_or_commit": "1.5.3",
+      "environment": ".venv/m2/scvi",
+      "protocol": "count_model_with_spatial_readout",
+      "documentation": "https://docs.scvi-tools.org/en/latest/user_guide/models/scvi.html",
+      "implementation_notes": "Official SCVI fit to pooled support with section as the batch covariate.",
+      "known_deviations_from_official": "scVI takes counts as input. Predictions and latent vectors for unmeasured sites use within-section eight-neighbor inverse-square interpolation of the support posterior.",
+      "parameters": {
+        "epochs": 60,
+        "hidden": 64,
+        "latent": 16,
+        "batch_size": 256,
+        "samples": 16
+      },
+      "smoke_parameters": {
+        "batch_size": 256,
+        "epochs": 2,
+        "hidden": 64,
+        "latent": 16,
+        "samples": 16
+      },
+      "benchmarks_used": [
+        "Osteo",
+        "contiguous",
+        "tile"
+      ],
+      "fits_by_task": {
+        "integration": 5,
+        "patient": 10
+      },
+      "verified_fits": 15,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/variational.py",
+          "symbol_name": "fit_scvi",
+          "line_number": 103,
+          "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+          "implementation": "scvi.model._scvi.SCVI",
+          "implementation_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/variational.py",
+      "symbol_name": "fit_scvi",
+      "line_number": 103,
+      "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+      "implementation": "scvi.model._scvi.SCVI",
+      "implementation_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    },
+    {
+      "baseline_id": "MEFISTO",
+      "display_name": "MEFISTO",
+      "milestone": "M2",
+      "provenance_tier": "official_external_package",
+      "family": "MEFISTO",
+      "official_package_name": "mofapy2",
+      "official_package_installed": true,
+      "actually_imports_official_package": true,
+      "source_url": "https://github.com/bioFAM/mofapy2",
+      "version_or_commit": "0.7.5",
+      "environment": ".venv/m2/mefisto",
+      "protocol": "native_smooth_imputation_and_interpolation",
+      "documentation": "https://github.com/bioFAM/mofapy2",
+      "implementation_notes": "Official smooth variational factor model with millimeter covariates and a sparse GP. Paired assays mask query RNA with NaNs. Patient sections use predict_factor on new coordinates.",
+      "known_deviations_from_official": "Paired imputation observes the companion at query positions. Patient interpolation fits each section on support alone. Joint embeddings offset unregistered sections along the first coordinate.",
+      "parameters": {
+        "iterations": 30,
+        "factors": 6,
+        "inducing_min": 100,
+        "grid": 5,
+        "start_opt": 10,
+        "opt_freq": 10,
+        "inducing_fraction": 0.03
+      },
+      "smoke_parameters": {
+        "factors": 6,
+        "grid": 3,
+        "inducing_fraction": 0.03,
+        "inducing_min": 100,
+        "iterations": 8,
+        "opt_freq": 4,
+        "start_opt": 4
+      },
+      "benchmarks_used": [
+        "DBiT",
+        "GSE263333_E13",
+        "HumanCITE",
+        "Osteo",
+        "contiguous",
+        "dbit0702",
+        "dbit0713",
+        "dbit0719",
+        "dbit0725",
+        "humanGBM",
+        "humanskin",
+        "humanspleen",
+        "humanthymus",
+        "humantonsil",
+        "mousecolon",
+        "mouseintestine",
+        "mousekidney",
+        "mousespleen",
+        "tile"
+      ],
+      "fits_by_task": {
+        "paired": 350,
+        "integration": 15,
+        "patient_gp": 250
+      },
+      "verified_fits": 615,
+      "adapters": [
+        {
+          "source_file": "src/smfvi_ft/m2/native.py",
+          "symbol_name": "fit_mefisto",
+          "line_number": 57,
+          "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+          "implementation": "mofapy2.run.entry_point.entry_point",
+          "implementation_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        },
+        {
+          "source_file": "src/smfvi_ft/m2/interpolation.py",
+          "symbol_name": "fit_gp",
+          "line_number": 44,
+          "adapter_sha256": "1b0ff7f198e0ce432de6324f701ca1a2675b204ed845ca5a7255c054d4ecf292",
+          "implementation": "mofapy2.run.entry_point.entry_point",
+          "implementation_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+          "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+        }
+      ],
+      "source_file": "src/smfvi_ft/m2/native.py",
+      "symbol_name": "fit_mefisto",
+      "line_number": 57,
+      "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+      "implementation": "mofapy2.run.entry_point.entry_point",
+      "implementation_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+      "environment_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423"
+    }
+  ],
+  "retained_m1_sha256": "4bd78560c3bc84b798848a64c53d92f1b12c2bb4aa23bce2eac1e99a9f3157c1",
+  "artifact_index_sha256": "eecd597c22aa0eb515d117169dddf680c3a4d99c15f4e993cbba09317a97bff7",
+  "summary": {
+    "official_method_families": 5,
+    "official_models": 8,
+    "verified_fits": 2085,
+    "smoke_tests": 9,
+    "tier_counts": {
+      "matched_local_implementation": 8,
+      "analytical_local_baseline": 2,
+      "upstream_smfvi_reference": 1,
+      "official_external_package": 8
+    }
+  },
+  "scope": "An official model can have an adapted readout. M1 classification and installation flags describe the M1 environment only."
+}

@@ -1,0 +1,413 @@
+{
+  "MEFISTO": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 0.298,
+    "fold": 0,
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "input_sha256": "03bed3c55a56bbe582a65afed9eddec8a232e4ff136746c411476bcaa4e31182",
+    "latent_shape": [
+      64,
+      6
+    ],
+    "model": "MEFISTO",
+    "name": "mousespleen",
+    "parameters": {
+      "factors": 6,
+      "grid": 3,
+      "inducing_fraction": 0.03,
+      "inducing_min": 100,
+      "iterations": 8,
+      "opt_freq": 4,
+      "start_opt": 4
+    },
+    "payload_sha256": "1c2fc518fb816c31f6a72358b521da245118421631bb55e9d43b061ac484d23f",
+    "prediction_shape": [
+      64,
+      128
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "state_arrays": 10,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "mofapy2": "0.7.5",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    }
+  },
+  "MEFISTO_interpolation": {
+    "adapter_sha256": "1b0ff7f198e0ce432de6324f701ca1a2675b204ed845ca5a7255c054d4ecf292",
+    "elapsed_s": 0.8807,
+    "fold": 0,
+    "gsm": "GSM8875080",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "input_sha256": "01099b06e8de8eef904bf6170db21702ef34393aaba2b6bacbc1e2d678437d8f",
+    "latent_shape": [
+      64,
+      6
+    ],
+    "model": "MEFISTO",
+    "name": "contiguous",
+    "parameters": {
+      "factors": 6,
+      "grid": 3,
+      "inducing_fraction": 0.03,
+      "inducing_min": 100,
+      "iterations": 8,
+      "opt_freq": 4,
+      "start_opt": 4
+    },
+    "payload_sha256": "355fe9d319ae3d4f4bbbadadbf5e6f33e76390bdcad5a43ec8fa79609264fb56",
+    "prediction_shape": [
+      64,
+      503
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "state_arrays": 10,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "variant": "predict_factor",
+    "versions": {
+      "mofapy2": "0.7.5",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    }
+  },
+  "MISO": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 7.97,
+    "fold": 0,
+    "implementation": "miso.model.Miso",
+    "input_sha256": "03bed3c55a56bbe582a65afed9eddec8a232e4ff136746c411476bcaa4e31182",
+    "latent_shape": [
+      64,
+      32
+    ],
+    "model": "MISO",
+    "name": "mousespleen",
+    "parameters": {
+      "epochs": 1000,
+      "neighbors": 8,
+      "sparse": true
+    },
+    "payload_sha256": "f32616448e358b3f1d6b1c782717631e830498eaaf23cbaaf91faa87d1d97ee6",
+    "prediction_shape": [
+      64,
+      128
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "state_arrays": 24,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    }
+  },
+  "MultiVI": {
+    "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+    "elapsed_s": 0.4793,
+    "fold": 0,
+    "implementation": "scvi.model._multivi.MULTIVI",
+    "input_sha256": "d79b0e935dbb98b2545187eaff45e7e45971c027b0ef79611393d35e5b2360ab",
+    "latent_shape": [
+      64,
+      16
+    ],
+    "model": "MultiVI",
+    "name": "GSE263333_E13",
+    "parameters": {
+      "batch_size": 256,
+      "epochs": 2,
+      "hidden": 48,
+      "latent": 16,
+      "samples": 16
+    },
+    "payload_sha256": "b3a1195011f3b542efcafd090f4929d8cb26983d43a1611618d3ab8bcf099652",
+    "prediction_shape": [
+      64,
+      256
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+    "state_arrays": 78,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "lightning": "2.6.6",
+      "mudata": "0.3.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "scvi-tools": "1.5.3",
+      "torch": "2.14.0"
+    }
+  },
+  "SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "annoy_probe_sha256": "70f1a4938e770ec746b25fd1f390799aadf82edb9cc0c6f80c19e94ae71114c2",
+    "elapsed_s": 0.3455,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "03bed3c55a56bbe582a65afed9eddec8a232e4ff136746c411476bcaa4e31182",
+    "latent_shape": [
+      64,
+      32
+    ],
+    "model": "SpaMosaic",
+    "name": "mousespleen",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 2,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "3d09d9c80d0fa421bc3b287d404a64d23fb28bd661f009be5260cf59700ff6fa",
+    "prediction_shape": [
+      64,
+      128
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "state_arrays": 25,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    }
+  },
+  "SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 1.4264,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "03bed3c55a56bbe582a65afed9eddec8a232e4ff136746c411476bcaa4e31182",
+    "latent_shape": [
+      64,
+      16
+    ],
+    "model": "SpatialGlue",
+    "name": "mousespleen",
+    "parameters": {
+      "dim": 16,
+      "epochs": 2,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "bc58a9a8a46fe8733a41cea321a2bbe7e4bc78202c153a1c7275ca68bb69338e",
+    "prediction_shape": [
+      64,
+      128
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "state_arrays": 19,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    }
+  },
+  "SpatialGlue_3M": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 1.3532,
+    "fold": 0,
+    "implementation": "SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "d79b0e935dbb98b2545187eaff45e7e45971c027b0ef79611393d35e5b2360ab",
+    "latent_shape": [
+      64,
+      32
+    ],
+    "model": "SpatialGlue_3M",
+    "name": "GSE263333_E13",
+    "parameters": {
+      "dim": 16,
+      "epochs": 2,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "4495c5c74beed0991442035a04a4e2c8593411918ba05d9b0dd40008c7706bf1",
+    "prediction_shape": [
+      64,
+      256
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+    "state_arrays": 23,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    }
+  },
+  "scVI": {
+    "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+    "elapsed_s": 0.2007,
+    "fold": 0,
+    "implementation": "scvi.model._scvi.SCVI",
+    "input_sha256": "3c50075d7f3f4db426da818c5dc63bfc636b645c1696ca3cad413ad7b68db2cb",
+    "latent_shape": [
+      120,
+      16
+    ],
+    "model": "scVI",
+    "name": "contiguous",
+    "parameters": {
+      "batch_size": 256,
+      "epochs": 2,
+      "hidden": 64,
+      "latent": 16,
+      "samples": 16
+    },
+    "payload_sha256": "87125e23bf8876f08ee5ef6fc2daac9d4c6882842980eeba774dc84c89d4e43e",
+    "prediction_shape": [
+      120,
+      512
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "state_arrays": 38,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "lightning": "2.6.6",
+      "mudata": "0.3.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "scvi-tools": "1.5.3",
+      "torch": "2.14.0"
+    }
+  },
+  "totalVI": {
+    "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+    "elapsed_s": 0.1872,
+    "fold": 0,
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "input_sha256": "03bed3c55a56bbe582a65afed9eddec8a232e4ff136746c411476bcaa4e31182",
+    "latent_shape": [
+      64,
+      16
+    ],
+    "model": "totalVI",
+    "name": "mousespleen",
+    "parameters": {
+      "batch_size": 256,
+      "epochs": 2,
+      "hidden": 48,
+      "latent": 16,
+      "samples": 16
+    },
+    "payload_sha256": "4029916a470f180bb6d34d82831dee3d1d0ba20f4a1aeadb75c6b96ab344a8ad",
+    "prediction_shape": [
+      64,
+      128
+    ],
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 17,
+    "smoke": true,
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "state_arrays": 74,
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "lightning": "2.6.6",
+      "mudata": "0.3.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "scvi-tools": "1.5.3",
+      "torch": "2.14.0"
+    }
+  }
+}

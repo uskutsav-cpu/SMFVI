@@ -7,3 +7,6 @@ repos/
 *.egg-info/
 .venv/
 results/m3/nicheformer_cache/
+
+# Prepared paired measurements used locally by the M2 runners
+data/m2_input/

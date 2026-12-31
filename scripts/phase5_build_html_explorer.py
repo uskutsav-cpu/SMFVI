@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Build a self-contained, interactive HTML Results Explorer (`results/SMFVI_GF_Explorer.html`)
-unifying all 5 publication figures, interactive filterable benchmark tables, Lean 4 verified
+unifying publication figures, the offline M2 benchmark, filterable tables, Lean 4 verified
 identifiability proofs, and Phase 0-4 diagnostic findings.
 """
 
 from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
 
 import base64
 import html
@@ -13,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 RES_DIR = PROJ_ROOT / "results"
 FIG_DIR = RES_DIR / "figures"
 OUT_HTML = RES_DIR / "SMFVI_GF_Explorer.html"
@@ -47,9 +53,10 @@ def df_to_html_table(df: pd.DataFrame, table_id: str, float_fmt: str = "{:.4f}")
 
 
 def build_explorer():
+    from m2_explorer import fragment
+    official_m2 = fragment()
     # Load verified summary tables
     p0_3w = pd.read_csv(RES_DIR / "phase0" / "gse293065_three_way_mse_decomposition.csv")
-    p1_sum = json.loads((RES_DIR / "phase1" / "phase1_summary.json").read_text())
     p2a = pd.read_csv(RES_DIR / "phase2" / "exp2a_nontriviality_controls.csv")
     p4_syn = pd.read_csv(RES_DIR / "phase4" / "synthetic_confounding" / "synthetic_confounding_all_runs.csv")
     p4_syn_tbl = p4_syn.groupby("model", as_index=False)[["obs_rmse", "bio_rmse", "bio_level_mse", "bio_centered_mse", "bio_gene_r", "delta_id_l2", "scib_total"]].mean().sort_values("bio_rmse")
@@ -141,7 +148,6 @@ def build_explorer():
     nz_did = p4_syn.loc[p4_syn["model"] == "Nuisance_SMFVI_DoubleZero", "delta_id_l2"].mean()
     did_red = 100.0 * (1.0 - gf_did / max(nz_did, 1e-8))
     gf_pat_c = p4_me_pat[(p4_me_pat["protocol"] == "contiguous") & (p4_me_pat["model"] == "SMFVI_GF_Expanded_MultiPlat_48")]["rmse"].mean()
-    gf_pat_r = p4_me_pat[(p4_me_pat["protocol"] == "tile_holdout") & (p4_me_pat["model"] == "SMFVI_GF_Expanded_MultiPlat_48")]["gene_pearson_macro"].mean()
     gf_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "SMFVI_GF"]["gene_r"].values[0]
     or_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "Original_SMFVI"]["gene_r"].values[0]
     rb_gf_bio = m1_tr_b[m1_tr_b["model"] == "SMFVI_GF_Full"]["bio_rmse"].values[0]
@@ -192,12 +198,22 @@ def build_explorer():
   input.filter {{ background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 280px; margin-bottom: 8px; font-size: 13px; }}
   pre {{ background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; color: #a7f3d0; max-height: 520px; }}
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
+  body:has(#tab9.active) .kpis {{ display:none; }}
+  #tab9 {{ border-radius:10px;overflow:hidden; }}
+  @media(max-width:760px) {{
+    header {{ padding:14px 16px; }}
+    header h1 {{ font-size:17px; }}
+    nav {{ position:static;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px; }}
+    nav button {{ white-space:nowrap;padding:8px 10px; }}
+    main {{ padding:12px 6px 30px; }}
+    .card {{ padding:12px; }}
+  }}
 </style>
 </head>
 <body>
 <header>
   <h1>SMFVI × Feature Topology: Continuous Gauge Identifiability &amp; Multiscale Spatial Multi-Omics</h1>
-  <p>Interactive verification dashboard for <b>SMFVI-GF</b> (Gauge-Fixed, Multi-Scale Spatial Multi-Omics Variational Inference) — uniting Phase 0 forensic auditing, Phase 1 Lean 4 verified gauge theory, Phase 2 scale-resolved topology T(&sigma;, &delta;), and Phase 4 multi-seed benchmarks across synthetic confounding, 18-patient / 25-section osteosarcoma scaling, and 14 real spatial multi-omics sections.</p>
+  <p>Milestone 2 compares official implementations. The earlier experiments retain their historical matched local comparators, denoted by an asterisk or their original model IDs.</p>
 </header>
 
 <div class="kpis">
@@ -210,7 +226,8 @@ def build_explorer():
 </div>
 
 <nav>
-  <button class="active" onclick="showTab('tab1', this)">Fig 1 · Unified Framework</button>
+  <button class="active" onclick="showTab('tab9', this)">M2 · Official benchmarks</button>
+  <button onclick="showTab('tab1', this)">Fig 1 · Unified Framework</button>
   <button onclick="showTab('tab2', this)">Fig 2 · Gauge Identifiability</button>
   <button onclick="showTab('tab3', this)">Fig 3 · Feature Topology T(&sigma;,&delta;)</button>
   <button onclick="showTab('tab4', this)">Fig 4 · 18-Patient Scaling</button>
@@ -221,7 +238,10 @@ def build_explorer():
 </nav>
 
 <main>
-  <section id="tab1" class="tab active">
+  <section id="tab9" class="tab active">
+    {official_m2}
+  </section>
+  <section id="tab1" class="tab">
     <div class="card">
       <h2>Figure 1 · Unified Mathematical Mechanism &amp; SMFVI-GF Architecture</h2>
       <div class="fig-box"><img src="{figs['fig1']}" alt="Figure 1"/></div>
@@ -283,7 +303,8 @@ def build_explorer():
       {df_to_html_table(m1_tr_b, 'tbl_m1_regb')}
       <h3>Task 3 · Strictly Untouched 12-Tissue Confirmatory Cohort (Excl. Tonsil &amp; Spleen Dev Tissues)</h3>
       {df_to_html_table(m1_u12_tbl, 'tbl_m1_u12')}
-      <h3>Task 4 · Programmatic Baseline Provenance Audit (AST + Runtime Package Inspection)</h3>
+      <h3>Task 4 · M1 provenance at the time of evaluation</h3>
+      <p>These historical flags apply to the original environment. The M2 tab reports the separate isolated official fits.</p>
       {df_to_html_table(m1_prov_tbl, 'tbl_m1_prov')}
       <h3>Task 5A · Same-Tissue Osteosarcoma 14-Replicate Decomposed scIB (Condition C1 Satisfied)</h3>
       {df_to_html_table(m1_osteo, 'tbl_m1_osteo')}
