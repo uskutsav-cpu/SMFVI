@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results/m4a"
-FIG = ROOT / "results/figures/fig8_m4a_sparse_scaling"
+FIG = ROOT / "results/figures/fig10_m4a_sparse_scaling"
 HTML = ROOT / "results/SMFVI_GF_Explorer.html"
 
 

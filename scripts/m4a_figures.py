@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Figure 8 from released measurements. No data preparation or training."""
+"""Draw Figure 10 from released measurements. No data preparation or training."""
 from __future__ import annotations
 
 import os
@@ -26,7 +26,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "results/m4a"
-STEM = "fig8_m4a_sparse_scaling"
+STEM = "fig10_m4a_sparse_scaling"
 INK, SUB, GRID = "#142f38", "#445d68", "#d7e2e2"
 GREEN, BLUE, RUST = "#006856", "#365d99", "#b44e21"
 LIGHT = "#def1e8"
@@ -194,7 +194,7 @@ def figure():
     assert data.spots.tolist() == env["sizes"] and widths.k.tolist() == env["k_sweep"]
     assert len(data) == 8 and len(widths) == 4 and all_rows.runs.eq(5).all()
     fig = plt.figure(figsize=(14.1, 9.6), facecolor="white")
-    fig.text(.04, .958, "SMFVI-GF     /     FIGURE 8     ·     M4a", color=GREEN, size=9.5, weight="bold")
+    fig.text(.04, .958, "SMFVI-GF     /     FIGURE 10     ·     M4a", color=GREEN, size=9.5, weight="bold")
     fig.text(.96, .958, "SPARSE DIFFUSION    /    INTEGRATION", color=SUB, size=9, ha="right")
     rule(fig, .942, INK)
     fig.text(.04, .888, "Sparse diffusion to 100,000 spots and cross-organ preservation",
@@ -228,7 +228,7 @@ def export(folder, preview=None):
             box = label.get_window_extent(renderer)
             if box.xmin < 0 or box.xmax > fig.bbox.width or box.ymin < 0 or box.ymax > fig.bbox.height:
                 raise ValueError(f"Out-of-frame label {label.get_text()}")
-        metadata = {"Title": "SMFVI-GF Figure 8. Coupled diffusion and C1 preservation"}
+        metadata = {"Title": "SMFVI-GF Figure 10. Coupled diffusion and C1 preservation"}
         for ext in ("pdf", "svg", "png"):
             path = folder / f"{STEM}.{ext}"
             fig.savefig(path, dpi=300, metadata=metadata, format=ext)

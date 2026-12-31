@@ -1,8 +1,8 @@
 # M4a · Coupled diffusion, C1 preservation and reconstruction
 
-[Protocol and API](../../M4A_PROTOCOL.md) · [Offline explorer](../SMFVI_GF_Explorer.html) · [Figure 8 PDF](../figures/fig8_m4a_sparse_scaling.pdf) · [Vector SVG](../figures/fig8_m4a_sparse_scaling.svg)
+[Protocol and API](../../M4A_PROTOCOL.md) · [Offline explorer](../SMFVI_GF_Explorer.html#tabM4a) · [Figure 10 PDF](../figures/fig10_m4a_sparse_scaling.pdf) · [Vector SVG](../figures/fig10_m4a_sparse_scaling.svg)
 
-![Figure 8. Scaling, dense accuracy and cross-organ preservation](../figures/fig8_m4a_sparse_scaling.png)
+![Figure 10. Scaling, dense accuracy and cross-organ preservation](../figures/fig10_m4a_sparse_scaling.png)
 
 ## Sparse diffusion through 100,000 spots
 

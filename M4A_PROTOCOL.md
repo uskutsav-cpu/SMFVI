@@ -1,6 +1,6 @@
 # M4a · C1 integration and sparse coupled diffusion
 
-[Results](results/m4a/REPORT.md) · [Figure 8](results/figures/fig8_m4a_sparse_scaling.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html) · [M2 benchmark](M2_PROTOCOL.md)
+[Results](results/m4a/REPORT.md) · [Figure 10](results/figures/fig10_m4a_sparse_scaling.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html#tabM4a) · [M2 benchmark](M2_PROTOCOL.md)
 
 ## What changed
 

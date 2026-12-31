@@ -20,7 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "scripts/m4a_web"
-FIGURE = ROOT / "results/figures/fig8_m4a_sparse_scaling"
+FIGURE = ROOT / "results/figures/fig10_m4a_sparse_scaling"
 RESULTS = ROOT / "results/m4a"
 TABLES = (
     "scaling_summary", "scaling_runs", "scaling_fits", "scaling_returns",

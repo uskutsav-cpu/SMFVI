@@ -255,9 +255,9 @@ With ρ = 0.5, the integer powers are polynomials. With ρ = 0.8, clipping adds 
 def material():
     intro = """# M4a · Coupled diffusion, C1 preservation and reconstruction
 
-[Protocol and API](../../M4A_PROTOCOL.md) · [Offline explorer](../SMFVI_GF_Explorer.html) · [Figure 8 PDF](../figures/fig8_m4a_sparse_scaling.pdf) · [Vector SVG](../figures/fig8_m4a_sparse_scaling.svg)
+[Protocol and API](../../M4A_PROTOCOL.md) · [Offline explorer](../SMFVI_GF_Explorer.html#tabM4a) · [Figure 10 PDF](../figures/fig10_m4a_sparse_scaling.pdf) · [Vector SVG](../figures/fig10_m4a_sparse_scaling.svg)
 
-![Figure 8. Scaling, dense accuracy and cross-organ preservation](../figures/fig8_m4a_sparse_scaling.png)"""
+![Figure 10. Scaling, dense accuracy and cross-organ preservation](../figures/fig10_m4a_sparse_scaling.png)"""
     lineage = """## Release lineage
 
 The unified base `fb74571` already contains M1, M2 (`c394c91`) and M3 (`077c38e`). The supplied M2 patch applied to its M1 base reconstructed the exact M2 tree. The [198-file manifest](frozen.sha256) preserves the earlier results, all earlier figures, data, tests, adapters and the Lean file. M2 contributes the [2,085 official fits](../m2/artifact_index.csv), 70 paired and 50 patient input checks. The original [M3 Figure 7](../figures/fig7_m3_field_blind_spot_audit.pdf) and Nicheformer records remain unchanged."""

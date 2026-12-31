@@ -2,12 +2,12 @@
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1015.2pt" height="691.2pt" viewBox="0 0 1015.2 691.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <title>SMFVI-GF Figure 8. Coupled diffusion and C1 preservation</title>
+ <title>SMFVI-GF Figure 10. Coupled diffusion and C1 preservation</title>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:title>SMFVI-GF Figure 8. Coupled diffusion and C1 preservation</dc:title>
+    <dc:title>SMFVI-GF Figure 10. Coupled diffusion and C1 preservation</dc:title>
     <dc:date>2026-12-31T00:00:00+00:00</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
@@ -1627,7 +1627,7 @@ z
    </g>
   </g>
   <g id="text_101">
-   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #006856" x="40.608" y="29.0304" transform="rotate(-0 40.608 29.0304)">SMFVI-GF     /     FIGURE 8     ·     M4a</text>
+   <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #006856" x="40.608" y="29.0304" transform="rotate(-0 40.608 29.0304)">SMFVI-GF     /     FIGURE 10     ·     M4a</text>
   </g>
   <g id="text_102">
    <text style="font-size: 9px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #445d68" x="974.592" y="29.0304" transform="rotate(-0 974.592 29.0304)">SPARSE DIFFUSION    /    INTEGRATION</text>

@@ -255,9 +255,9 @@
   }
 
   function figure(){
-    return toolbar("Figure 8","Save the original vector figure for full-resolution inspection.",
+    return toolbar("Figure 10","Save the original vector figure for full-resolution inspection.",
       '<button id="m4a-zoom" aria-expanded="false" aria-controls="m4a-figure">Enlarge</button><button class="action" data-format="svg">Save SVG</button><button class="action" data-format="pdf">Save PDF</button>') +
-      `<div class="paper-frame" id="m4a-figure" role="region" aria-label="Zoomable Figure 8" tabindex="0">
+      `<div class="paper-frame" id="m4a-figure" role="region" aria-label="Zoomable Figure 10" tabindex="0">
         <img class="paper" width="1410" height="960" alt="Scaling in time, peak memory and graph storage, heat convergence and the joint cross-organ preservation rule" src="data:image/svg+xml;base64,${data.figure.svg}"></div>` +
       note("Panels A–D show time and storage on synthetic spatial grids. Panel E compares heat with a dense reference. Panel F shows all five seeds per model at the M1 settings and the region that passes both thresholds.");
   }
@@ -309,7 +309,7 @@
     } else if(button.dataset.format){
       const ext = button.dataset.format;
       const bytes = Uint8Array.from(atob(data.figure[ext]), c=>c.charCodeAt(0));
-      save(bytes,"fig8_m4a_sparse_scaling."+ext,ext==="pdf"?"application/pdf":"image/svg+xml");
+      save(bytes,"fig10_m4a_sparse_scaling."+ext,ext==="pdf"?"application/pdf":"image/svg+xml");
     } else if(button.id==="m4a-download"){
       const name = el("file").value;
       save(data.files[name],name,name.endsWith(".csv")?"text/csv;charset=utf-8":"application/json");
