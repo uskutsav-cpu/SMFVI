@@ -48,10 +48,16 @@ class Cohort:
         check(self.expression.shape == (len(self.symbols), n), "wrong sample axis")
         check(self.months.shape == self.deaths.shape == (n,), "survival input")
         check(all(k in COVARIATES and v.shape == (n,) for k, v in self.covariates.items()), "covariates")
+        for k, raw in self.covariates.items():
+            known = raw[np.isfinite(raw)]
+            check(not np.isinf(raw).any(), "infinite covariate")
+            check((known >= 0).all() if k == "age10" else np.isin(known, (0., 1.)).all(),
+                  "invalid recorded age or binary covariate")
         check(self.name in ("TARGET-OS", "GSE21257"), "unknown clinical cohort")
         use = np.isfinite(self.months) & (self.months >= 0) & np.isin(self.deaths, [0., 1.])
         if self.name == "TARGET-OS":
             check(use.sum() >= 80 and self.case is None, "insufficient matched TARGET-OS patients")
+            check(use.all(), "subset TARGET-OS to matched patients with known survival before scoring")
         else:
             check(n == 53 and self.case is not None and self.case.shape == (n,) and
                   set(self.case) == {0, 1}, "incomplete GEO metastasis cohort")

@@ -151,6 +151,42 @@ def replay_fields(manifest):
                     check(err < 5e-6, "pointwise centering failed")
 
 
+def refit_domains():
+    """Recompute every held assay and canonical patch directly from the saved model arrays.
+
+    This deliberately bypasses the patch cache. A matching fit hash alone cannot
+    certify that the same measurements and partitions were computed from it.
+    """
+    from .spatial_eval import evaluate
+    inputs = csv("input_manifest")
+    stats, runs = csv("spatial_sections"), csv("readout_runs")
+    verified = 0
+
+    def same_record(calculated, saved):
+        check(set(calculated) == set(saved), "measurement fields changed")
+        for key, value in calculated.items():
+            if value is None or isinstance(value, str):
+                check(saved[key] == (value or ""), f"changed measurement {key}")
+            else:
+                close(value, saved[key], f"measurement {key}", tol=2e-7)
+
+    with np.load(RESULT/"spatial_atlas.npz", allow_pickle=False) as atlas:
+        for model in METHODS:
+            for observed in inputs:
+                gsm = observed["gsm"]
+                data, section, probes, _ = evaluate(observed, model)
+                key = gsm + "_" + model + "_patch"
+                check(np.array_equal(data["train_id"], atlas[gsm+"_row"]), "changed spot order")
+                check(np.array_equal(data["patch_ids"], atlas[key]), f"changed domains {model} {gsm}")
+                same_record(section, row(stats, model=model, gsm=gsm))
+                for probe in probes:
+                    same_record(probe, row(runs, model=model, gsm=gsm, seed=probe["seed"]))
+                verified += len(probes)
+            print("Recomputed canonical patches and readouts", model, len(inputs), flush=True)
+    check(verified == len(runs) == 400, "readout count")
+    return verified
+
+
 def readout():
     stats = csv("spatial_sections")
     runs = csv("readout_runs")

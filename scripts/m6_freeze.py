@@ -28,6 +28,7 @@ if __name__ == "__main__":
         candidate = envelope(weights)
         verify_document(candidate)
         print("Verified full cached fits", replay.receipts(caches=True), flush=True)
+        print("Verified embeddings to patches", replay.refit_domains(), flush=True)
         print("Verified donor readouts", replay.readout(), flush=True)
         print("Verified state tests", replay.signatures(candidate), flush=True)
         print("Rebuilt states from compact spots", replay.atlas(candidate, refit=True), flush=True)

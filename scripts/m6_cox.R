@@ -35,15 +35,21 @@ fit_score <- function(d, covariates, model) {
     out$c_index <- concordance(fit, timefix=FALSE)$concordance
     out$fixed_c <- concordance(Surv(time,event) ~ score, data=sample, reverse=TRUE,
                                timefix=FALSE)$concordance
+    if (!all(is.finite(c(out$hr, out$lower, out$upper, out$c_index, out$fixed_c, out$p))))
+      stop("non-finite model estimate")
     ph <- tryCatch(cox.zph(fit, transform="km")$table, error=function(e) conditionMessage(e))
     if (is.character(ph)) {
       out$ph_status <- ph
     } else {
       out$ph_score_p <- ph["score", "p"]
       out$ph_global_p <- ph["GLOBAL", "p"]
+      if (!all(is.finite(c(out$ph_score_p, out$ph_global_p))))
+        out$ph_status <- "undefined proportional hazards test"
     }
     out
   }, error=function(e) {
+    for (column in c("beta", "se", "hr", "lower", "upper", "wald_z", "p", "c_index",
+                      "fixed_c", "ph_score_p", "ph_global_p")) out[[column]] <- NA_real_
     out$status <- conditionMessage(e)
     out$ph_status <- "not fitted"
     out

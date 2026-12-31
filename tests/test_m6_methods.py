@@ -268,3 +268,47 @@ def test_m6_symbol_join_keeps_locked_spelling():
     assert coverage({"C5orf46": 1.}, upper)["mass"] == 1.
     with pytest.raises(ValueError, match="duplicate"):
         panel_matrix(genes+["C5ORF46"], np.vstack([values, values[0]]), genes)
+
+
+def test_m6_before_scoring_requires_unique_matched_survival_and_valid_covariates():
+    from smfvi_ft.m6.validation import Cohort
+    n = 81
+    c = Cohort("TARGET-OS", list(range(n)), ["A"], np.ones((1, n)), np.arange(n, dtype=float),
+               np.arange(n, dtype=float) % 2, {"age10": np.repeat(1.5, n),
+                                              "male": np.arange(n, dtype=float) % 2})
+    assert c.validate().all()
+    c.covariates["age10"][0] = np.nan
+    assert c.validate().all()  # Complete cases are defined separately per adjusted model.
+    c.covariates["male"][0] = 2
+    with pytest.raises(ValueError, match="binary covariate"):
+        c.validate()
+    c.covariates["male"][0] = 0
+    c.months[-1] = -1
+    with pytest.raises(ValueError, match="known survival"):
+        c.validate()
+    c.deaths[0] = np.nan
+    with pytest.raises(ValueError, match="insufficient"):
+        c.validate()
+    c.identifiers[1] = c.identifiers[0]
+    with pytest.raises(ValueError, match="duplicates"):
+        c.validate()
+
+
+def test_m6_null_failures_are_counted_conservatively_and_scores_stay_signed():
+    null = np.r_[np.zeros(997), np.nan, -3., 3.]
+    result = empirical(3., null)
+    assert result["failed"] == 1 and result["extreme"] == 3
+    assert result["empirical_p"] == 4/1001
+    assert empirical(.3, np.r_[np.repeat(.5, 998), .7, .29], .5)["extreme"] == 2
+    genes = [f"g{i:03d}" for i in range(401)]
+    mat = np.random.default_rng(281).normal(size=(401, 44))
+    panel = panel_matrix(genes, mat, genes)
+    w = {genes[0]: .20, genes[2]: .30, genes[4]: -.10, genes[31]: -.40}
+    observed, random, _, draws = score(panel, w, "synthetic", "control")
+    from smfvi_ft.m6.scoring import standard
+    ordered = sorted(w)
+    weights = np.array([w[g] for g in ordered])
+    np.testing.assert_allclose(observed, standard(weights @ standard(mat[[0, 2, 4, 31]])))
+    np.testing.assert_allclose(random[23], standard(weights @ standard(mat[draws[23]])))
+    assert coverage(w, {"genes": np.array([genes[0], genes[31]])})["eligible"]
+    assert not coverage(w, {"genes": np.array([genes[2], genes[4]])})["eligible"]
