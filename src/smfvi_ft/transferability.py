@@ -201,8 +201,15 @@ class TransferOperator:
                 numer = s * z[:, active]
                 hi = np.linalg.norm(numer, axis=0) / radius
                 lo = np.zeros_like(hi)
-                for _ in range(80):
-                    mid = (hi + lo) / 2.
+                # A large leading mode can put the initial upper bracket
+                # many orders above the smallest squared singular value.
+                # Resolve the smallest denominator to double precision even
+                # then. A fixed number of halvings can reject feasible data.
+                if not np.isfinite(hi).all() or np.any(hi <= 0.):
+                    raise ArithmeticError("Rescale the source design and observations")
+                bits = int(np.ceil(np.log2(hi.max()) - 2 * np.log2(s[-1, 0])))
+                for _ in range(max(80, 55 + bits)):
+                    mid = lo + (hi - lo) / 2.
                     outside = np.linalg.norm(numer / (s * s + mid), axis=0) > radius
                     lo = np.where(outside, mid, lo)
                     hi = np.where(outside, hi, mid)

@@ -314,6 +314,18 @@ def test_source_budget_rejection_and_active_radius():
     np.testing.assert_allclose(measured, np.linalg.norm(obs - exact, axis=0), rtol=1e-12)
 
 
+def test_source_residual_with_widely_separated_stretches():
+    # At the constrained optimum the first coordinate is 0.5 up to
+    # roundoff and the second is sqrt(3)/2. A fixed 80 bisections would
+    # return an apparent residual of about 0.169 instead of 0.0866.
+    a = np.diag([1e12, .1])
+    observed = np.array([5e11, .1 * np.sqrt(3.)])
+    op = TransferOperator.from_design(a)
+    for joint in (False, True):
+        assert op.minimum_source_noise(observed, radius=1., joint=joint) == pytest.approx(
+            .05 * np.sqrt(3.), abs=1e-12)
+
+
 def test_read_order_before_graph_and_scoring(monkeypatch):
     from smfvi_ft.m5 import benchmark
     from smfvi_ft.m5.cohorts import Case
