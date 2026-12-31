@@ -17,7 +17,7 @@ from pathlib import Path
 import subprocess
 from urllib.parse import urlparse
 
-from .common import CLINICAL, LOCK, PROVENANCE, check, dump, sha
+from .common import CLINICAL, LOCK, PROVENANCE, ROOT, check, dump, sha
 from .lock import require_commit
 
 
@@ -32,6 +32,10 @@ class Archive:
         self.doc = require_commit(commit)
         self.commit = commit
         self.lock_sha = sha(LOCK)
+        committed = subprocess.check_output(["git", "show", "-s", "--format=%cI", commit],
+                                            cwd=ROOT, text=True).strip()
+        frozen = datetime.fromisoformat(self.doc["frozen_utc"])
+        self.boundary = max(datetime.fromisoformat(committed), frozen)
         CLINICAL.mkdir(parents=True, exist_ok=True)
         self.index = CLINICAL / "downloads.json"
         self.book = dict(lock_commit=commit, lock_file_sha256=self.lock_sha,
@@ -45,26 +49,29 @@ class Archive:
         self.expected = {}
         if PROVENANCE.exists():
             published = json.loads(PROVENANCE.read_text())
-            check(published["lock_sha256"] == self.doc["sha256"], "wrong provenance")
+            check(all(published[k] == self.book[k] for k in
+                      ("lock_file_sha256", "lock_sha256", "lock_commit", "locked_utc")), "wrong provenance")
             self.expected = published["downloads"]
 
     def get(self, name, url, *, optional=False, minimum=100, compressed=None):
         check(sha(LOCK) == self.lock_sha, "lock changed before download")
         check(name == Path(name).name and urlparse(url).scheme == "https", "public HTTPS only")
         target = CLINICAL / name
-        if name in self.expected:
-            check(self.expected[name]["url"] == url, "URL changed since release")
+        if self.expected:
+            check(name in self.expected and self.expected[name]["url"] == url, "URL changed since release")
         if target.exists():
             entry = self.book["downloads"].get(name) or self.expected.get(name)
             check(entry and entry["url"] == url and entry["sha256"] == sha(target), f"cache mismatch {name}")
-            check(entry["started_utc"] > self.doc["frozen_utc"], "pre-lock cache")
+            check(datetime.fromisoformat(entry["started_utc"]) > self.boundary, "pre-lock cache")
             if name in self.expected:
                 check(sha(target) == self.expected[name]["sha256"], f"release mismatch {name}")
-            self.book["downloads"][name] = entry
+            if name not in self.book["downloads"]:
+                self.book["downloads"][name] = entry
+                dump(self.index, self.book)
             return target
         temp = target.with_name(name + f".{os.getpid()}.part")
         started = utc()
-        check(started > self.doc["frozen_utc"], "invalid lock timestamp")
+        check(datetime.fromisoformat(started) > self.boundary, "invalid lock timestamp")
         try:
             req = ["curl", "-q", "-fLsS", "--proto", "=https", "--proto-redir", "=https",
                    "--connect-timeout", "25", "--max-time", "600", "--retry", "2",
@@ -118,7 +125,16 @@ class Archive:
 
     def verify(self):
         require_commit(self.commit)
+        if self.expected:
+            check(set(self.book["downloads"]) == set(self.expected), "incomplete pinned archive")
         for name, rec in self.book["downloads"].items():
-            check(sha(CLINICAL/name) == rec["sha256"], f"stale download {name}")
-            check(rec["started_utc"] > self.doc["frozen_utc"], "pre-lock file detected")
+            check(Path(name).name == name and urlparse(rec["url"]).scheme == "https", "unrecognized input")
+            local = CLINICAL/name
+            check(local.stat().st_size == rec["bytes"] > 0 and rec["http_code"] == 200 and
+                  sha(local) == rec["sha256"], f"stale download {name}")
+            if self.expected:
+                check(all(self.expected[name][k] == rec[k] for k in ("sha256", "url", "bytes")),
+                      f"release archive mismatch {name}")
+            check(datetime.fromisoformat(rec["finished_utc"]) >= datetime.fromisoformat(rec["started_utc"])
+                  > self.boundary, "pre-lock file detected")
         return self.book

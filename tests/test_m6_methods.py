@@ -312,3 +312,44 @@ def test_m6_null_failures_are_counted_conservatively_and_scores_stay_signed():
     np.testing.assert_allclose(random[23], standard(weights @ standard(mat[draws[23]])))
     assert coverage(w, {"genes": np.array([genes[0], genes[31]])})["eligible"]
     assert not coverage(w, {"genes": np.array([genes[2], genes[4]])})["eligible"]
+
+
+def test_m6_missing_lock_prevents_even_an_attempt_to_contact_a_source(tmp_path, monkeypatch):
+    from smfvi_ft.m6 import acquisition, lock
+    monkeypatch.setattr(lock, "LOCK", tmp_path/"absent.json")
+    monkeypatch.setattr(acquisition, "CLINICAL", tmp_path/"empty")
+
+    def offline(*args, **kwargs):
+        pytest.fail("a command ran before lock verification")
+
+    monkeypatch.setattr(acquisition.subprocess, "run", offline)
+    with pytest.raises(FileNotFoundError):
+        acquisition.Archive("a"*40)
+    assert not (tmp_path/"empty").exists()
+
+
+def test_m6_archive_checks_the_released_hash_even_when_the_local_index_is_edited(tmp_path, monkeypatch):
+    from datetime import datetime, timezone, timedelta
+    from smfvi_ft.m6 import acquisition
+    from smfvi_ft.m6.common import sha
+    monkeypatch.setattr(acquisition, "CLINICAL", tmp_path)
+    monkeypatch.setattr(acquisition, "require_commit", lambda commit: {})
+    arch = object.__new__(acquisition.Archive)
+    arch.commit = "0"*40
+    arch.boundary = datetime(2000, 1, 1, tzinfo=timezone.utc)
+    path = tmp_path/"synthetic.tsv"
+    path.write_text("a\tb\n")
+    time = (arch.boundary + timedelta(days=1)).isoformat()
+    receipt = dict(bytes=path.stat().st_size, sha256=sha(path), http_code=200,
+                   url="https://example.invalid/synthetic.tsv", started_utc=time, finished_utc=time)
+    arch.book = {"downloads": {path.name: receipt}}
+    arch.expected = {path.name: receipt.copy()}
+    assert arch.verify() == arch.book
+    receipt["started_utc"] = arch.boundary.isoformat()
+    with pytest.raises(ValueError, match="pre-lock"):
+        arch.verify()
+    receipt["started_utc"] = time
+    path.write_text("x\ty\n")
+    receipt["sha256"] = sha(path)
+    with pytest.raises(ValueError, match="release archive mismatch"):
+        arch.verify()
