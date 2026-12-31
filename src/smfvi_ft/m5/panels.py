@@ -20,7 +20,8 @@ def digest(*values):
         if a.dtype.hasobject:
             raise TypeError("Cannot hash object arrays")
         h.update(repr((a.shape, a.dtype.str)).encode())
-        h.update(a.tobytes())
+        if a.size:
+            h.update(memoryview(a).cast("B"))
     return h.hexdigest()
 
 

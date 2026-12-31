@@ -47,7 +47,9 @@ def test_lean415_resolution_proofs_and_axiom_audit():
     assert len(thms) == len(audit) and set(thms) == set(audit)
     assert {"kernel_criterion", "linear_dimension_obstruction", "resolution_coverage_iff",
             "identifiability_resolution_phase_transition", "two_world_lower_bound",
-            "transfer_stability", "sharp_critical_overlap", "redundant_overlap_fails"} <= set(thms)
+            "transfer_stability", "sharp_critical_overlap", "redundant_overlap_fails",
+            "postprocessing_preserves_ambiguity", "nested_threshold_exists",
+            "critical_budget_monotone", "linear_operator_error_budget"} <= set(thms)
     for group in re.findall(r"depends on axioms: \[([^\]]*)\]", run.stdout):
         assert set(group.replace("\n", "").replace(" ", "").split(",")) <= {
             "Classical.choice", "propext", "Quot.sound"}
@@ -247,3 +249,72 @@ def test_every_band_in_resolution_frontier_must_pass():
         assert [r[key] for r in rows] == [True, False, False]
     with pytest.raises(ValueError):
         resolution_frontier(a, [], **LIMITS)
+
+
+def test_source_budget_rejection_and_active_radius():
+    # The source feasibility test considers every coefficient in the model,
+    # including singular directions omitted from the regularized decoder.
+    op = TransferOperator.from_design(np.array([[1., 0.], [0., .01], [0., 0.]]), rcond=.2)
+    assert op.retained == 1
+    y = np.array([[0., 3., 0.], [.01, 0., 0.], [0., 4., .7]])
+    np.testing.assert_allclose(op.minimum_source_noise(y, radius=1.),
+                               [0., np.sqrt(20.), .7], atol=1e-12)
+    np.testing.assert_allclose(op.minimum_source_noise(y, radius=0.), np.linalg.norm(y, axis=0))
+    with pytest.raises(ValueError):
+        op.minimum_source_noise(y, radius=-.1)
+    null = TransferOperator.from_design(np.zeros((3, 9)))
+    assert null.minimum_source_noise(y[:, 1], radius=3.) == pytest.approx(5.)
+    rng = np.random.default_rng(17)
+    a = rng.standard_normal((40, 5))
+    u = rng.standard_normal((5, 7))
+    u /= np.linalg.norm(u, axis=0)
+    # Construct y with a known positive Lagrange multiplier for each column.
+    nu = np.arange(1., 8.)
+    exact = a @ u
+    obs = exact + np.linalg.pinv(a).T @ (nu * u)
+    measured = TransferOperator.from_design(a).minimum_source_noise(obs, radius=1.)
+    np.testing.assert_allclose(measured, np.linalg.norm(obs - exact, axis=0), rtol=1e-12)
+
+
+def test_read_order_before_graph_and_scoring(monkeypatch):
+    from smfvi_ft.m5 import benchmark
+    from smfvi_ft.m5.cohorts import Case
+
+    a, b, panel = fixture()
+    case = Case("cross", "A", "B", "example", a, b, 100., 12., a.names)
+    observed = []
+    read = Assay.read
+    original = benchmark.fit
+
+    def record_read(self, names):
+        if self is b:
+            observed.append(tuple(names))
+        return read(self, names)
+
+    def record_fit(*args, **kwargs):
+        assert observed == [panel.overlap]
+        result = original(*args, **kwargs)
+        observed.append("predictions_frozen")
+        return result
+
+    monkeypatch.setattr(Assay, "read", record_read)
+    monkeypatch.setattr(benchmark, "fit", record_fit)
+    got = benchmark.experiment(case, panel, 101, epochs=1)
+    assert observed == [panel.overlap, "predictions_frozen", panel.hidden]
+    assert got["scores"].keys() == got["predictions"].keys()
+
+
+def test_gene_chunked_whole_slide_score_agrees_with_single_pass():
+    rng = np.random.default_rng(238)
+    xy = np.indices((91, 91)).reshape(2, -1).T * 16.
+    counts = rng.poisson(1., (len(xy), 5)).astype(float)
+    depth = rng.poisson(10., len(xy))
+    pred = {"random": rng.normal(size=counts.shape)}
+
+    def run(chunk):
+        result, _ = score(counts, pred, xy, depth, 16., 55., chunk=chunk)
+        return result["random"][1]
+
+    sliced, dense = run(2), run(None)
+    for metric in dense:
+        np.testing.assert_allclose(sliced[metric], dense[metric], atol=1e-12)

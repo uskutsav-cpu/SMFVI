@@ -146,15 +146,50 @@ class TransferOperator:
         witness = vt[0] - v @ (v.T @ vt[0])
         return witness / np.linalg.norm(witness)
 
-    def solve(self, observed):
-        """Minimum-norm coefficients from observed A-side values only."""
+    def _observed(self, observed):
         y = np.asarray(observed)
         if y.ndim not in (1, 2) or len(y) != len(self.left):
             raise ValueError("Expected one label vector per source row")
-        matrix = _matrix(y.reshape(len(y), -1), "observed")
+        return _matrix(y.reshape(len(y), -1), "observed"), y.ndim == 1
+
+    def minimum_source_noise(self, observed, *, radius: float):
+        """Smallest possible ||Aw-y|| for ||w|| ≤ radius, independently per gene.
+
+        This pre-fit falsification check uses A labels only. Use the full
+        numerical rank of the model, independent of the decoder's cutoff.
+        A feasible source budget says nothing about target-side drift.
+        """
+        _nonnegative(radius=radius)
+        y, vector = self._observed(observed)
+        u = self.left[:, :self.rank]
+        s = self.singular[:self.rank, None]
+        if radius == 0 or self.rank == 0:
+            noise = np.linalg.norm(y, axis=0)
+        else:
+            z = u.T @ y
+            coef = z / s
+            active = np.linalg.norm(coef, axis=0) > radius
+            if active.any():
+                # The trust-region solution has entries s*z / (s² + λ).
+                # Its norm decreases with λ. ||s*z|| / radius is an upper bracket.
+                numer = s * z[:, active]
+                hi = np.linalg.norm(numer, axis=0) / radius
+                lo = np.zeros_like(hi)
+                for _ in range(80):
+                    mid = (hi + lo) / 2.
+                    outside = np.linalg.norm(numer / (s * s + mid), axis=0) > radius
+                    lo = np.where(outside, mid, lo)
+                    hi = np.where(outside, hi, mid)
+                coef[:, active] = numer / (s * s + hi)
+            noise = np.linalg.norm(y - u @ (s * coef), axis=0)
+        return float(noise[0]) if vector else noise
+
+    def solve(self, observed):
+        """Minimum-norm coefficients from observed A-side values only."""
+        matrix, vector = self._observed(observed)
         k = self.retained
         w = self.right[:, :k] @ ((self.left[:, :k].T @ matrix) / self.singular[:k, None])
-        return w[:, 0] if y.ndim == 1 else w
+        return w[:, 0] if vector else w
 
 
 def transferability_certificate(source, request, *, noise: float, radius: float,

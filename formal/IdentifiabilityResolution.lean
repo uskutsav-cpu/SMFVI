@@ -55,6 +55,57 @@ theorem refinement_monotone {Rich Low : Type}
   intro x y he
   exact ht x y (h x y (ho x y he))
 
+/-- A graph, embedding or predictor computed from the observation alone
+    cannot restore an unidentifiable direction. A random seed can be fixed. -/
+theorem postprocessing_preserves_ambiguity {Features : Type}
+    (o : State → Obs) (t : State → Target) (extract : Obs → Features)
+    (h : ¬ Identifiable o t) :
+    ¬ Identifiable (fun x => extract (o x)) t := by
+  intro post
+  exact h (fun x y e => post x y (congrArg extract e))
+
+/-- A nested sequence of actual observations has an exact first resolving
+    budget whenever any finite budget resolves. The observation type (such
+    as the number of measured channels) can depend on the budget. -/
+theorem nested_threshold_exists {ObsAt : Nat → Type}
+    (o : (m : Nat) → State → ObsAt m) (t : State → Target)
+    (nested : ∀ i j, i ≤ j → ∀ x y, o j x = o j y → o i x = o i y)
+    (upper : Nat) (resolves : Identifiable (o upper) t) :
+    ∃ k, k ≤ upper ∧ ∀ m, Identifiable (o m) t ↔ k ≤ m := by
+  have up : ∀ i j, i ≤ j → Identifiable (o i) t → Identifiable (o j) t := by
+    intro i j h r x y e
+    exact r x y (nested i j h x y e)
+  induction upper with
+  | zero =>
+    exact ⟨0, Nat.le_refl _, fun m => ⟨fun _ => Nat.zero_le m, fun h => up 0 m h resolves⟩⟩
+  | succ u ih =>
+    by_cases prev : Identifiable (o u) t
+    · obtain ⟨k, bound, law⟩ := ih prev
+      exact ⟨k, by omega, law⟩
+    · refine ⟨u + 1, Nat.le_refl _, ?_⟩
+      intro m
+      constructor
+      · intro h
+        by_cases le : m ≤ u
+        · exact False.elim (prev (up m u le h))
+        · omega
+      · intro le
+        exact up _ _ le resolves
+
+/-- Finer target requests cannot have a lower critical budget when the
+    observation family is fixed. Equal requests give uniqueness by symmetry. -/
+theorem critical_budget_monotone {ObsAt : Nat → Type} {Coarse : Type}
+    (o : (m : Nat) → State → ObsAt m)
+    (fine : State → Target) (coarse : State → Coarse)
+    (refines : ∀ x y, fine x = fine y → coarse x = coarse y)
+    (kFine kCoarse : Nat)
+    (hf : ∀ m, Identifiable (o m) fine ↔ kFine ≤ m)
+    (hc : ∀ m, Identifiable (o m) coarse ↔ kCoarse ≤ m) :
+    kCoarse ≤ kFine := by
+  apply (hc kFine).mp
+  intro x y e
+  exact refines x y ((hf kFine).mpr (Nat.le_refl _) x y e)
+
 /-- For linear observations A and requested readout T, this is ker A ⊆ ker T.
     The assumptions are the separate zero and subtraction laws, so this applies
     to rectangular matrices over real vector spaces without any rank restriction. -/
@@ -267,24 +318,25 @@ end Dimensions
 
 section Modes
 
-variable {Mode : Type}
+variable {Mode Value : Type}
 
 /-- Reading a subset of independent coefficients. -/
-def restrictTo (p : Mode → Prop) (x : Mode → Int) := fun i : {j // p j} => x i.val
+def restrictTo (p : Mode → Prop) (x : Mode → Value) := fun i : {j // p j} => x i.val
 
 /-- Exact set-valued law. A requested coefficient missed by both operators
     gives an explicit zero-versus-unit-pulse pair with the same data. -/
-theorem resolution_coverage_iff (coarse panel request : Mode → Prop) :
-    Identifiable (fun x => (restrictTo coarse x, restrictTo panel x))
+theorem resolution_coverage_iff (lo hi : Value) (different : hi ≠ lo)
+    (coarse panel request : Mode → Prop) :
+    Identifiable (fun x : Mode → Value => (restrictTo coarse x, restrictTo panel x))
       (restrictTo request) ↔ ∀ i, request i → coarse i ∨ panel i := by
   classical
   rw [joint_observation_iff]
   constructor
-  · intro h i hi
+  · intro h i required
     apply Classical.byContradiction
     intro miss
-    let spike := fun j => if j = i then (1 : Int) else 0
-    let zero := fun _ : Mode => (0 : Int)
+    let spike := fun j => if j = i then hi else lo
+    let zero := fun _ : Mode => lo
     have ha : restrictTo coarse spike = restrictTo coarse zero := by
       funext j
       have ne : j.val ≠ i := fun e => miss (Or.inl (e ▸ j.property))
@@ -293,8 +345,9 @@ theorem resolution_coverage_iff (coarse panel request : Mode → Prop) :
       funext j
       have ne : j.val ≠ i := fun e => miss (Or.inr (e ▸ j.property))
       exact if_neg ne
-    have bad := congrFun (h spike zero ha hb) ⟨i, hi⟩
-    simp [restrictTo, spike, zero] at bad
+    have bad := congrFun (h spike zero ha hb) ⟨i, required⟩
+    apply different
+    simpa [restrictTo, spike, zero] using bad
   · intro covered x y ha hb
     funext i
     rcases covered i.val i.property with h | h
@@ -304,15 +357,15 @@ theorem resolution_coverage_iff (coarse panel request : Mode → Prop) :
 /-- Ideal nested case. The coarse sensor supplies c independent modes.
     The overlap supplies the next m *independent* modes. Resolution r asks
     for the first r. This counts effective dimensions, not gene labels. -/
-def Resolved (c m r : Nat) : Prop :=
-  Identifiable (fun x => (restrictTo (fun i : Nat => i < c) x,
+def Resolved (V : Type) (c m r : Nat) : Prop :=
+  Identifiable (fun x : Nat → V => (restrictTo (fun i : Nat => i < c) x,
                           restrictTo (fun i : Nat => c ≤ i ∧ i < c + m) x))
     (restrictTo (fun i : Nat => i < r))
 
-theorem identifiability_resolution_phase_transition (c m r : Nat) :
-    Resolved c m r ↔ r - c ≤ m := by
+theorem identifiability_resolution_phase_transition (lo hi : Value) (different : hi ≠ lo)
+    (c m r : Nat) : Resolved Value c m r ↔ r - c ≤ m := by
   unfold Resolved
-  rw [resolution_coverage_iff]
+  rw [resolution_coverage_iff lo hi different]
   constructor
   · intro h
     by_cases eq : c + m < r
@@ -323,18 +376,19 @@ theorem identifiability_resolution_phase_transition (c m r : Nat) :
     omega
 
 /-- Sharpness includes equality at the boundary and every smaller budget. -/
-theorem sharp_critical_overlap (c r : Nat) :
-    Resolved c (r - c) r ∧ ∀ m, m < r - c → ¬ Resolved c m r := by
+theorem sharp_critical_overlap (lo hi : Value) (different : hi ≠ lo) (c r : Nat) :
+    Resolved Value c (r - c) r ∧ ∀ m, m < r - c → ¬ Resolved Value c m r := by
+  have law := identifiability_resolution_phase_transition lo hi different
   constructor
-  · exact (identifiability_resolution_phase_transition ..).mpr (Nat.le_refl _)
+  · exact (law ..).mpr (Nat.le_refl _)
   · intro m hsmall hr
-    exact Nat.not_le_of_gt hsmall ((identifiability_resolution_phase_transition ..).mp hr)
+    exact Nat.not_le_of_gt hsmall ((law ..).mp hr)
 
 /-- For a q-by-q block with one measured aggregate and an invertible
     mean/contrast basis, recovering all coordinates needs q² - 1 contrasts. -/
-theorem square_block_threshold (q m : Nat) :
-    Resolved 1 m (q * q) ↔ q * q - 1 ≤ m :=
-  identifiability_resolution_phase_transition 1 m (q * q)
+theorem square_block_threshold (lo hi : Value) (different : hi ≠ lo) (q m : Nat) :
+    Resolved Value 1 m (q * q) ↔ q * q - 1 ≤ m :=
+  identifiability_resolution_phase_transition lo hi different 1 m (q * q)
 
 /-- Adding any number of replicas of the coarse measurement cannot identify
     a missing contrast. This rules out a threshold in raw panel width alone. -/
@@ -351,6 +405,9 @@ end SMFVI.Resolution
 #print axioms SMFVI.Resolution.decoder_iff_identifiable
 #print axioms SMFVI.Resolution.joint_observation_iff
 #print axioms SMFVI.Resolution.refinement_monotone
+#print axioms SMFVI.Resolution.postprocessing_preserves_ambiguity
+#print axioms SMFVI.Resolution.nested_threshold_exists
+#print axioms SMFVI.Resolution.critical_budget_monotone
 #print axioms SMFVI.Resolution.kernel_criterion
 #print axioms SMFVI.Resolution.inner_inverse_residual_iff
 #print axioms SMFVI.Resolution.multiband_iff
@@ -363,5 +420,4 @@ end SMFVI.Resolution
 #print axioms SMFVI.Resolution.sharp_critical_overlap
 #print axioms SMFVI.Resolution.square_block_threshold
 #print axioms SMFVI.Resolution.redundant_overlap_fails
-
 #print axioms SMFVI.Resolution.linear_dimension_obstruction

@@ -43,7 +43,9 @@ def grouped(x, labels, transform):
 def log_panel(x):
     """No size factor from any excluded gene. Retain zero-overlap rows."""
     counts = np.asarray(x, dtype=np.float64)
-    return np.log1p(1e4 * counts / np.maximum(counts.sum(1, keepdims=True), 1.))
+    out = 1e4 * counts
+    out /= np.maximum(counts.sum(1, keepdims=True), 1.)
+    return np.log1p(out, out=out)
 
 
 def highpass_coefficients(cutoff=.5, order=BAND_ORDER):
@@ -117,7 +119,12 @@ class Design:
         # RMS scaling preserves the same shared coefficients at unequal n.
         b = self.b.basis / np.sqrt(len(self.b.focal))
         whole = self.inverse.certificate(b, **SCENARIO)
-        fine = self.inverse.certificate(detail(self.b.graph, b), **SCENARIO)
+        # Replace the request in place, in channel batches on large sections.
+        # The original whole-field certificate stores only scalar diagnostics.
+        step = 8 if len(b) > 8192 else b.shape[1]
+        for j in range(0, b.shape[1], step):
+            b[:, j:j + step] = detail(self.b.graph, b[:, j:j + step])
+        fine = self.inverse.certificate(b, **SCENARIO)
         # Separate geometric diagnostic. It is not a theorem about domain shift.
         x = self.a.focal[:, :8]
         ref = cKDTree(x)
@@ -134,6 +141,18 @@ class Design:
                       self.a.fingerprint(), self.b.fingerprint())
 
 
+def source_design(a_x, a_xy, a_pitch, sections):
+    """Fit the source projection and linear inverse without any B data."""
+    ax = grouped(log_panel(a_x), sections, standardize)
+    _, s, vt = np.linalg.svd(ax, full_matrices=False)
+    p = min(PCS, len(s))
+    # Fit only to A. A lower bound on component scale limits amplification.
+    projection = vt[:p].T / np.maximum(s[:p] / np.sqrt(len(ax)), .5)
+    a = _field(ax @ projection, a_xy, a_x, a_pitch, sections)
+    inverse = TransferOperator.from_design(a.basis / np.sqrt(len(ax)), rcond=REGULARIZE)
+    return a, inverse, projection
+
+
 def preflight(a_x, a_xy, a_pitch, b_x, b_xy, b_pitch, *, sections=None):
     """Evaluate the certificate from allowed panels and coordinates alone."""
     if (a_x.ndim != 2 or b_x.ndim != 2 or a_x.shape[1] != b_x.shape[1]
@@ -143,15 +162,14 @@ def preflight(a_x, a_xy, a_pitch, b_x, b_xy, b_pitch, *, sections=None):
         raise ValueError("Expected two nonempty matched count panels and positive pitches")
     if sections is not None and (sections.shape != (len(a_x),) or not np.isfinite(sections).all()):
         raise ValueError("Expected one section ID per source row")
-    ax = grouped(log_panel(a_x), sections, standardize)
-    bx = standardize(log_panel(b_x))
-    _, s, vt = np.linalg.svd(ax, full_matrices=False)
-    p = min(PCS, len(s))
-    # Fit only to A. A lower bound on component scale limits amplification.
-    projection = vt[:p].T / np.maximum(s[:p] / np.sqrt(len(ax)), .5)
-    a = _field(ax @ projection, a_xy, a_x, a_pitch, sections)
-    b = _field(bx @ projection, b_xy, b_x, b_pitch)
-    inverse = TransferOperator.from_design(a.basis / np.sqrt(len(ax)), rcond=REGULARIZE)
+    a, inverse, projection = source_design(a_x, a_xy, a_pitch, sections)
+    bx = log_panel(b_x)
+    scale = np.maximum(bx.std(0), .1)
+    bx -= bx.mean(0)
+    bx /= scale
+    focal = bx @ projection
+    del bx
+    b = _field(focal, b_xy, b_x, b_pitch)
     design = Design(a, b, inverse, projection)
     _ = design.audit
     return design

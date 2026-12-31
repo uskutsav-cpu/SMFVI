@@ -65,11 +65,13 @@ def experiment(case, panel, seed, *, mosaic=None, replay=False, epochs=EPOCHS):
     # values below this line. Never attach the score matrix to Visible.
     rows = case.eval_rows if case.eval_rows is not None else slice(None)
     xy = x.b_xy[rows]
+    depth = x.b_x[rows].sum(1)
+    del x, design
     truth = case.b.read(panel.hidden)[rows]
     record["truth_sha256"] = digest(truth)
     block = 55. if case.study in ("cross", "whole") else (200. if case.study == "donor" else case.pitch_a)
     pred = {k: v[rows] for k, v in predictions.items()}
-    by_method, z = score(truth, pred, xy, x.b_x[rows].sum(1), case.pitch_b, block)
+    by_method, z = score(truth, pred, xy, depth, case.pitch_b, block)
     record["scores"] = {method: dict(macro=summary, genes={k: v.tolist() for k, v in genes.items()})
                         for method, (summary, genes) in by_method.items()}
     want = ()
