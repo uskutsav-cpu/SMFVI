@@ -13,6 +13,15 @@ Evaluated strictly zero-leakage (5 seeds: 101..505) on BOTH:
 
 from __future__ import annotations
 
+import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import json
 import sys
 from pathlib import Path
@@ -21,7 +30,6 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 from scipy.spatial import cKDTree
-import torch
 
 PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
 sys.path.insert(0, str(PROJ_ROOT / "src"))

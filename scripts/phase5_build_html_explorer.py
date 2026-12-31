@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a self-contained, interactive HTML Results Explorer (`results/SMFVI_GF_Explorer.html`)
-unifying publication figures, the offline M2 benchmark, filterable tables, Lean 4 verified
+unifying publication figures, the M2 and M4a experiments, filterable tables, Lean 4 verified
 identifiability proofs, and Phase 0-4 diagnostic findings.
 """
 
@@ -11,6 +11,11 @@ import os
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
            "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
     os.environ[_v] = "1"
+
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
 
 import base64
 import html
@@ -54,7 +59,9 @@ def df_to_html_table(df: pd.DataFrame, table_id: str, float_fmt: str = "{:.4f}")
 
 def build_explorer():
     from m2_explorer import fragment
+    from m4a_explorer import fragment as m4a_fragment
     official_m2 = fragment()
+    sparse_m4a = m4a_fragment()
     # Load verified summary tables
     p0_3w = pd.read_csv(RES_DIR / "phase0" / "gse293065_three_way_mse_decomposition.csv")
     p2a = pd.read_csv(RES_DIR / "phase2" / "exp2a_nontriviality_controls.csv")
@@ -147,9 +154,6 @@ def build_explorer():
     gf_did = p4_syn.loc[p4_syn["model"] == "SMFVI_GF_Full", "delta_id_l2"].mean()
     nz_did = p4_syn.loc[p4_syn["model"] == "Nuisance_SMFVI_DoubleZero", "delta_id_l2"].mean()
     did_red = 100.0 * (1.0 - gf_did / max(nz_did, 1e-8))
-    gf_pat_c = p4_me_pat[(p4_me_pat["protocol"] == "contiguous") & (p4_me_pat["model"] == "SMFVI_GF_Expanded_MultiPlat_48")]["rmse"].mean()
-    gf_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "SMFVI_GF"]["gene_r"].values[0]
-    or_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "Original_SMFVI"]["gene_r"].values[0]
     rb_gf_bio = m1_tr_b[m1_tr_b["model"] == "SMFVI_GF_Full"]["bio_rmse"].values[0]
     rb_ri_bio = m1_tr_b[m1_tr_b["model"] == "Ridge_Spatial_Nuisance"]["bio_rmse"].values[0]
     rb_lift = 100.0 * (1.0 - rb_gf_bio / max(rb_ri_bio, 1e-8))
@@ -198,11 +202,13 @@ def build_explorer():
   input.filter {{ background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 280px; margin-bottom: 8px; font-size: 13px; }}
   pre {{ background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; color: #a7f3d0; max-height: 520px; }}
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
-  body:has(#tab9.active) .kpis {{ display:none; }}
-  #tab9 {{ border-radius:10px;overflow:hidden; }}
+  body:has(#tab9.active, #tabM4a.active) .kpis {{ display:none; }}
+  #tab9, #tabM4a {{ border-radius:10px;overflow:hidden; }}
+  nav button:focus-visible {{ outline:3px solid #facc15;outline-offset:2px; }}
   @media(max-width:760px) {{
     header {{ padding:14px 16px; }}
     header h1 {{ font-size:17px; }}
+    body:has(#tabM4a.active) header p {{ display:none; }}
     nav {{ position:static;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px; }}
     nav button {{ white-space:nowrap;padding:8px 10px; }}
     main {{ padding:12px 6px 30px; }}
@@ -212,8 +218,8 @@ def build_explorer():
 </head>
 <body>
 <header>
-  <h1>SMFVI × Feature Topology: Continuous Gauge Identifiability &amp; Multiscale Spatial Multi-Omics</h1>
-  <p>Milestone 2 compares official implementations. The earlier experiments retain their historical matched local comparators, denoted by an asterisk or their original model IDs.</p>
+  <h1>SMFVI × Feature Topology</h1>
+  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. Earlier figures retain their original model IDs and comparators.</p>
 </header>
 
 <div class="kpis">
@@ -225,8 +231,9 @@ def build_explorer():
   <div class="kpi"><div class="val">0 sorry</div><div class="lbl">22 Lean 4.15 Affine, Nonlinear &amp; Black-Box Gauge Certificates</div></div>
 </div>
 
-<nav>
-  <button class="active" onclick="showTab('tab9', this)">M2 · Official benchmarks</button>
+<nav aria-label="Milestones and figures">
+  <button class="active" onclick="showTab('tabM4a', this)">Fig 8 · M4a sparse diffusion</button>
+  <button onclick="showTab('tab9', this)">M2 · Official benchmarks</button>
   <button onclick="showTab('tab1', this)">Fig 1 · Unified Framework</button>
   <button onclick="showTab('tab2', this)">Fig 2 · Gauge Identifiability</button>
   <button onclick="showTab('tab3', this)">Fig 3 · Feature Topology T(&sigma;,&delta;)</button>
@@ -238,7 +245,10 @@ def build_explorer():
 </nav>
 
 <main>
-  <section id="tab9" class="tab active">
+  <section id="tabM4a" class="tab active">
+    {sparse_m4a}
+  </section>
+  <section id="tab9" class="tab">
     {official_m2}
   </section>
   <section id="tab1" class="tab">
@@ -289,6 +299,7 @@ def build_explorer():
       <h3>14-Section Macro Summary (9 Spatial-CITE-seq + 4 DBiT-seq + GSE263333 Spatial-Mux-seq)</h3>
       {df_to_html_table(p4_14_tbl, 'tbl_14')}
       <h3>4-Tissue Human Spatial-CITE-seq scIB Bio Conservation vs. Batch Correction</h3>
+      <p>The Phase 4 GF row uses the historical integration objective. See the M4a tab for C1 and the two preservation thresholds.</p>
       {df_to_html_table(scib_tbl, 'tbl_scib')}
       <h3>Named Anatomical Marker Discovery (Human Tonsil Germinal Centers &amp; Mouse Spleen White/Red Pulp)</h3>
       {df_to_html_table(bio_tbl[['tissue','gene','true_moran_i','Original_SMFVI__r','Ridge_Spatial_Paired__r','SpatialGlue_DualAttn_GNN__r','MEFISTO_SpatialGP__r','SMFVI_GF__r']], 'tbl_bio')}
@@ -306,11 +317,12 @@ def build_explorer():
       <h3>Task 4 · M1 provenance at the time of evaluation</h3>
       <p>These historical flags apply to the original environment. The M2 tab reports the separate isolated official fits.</p>
       {df_to_html_table(m1_prov_tbl, 'tbl_m1_prov')}
-      <h3>Task 5A · Same-Tissue Osteosarcoma 14-Replicate Decomposed scIB (Condition C1 Satisfied)</h3>
+      <h3>Task 5A · Osteosarcoma · 14 serial sections · mean C1 weight 0.707</h3>
       {df_to_html_table(m1_osteo, 'tbl_m1_osteo')}
-      <h3>Task 5B · Same-Tissue DBiT-seq E10 Embryo 4-Replicate Decomposed scIB (Condition C1 Satisfied)</h3>
+      <h3>Task 5B · DBiT-seq E10 embryo · four sections · mean C1 weight 0.361</h3>
       {df_to_html_table(m1_dbit, 'tbl_m1_dbit')}
-      <h3>Task 5C · Cross-Organ 4-Human-Organ Over-Correction Guardrail (Condition C1 Violated)</h3>
+      <h3>Task 5C · Four human organs · mean C1 weight 0.147</h3>
+      <p>These weights estimate support. The M1 C1 row measures the encoder latent. It passed the biology threshold alone and failed the joint rule for all five seeds. M4a also reports the new companion-based readout.</p>
       {df_to_html_table(m1_cross, 'tbl_m1_cross')}
     </div>
   </section>
@@ -346,10 +358,15 @@ def build_explorer():
 <script>
 function showTab(id, btn) {{
   document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('body > nav > button').forEach(b => {{
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', String(b === btn));
+  }});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
 }}
+document.querySelectorAll('body > nav > button').forEach(b =>
+  b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
 function filterTable(tid, q) {{
   const qq = q.toLowerCase();
   document.querySelectorAll('#' + tid + ' tbody tr').forEach(tr => {{

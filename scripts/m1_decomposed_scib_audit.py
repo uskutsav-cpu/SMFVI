@@ -39,6 +39,11 @@ for _v in (
 ):
     os.environ[_v] = "1"
 
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import json
 import sys
 from pathlib import Path
@@ -49,25 +54,20 @@ from scipy.spatial import cKDTree
 from sklearn.cluster import KMeans
 from sklearn.linear_model import Ridge
 from sklearn.metrics import r2_score, silhouette_score
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-torch.set_num_threads(1)
-try:
-    torch.set_num_interop_threads(1)
-except RuntimeError:
-    pass
-
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJ_ROOT / "src"))
 
-CODEX_WORK = Path("/Users/swethasunilkumar/Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work")
+CODEX_WORK = Path(os.getenv("SMFVI_PAIRED_WORK", Path.home() /
+                           "Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work"))
 sys.path.insert(0, str(CODEX_WORK / "next"))
 from data import Section
 
 from smfvi_ft.baselines import fit_predict_mefisto, fit_predict_multivi, fit_predict_spatialglue
-from smfvi_ft.gauge_theory import hsic_rbf
+from smfvi_ft.c1 import estimate_unsupervised_c1_overlap
+from smfvi_ft.c1 import c1_guardrailed_alignment_loss as c1_guardrailed_alignment_loss
 from smfvi_ft.metrics import paired_t_ci, scib_bio_batch_metrics
 from smfvi_ft.model_smfvi_gf import SMFVIGF_Paired
 
@@ -115,82 +115,6 @@ class _OriginalSMFVIIntegration(nn.Module):
         kl = 0.5 * (pv - lv + (lv - pv).exp() + (mu - pm).square() * pp - 1.0).mean()
         z = mu + torch.randn_like(mu) * torch.exp(0.5 * lv) if (sample and self.training) else mu
         return {"mean": self.dec(torch.cat([z, tech], dim=-1)), "z": mu, "kl": kl}
-
-
-def estimate_unsupervised_c1_overlap(
-    X_features: np.ndarray, batch_labels: np.ndarray, *, k_top: int = 5, threshold: float = 0.52, span: float = 0.28
-) -> dict[str, np.ndarray | float]:
-    """Unsupervised Condition-C1 Cross-Batch Biological Support-Overlap Estimator (ZERO bio label leakage!).
-
-    For each spot i in batch b_i, compares its top-k cross-batch cosine similarity (b_j != b_i)
-    against its top-k within-batch cosine similarity (b_j == b_i, j != i) on L2-normalized features:
-        r_i = mean_top5_cross_cos(i) / max(mean_top5_within_cos(i), 1e-4)
-        w_i^{C1} = clip((r_i - threshold) / span, 0, 1)
-
-    - Same-tissue replicates (C1 satisfied): high cross/within cosine ratio -> high w_i^{C1},
-      identifying genuine cross-batch biological anchor neighbors `anchor_idx[i]` (top-3 in other batches).
-    - Cross-organ confounded cohorts (C1 violated): organ-unique compartments (e.g., skin keratinocytes,
-      thymic cortex) exhibit low cross/within ratio -> w_i^{C1} = 0 (ZERO over-correction pull!).
-    """
-    X = np.asarray(X_features, dtype=np.float64)
-    b = np.asarray(batch_labels)
-    Xn = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-8)
-    S = Xn @ Xn.T
-    same = (b[:, None] == b[None, :])
-
-    S_cross = np.where(same, -2.0, S)
-    top_k_idx = np.argpartition(S_cross, -k_top, axis=1)[:, -k_top:]
-    top_k_vals = np.take_along_axis(S_cross, top_k_idx, axis=1)
-    # Sort top-k descending so anchor_idx[:, :3] are the exact top-3 cross-batch biological anchors
-    order = np.argsort(-top_k_vals, axis=1)
-    top_k_idx = np.take_along_axis(top_k_idx, order, axis=1)
-    top_k_vals = np.take_along_axis(top_k_vals, order, axis=1)
-    cross_top = top_k_vals.mean(axis=1)
-
-    S_in = np.where((~same) | np.eye(len(b), dtype=bool), -2.0, S)
-    in_vals = np.partition(S_in, -k_top, axis=1)[:, -k_top:]
-    in_top = np.maximum(in_vals.mean(axis=1), 1e-4)
-
-    ratio = cross_top / in_top
-    w_c1 = np.clip((ratio - threshold) / span, 0.0, 1.0).astype(np.float32)
-    return {
-        "ratio": ratio.astype(np.float32),
-        "weights": w_c1,
-        "anchor_idx": top_k_idx[:, :3].astype(np.int64),
-        "median_ratio": float(np.median(ratio)),
-        "active_fraction": float(np.mean(w_c1 > 0.0)),
-        "mean_weight": float(np.mean(w_c1)),
-    }
-
-
-def c1_guardrailed_alignment_loss(
-    z_bio: torch.Tensor,
-    batch_oh: torch.Tensor,
-    w_c1: torch.Tensor,
-    anchor_idx: torch.Tensor,
-    rng: np.random.Generator,
-) -> torch.Tensor:
-    """C1-Aware Shared-Support Conditional Alignment & HSIC Loss:
-    Aligns each C1-overlapping spot i toward its cross-batch biological anchors (weighted by w_i^{C1}),
-    and applies gentle HSIC ONLY on high-overlap C1-shared spots (w_i^{C1} > 0.35), leaving
-    organ-unique compartments (w_i^{C1} == 0) completely unperturbed!"""
-    w_sum = w_c1.sum()
-    if float(w_sum) < 1.0:
-        return z_bio.new_zeros(())
-    # 1. Weighted cross-batch biological-anchor alignment (preserves within-batch bio clusters!)
-    z_anc = z_bio[anchor_idx].mean(dim=1).detach()
-    align_mse = (w_c1 * (z_bio - z_anc).square().mean(dim=-1)).sum() / w_sum.clamp_min(1.0)
-
-    # 2. Gentle HSIC restricted STRICTLY to spots with strong C1 cross-batch support (w_i > 0.35)
-    high_idx = torch.nonzero(w_c1 > 0.35, as_tuple=False).squeeze(-1).numpy()
-    if len(high_idx) >= 32:
-        sub = rng.choice(high_idx, min(192, len(high_idx)), replace=False)
-        sub_t = torch.from_numpy(sub.astype(np.int64))
-        mean_w = float(w_c1.mean())
-        hsic_part = (0.04 * mean_w) * hsic_rbf(z_bio[sub_t], batch_oh[sub_t])
-    else:
-        hsic_part = z_bio.new_zeros(())
-    return 0.65 * align_mse + hsic_part
 
 
 def organ_preservation_metrics(
@@ -246,8 +170,6 @@ def run_cohort_benchmark(
     print(f"\n--- Running Decomposed scIB Cohort: {cohort_name} ({c1_status}, N={len(xy_all)}, batches={B_oh.shape[1]}) ---", flush=True)
     c1_info = estimate_unsupervised_c1_overlap(c1_input_features, batch_labels)
     mean_c1_overlap = float(c1_info["mean_weight"])
-    w_c1_t = torch.from_numpy(c1_info["weights"])
-    anc_t = torch.from_numpy(c1_info["anchor_idx"])
     print(
         f"  Unsupervised C1 overlap diagnostic: median_cross/in_cos={c1_info['median_ratio']:.3f}, "
         f"active_frac={c1_info['active_fraction']:.2f}, mean_w_c1={mean_c1_overlap:.3f}",
@@ -325,38 +247,20 @@ def run_cohort_benchmark(
         _, z_sg = fit_predict_spatialglue(xy_all, Mp, B_oh, Xr_std, idx_all, idx_all, seed=seed, epochs=130)
         _record("SpatialGlue_DualAttn_GNN", z_sg)
 
-        # 6. SMFVI-GF Global HSIC Sweep (exposes C1-satisfied gain vs C1-violated over-correction!)
-        for lam in hsic_lambdas:
-            torch.manual_seed(seed); np.random.seed(seed)
-            m_gf = SMFVIGF_Paired(Mp.shape[1], B_oh.shape[1], Xr_std.shape[1], latent_dim=16, hidden_dim=96)
-            opt = torch.optim.AdamW(m_gf.parameters(), lr=3e-3, weight_decay=1e-3)
-            rng_s = np.random.default_rng(seed)
-            for _ in range(150):
-                out = m_gf(ct, mt, mt, bt, neutral_tech=False, sample=True)
-                loss = F.mse_loss(out["mean"], yt) + 0.005 * out["kl"]
-                if lam > 0.0:
-                    sub_i = rng_s.choice(len(ct), min(256, len(ct)), replace=False)
-                    loss = loss + lam * hsic_rbf(out["z_bio"][sub_i], bt[sub_i])
-                opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
-            m_gf.eval()
-            with torch.no_grad():
-                z_gf = m_gf(ct, mt, mt, bt, neutral_tech=True, sample=False)["z_bio"].numpy()
-            _record(f"SMFVI_GF_GlobalHSIC_{lam:g}", z_gf, lam_val=lam)
-
-        # 7. Proposed C1-Aware Shared-Support Guardrailed SMFVI-GF (`SMFVI_GF_C1_Guardrailed`)
-        torch.manual_seed(seed); np.random.seed(seed)
-        m_c1 = SMFVIGF_Paired(Mp.shape[1], B_oh.shape[1], Xr_std.shape[1], latent_dim=16, hidden_dim=96)
-        opt = torch.optim.AdamW(m_c1.parameters(), lr=3e-3, weight_decay=1e-3)
-        rng_s = np.random.default_rng(seed + 1000)
-        for _ in range(150):
-            out = m_c1(ct, mt, mt, bt, neutral_tech=False, sample=True)
-            c1_pen = c1_guardrailed_alignment_loss(out["z_bio"], bt, w_c1_t, anc_t, rng_s)
-            loss = F.mse_loss(out["mean"], yt) + 0.005 * out["kl"] + c1_pen
-            opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
-        m_c1.eval()
-        with torch.no_grad():
-            z_c1 = m_c1(ct, mt, mt, bt, neutral_tech=True, sample=False)["z_bio"].numpy()
-        _record("SMFVI_GF_C1_Guardrailed", z_c1, lam_val=mean_c1_overlap)
+        # Historical M1 replay only. Preserve the archived model names and
+        # evaluate the original latent. The M4a readout has its own result file.
+        for lam in (*hsic_lambdas, None):
+            torch.manual_seed(seed)
+            np.random.seed(seed)
+            guarded = lam is None
+            model = SMFVIGF_Paired(Mp.shape[1], B_oh.shape[1], Xr_std.shape[1],
+                                   latent_dim=16, hidden_dim=96, c1_guardrail=guarded)
+            fit = model.fit_integration(xy_all, Mp, Xr_std, batch_labels, seed=seed,
+                                        support_features=c1_input_features, global_hsic_weight=lam)
+            if guarded:
+                _record("SMFVI_GF_C1_Guardrailed", fit.latent, lam_val=mean_c1_overlap)
+            else:
+                _record(f"SMFVI_GF_GlobalHSIC_{lam:g}", fit.embedding, lam_val=lam)
 
     df = pd.DataFrame(rows)
     show_cols = ["bio_score", "batch_score", "scib_total", "bio_retention", "ilisi", "pcr_batch", "ari", "nmi", "guardrail_pass"]
@@ -436,7 +340,7 @@ def build_cohort_b_gse293065_replicates():
     loaded = []
     for d_idx, donor in enumerate(paired_donors):
         for r_idx, s in enumerate(sorted(by_donor[donor], key=lambda x: x["sample_accession"])):
-            npz = np.load(s["npz"], allow_pickle=False)
+            npz = np.load(PROJ_ROOT / "data/gse293065_compact" / (s["sample_accession"] + ".npz"), allow_pickle=False)
             obs = npz["observed_mask"].astype(bool)
             common_obs = obs if common_obs is None else (common_obs & obs)
             loaded.append((d_idx, r_idx, npz))

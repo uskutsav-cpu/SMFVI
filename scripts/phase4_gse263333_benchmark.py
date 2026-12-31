@@ -23,6 +23,15 @@ Zero-disk-bloat streaming builder:
 
 from __future__ import annotations
 
+import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import io
 import json
 import subprocess
@@ -34,17 +43,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import scipy.io
-import scipy.sparse as sp
 from sklearn.utils.extmath import randomized_svd
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJ_ROOT / "src"))
 
-CODEX_GEO = Path("/Users/swethasunilkumar/Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work/geo")
-CODEX_ROT = Path("/Users/swethasunilkumar/Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work/extension/results/rotations")
+CODEX_WORK = Path(os.getenv("SMFVI_PAIRED_WORK", Path.home() /
+                           "Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work"))
+CODEX_GEO = CODEX_WORK / "geo"
+CODEX_ROT = CODEX_WORK / "extension/results/rotations"
 COMPACT_NPZ = PROJ_ROOT / "data" / "gse263333_compact.npz"
 OUT_DIR = PROJ_ROOT / "results" / "phase4" / "gse263333"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -56,13 +65,11 @@ from smfvi_ft.baselines import (
     fit_predict_spatial_ridge,
     fit_predict_spatialglue,
 )
-from smfvi_ft.gauge_theory import hsic_rbf
+from smfvi_ft.paired import PairedFold, train_paired
+from smfvi_ft.sparse_diffusion import torch_sparse
 from smfvi_ft.metrics import paired_t_ci, safe_pearson, spatial_moran_i, within_gene_spatial_r
-from smfvi_ft.model_smfvi_gf import SMFVIGF_Paired
 from smfvi_ft.spatial_topology import (
-    build_spatial_diffusion_operator,
     compare_coupled_topology,
-    multiscale_topology_loss_torch,
     scale_resolved_spectral_fidelity,
 )
 
@@ -346,54 +353,18 @@ def prepare_mux_fold(data: dict, fold: int):
 
 
 def _to_sparse_torch(mat):
-    coo = mat.tocoo()
-    idx = torch.tensor(np.vstack([coo.row, coo.col]), dtype=torch.long)
-    val = torch.tensor(coo.data, dtype=torch.float32)
-    return torch.sparse_coo_tensor(idx, val, size=coo.shape).coalesce()
+    """M3 worker compatibility for its original training schedule."""
+    return torch_sparse(mat)
 
 
-def train_smfvi_gf_mux(fd: dict, seed: int, epochs: int = 180) -> np.ndarray:
-    torch.manual_seed(seed); np.random.seed(seed)
-    tr, va = fd["tr_idx"], fd["va_idx"]
-    m = SMFVIGF_Paired(mod_dim=fd["mf_all"].shape[1], tech_dim=fd["tech_all"].shape[1], out_dim=fd["y_tr"].shape[1], latent_dim=24, hidden_dim=96)
-    opt = torch.optim.AdamW(m.parameters(), lr=2.5e-3, weight_decay=3e-3)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=2e-4)
-
-    c_tr = torch.from_numpy(fd["coord_all"][tr])
-    mf_tr = torch.from_numpy(fd["mf_all"][tr])
-    mn_tr = torch.from_numpy(fd["mn_all"][tr])
-    t_tr = torch.from_numpy(fd["tech_all"][tr])
-    y_tr = torch.from_numpy(fd["y_tr"])
-
-    _, Pf = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=1.2, k_neighbors=16)
-    _, Pc = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=4.5, k_neighbors=32)
-    P_fine = _to_sparse_torch(Pf)
-    P_coarse = _to_sparse_torch(Pc)
-    rng = np.random.default_rng(seed)
-
-    for _ in range(epochs):
-        m.train()
-        out = m(c_tr, mf_tr, mn_tr, t_tr, neutral_tech=False, sample=True)
-        recon = F.mse_loss(out["mean"], y_tr)
-        hp_loss, lp_loss = multiscale_topology_loss_torch(out["mean"], y_tr, P_fine, P_coarse)
-        sub_i = rng.choice(len(tr), size=min(192, len(tr)), replace=False)
-        hs_pen = hsic_rbf(out["z_bio"][sub_i], t_tr[sub_i])
-        loss = recon + 0.35 * hp_loss + 0.10 * lp_loss + 5e-3 * out["kl"] + 0.04 * hs_pen
-        opt.zero_grad(set_to_none=True); loss.backward()
-        nn.utils.clip_grad_norm_(m.parameters(), 3.0)
-        opt.step(); sched.step()
-
-    m.eval()
-    with torch.no_grad():
-        out = m(
-            torch.from_numpy(fd["coord_all"][va]),
-            torch.from_numpy(fd["mf_all"][va]),
-            torch.from_numpy(fd["mn_all"][va]),
-            torch.from_numpy(fd["tech_all"][va]),
-            neutral_tech=False,
-            sample=False,
-        )
-        return out["mean"].numpy() * fd["y_sd"] + fd["y_mu"]
+def train_smfvi_gf_mux(
+    fd: dict, seed: int, epochs: int = 110, *, laplacian_weight: float = 0.,
+    diffusion: str = "one_step", c1_guardrail: bool = True,
+) -> np.ndarray:
+    """Use the upgraded 110-epoch recipe that generated the frozen GF scores."""
+    return train_paired(PairedFold.from_phase4(fd), seed=seed, epochs=epochs, mux=True,
+                        laplacian_weight=laplacian_weight, diffusion=diffusion,
+                        c1_guardrail=c1_guardrail)[0]
 
 
 def train_original_mux(fd: dict, seed: int, epochs: int = 180) -> np.ndarray:
@@ -510,7 +481,7 @@ def main():
             p_mv = p_mv_s * fd["y_sd"] + fd["y_mu"]
             rows.append({"fold": fold, "seed": seed, "model": "MultiVI_CondVAE", **score_mux(fd, p_mv, compute_ph=do_ph)})
 
-            p_gf = train_smfvi_gf_mux(fd, seed=seed, epochs=180)
+            p_gf = train_smfvi_gf_mux(fd, seed=seed)
             rows.append({"fold": fold, "seed": seed, "model": "SMFVI_GF", **score_mux(fd, p_gf, compute_ph=do_ph)})
 
             if seed == 17:

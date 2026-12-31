@@ -5,77 +5,34 @@ all 5 already-verified baseline models verbatim from `gse263333_all_runs.csv`!""
 
 from __future__ import annotations
 
+import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
 
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJ_ROOT / "src"))
 sys.path.insert(0, str(PROJ_ROOT / "scripts"))
 
 import phase4_gse263333_benchmark as g3
-from smfvi_ft.baselines import build_spatial_basis
 from smfvi_ft.metrics import paired_t_ci, safe_pearson
-from smfvi_ft.model_smfvi_gf import SMFVIGF_Paired, coupled_modality_diffusion
-from smfvi_ft.spatial_topology import build_spatial_diffusion_operator, multiscale_topology_loss_torch
 
 OUT_DIR = PROJ_ROOT / "results" / "phase4" / "gse263333"
 
 
 def train_upgraded_smfvi_gf_mux(fd: dict, seed: int, epochs: int = 110) -> np.ndarray:
-    torch.manual_seed(seed); np.random.seed(seed)
-    tr, va = fd["tr_idx"], fd["va_idx"]
-    mc_all = coupled_modality_diffusion(fd["xy_all"], fd["mf_all"], sigma=2.0, k=20)
-    sp_all = build_spatial_basis(fd["coord_all"], n_knots_side=5).astype(np.float32)
-
-    m = SMFVIGF_Paired(
-        mod_dim=fd["mf_all"].shape[1],
-        tech_dim=fd["tech_all"].shape[1],
-        out_dim=fd["y_tr"].shape[1],
-        latent_dim=16,
-        hidden_dim=64,
-        spatial_dim=sp_all.shape[1],
-    )
-    opt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=4e-3)
-    s_tr = torch.from_numpy(sp_all[tr])
-    mf_tr = torch.from_numpy(fd["mf_all"][tr])
-    mc_tr = torch.from_numpy(mc_all[tr])
-    t_tr = torch.from_numpy(fd["tech_all"][tr])
-    y_tr = torch.from_numpy(fd["y_tr"])
-
-    _, Pf = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=1.2, k_neighbors=16)
-    _, Pc = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=4.5, k_neighbors=32)
-    P_fine = g3._to_sparse_torch(Pf)
-    P_coarse = g3._to_sparse_torch(Pc)
-
-    for _ in range(epochs):
-        m.train()
-        out = m(s_tr, mf_tr, mc_tr, t_tr, neutral_tech=False, sample=True)
-        recon = F.mse_loss(out["mean"], y_tr)
-        hp_loss, lp_loss = multiscale_topology_loss_torch(out["mean"], y_tr, P_fine, P_coarse, energy_weight=0.04)
-        loss = recon + 0.16 * hp_loss + 0.04 * lp_loss + 0.01 * out["kl"]
-        opt.zero_grad(set_to_none=True); loss.backward()
-        nn.utils.clip_grad_norm_(m.parameters(), 3.0)
-        opt.step()
-
-    m.eval()
-    m.refresh_gauge_anchor(s_tr, mf_tr, mc_tr, t_tr)
-    with torch.no_grad():
-        out = m(
-            torch.from_numpy(sp_all[va]),
-            torch.from_numpy(fd["mf_all"][va]),
-            torch.from_numpy(mc_all[va]),
-            torch.from_numpy(fd["tech_all"][va]),
-            neutral_tech=False,
-            sample=False,
-        )
-        return out["mean"].numpy() * fd["y_sd"] + fd["y_mu"]
+    return g3.train_smfvi_gf_mux(fd, seed=seed, epochs=epochs)
 
 
 def main():

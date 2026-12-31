@@ -31,6 +31,11 @@ for _v in (
 ):
     os.environ[_v] = "1"
 
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 from collections import defaultdict
 from dataclasses import asdict
 import json
@@ -42,15 +47,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
-
-torch.set_num_threads(1)
-try:
-    torch.set_num_interop_threads(1)
-except RuntimeError:
-    pass
 
 PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
 sys.path.insert(0, str(PROJ_ROOT / "src"))

@@ -23,7 +23,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .gauge_theory import hsic_rbf
-from .spatial_topology import multiscale_topology_loss_torch
+from .c1 import IntegrationResult, fit_integration
+from .sparse_diffusion import build_coupled_graph, coupled_transition
 
 
 # ---------------------------------------------------------------------------
@@ -434,27 +435,23 @@ class SMFVIGF_Confounding(nn.Module):
 # ---------------------------------------------------------------------------
 
 def coupled_modality_diffusion(
-    xy: np.ndarray, mod: np.ndarray, *, sigma: float = 2.2, k: int = 20
+    xy: np.ndarray, mod: np.ndarray, *, sigma: float = 2.2, k: int = 20,
+    delta: float | None = None, diffusion: str = "one_step",
+    time: float = 1.0, order: int = 24,
 ) -> np.ndarray:
-    """Phase 2 -> Phase 3 Unified Bridge: Coupled Spatial-Feature Diffusion Operator P_{sigma, delta}
-    applied to observed complementary modality `mod` (protein / histone profiles; ZERO target RNA leakage).
+    """Sparse complementary-modality expert. Never supply held-out target RNA.
 
-    Weights neighbor j by exp(-||s_i - s_j||^2 / 2 sigma^2) * exp(-||m_i - m_j||^2 / 2 delta^2),
-    denoising spots inside the same cellular niche while preserving sharp anatomical boundaries.
+    The directed one-step CSR operator preserves the Phase 4 training signal.
+    Select 'chebyshev' for actual heat diffusion on the symmetrized graph.
     """
-    from scipy.spatial import cKDTree
-
-    n = len(xy)
-    kk = min(k + 1, n)
-    dists, idx = cKDTree(xy).query(xy, k=kk)
-    dm2 = np.sum((mod[:, None, :] - mod[idx]) ** 2, axis=-1)
-    med_dm2 = max(float(np.median(dm2[:, 1:])), 1e-4)
-    w = np.exp(-0.5 * (dists / max(float(sigma), 1e-4)) ** 2) * np.exp(-0.5 * dm2 / med_dm2)
-    w[:, 0] = 0.0  # strictly non-self neighbors so focal expert stays complementary
-    ws = w.sum(axis=1, keepdims=True)
-    w = np.divide(w, ws, out=np.full_like(w, 1.0 / max(kk - 1, 1)), where=ws > 1e-8)
-    w[:, 0] = 0.0
-    return np.einsum("nk,nkd->nd", w, mod[idx]).astype(np.float32)
+    if diffusion == "one_step":
+        result = coupled_transition(xy, mod, sigma=sigma, delta=delta, k=k) @ mod
+    elif diffusion == "chebyshev":
+        graph = build_coupled_graph(xy, mod, sigma=sigma, delta=delta, k=k)
+        result = graph.heat(mod, time, order=order)
+    else:
+        raise ValueError("diffusion must be 'one_step' or 'chebyshev'")
+    return result.astype(np.float32)
 
 
 class SMFVIGF_Paired(nn.Module):
@@ -469,6 +466,9 @@ class SMFVIGF_Paired(nn.Module):
            g_tech(z, t) = [D(z, t) - D(z, 0)] - E_t[D(z, t) - D(z, 0)]
          preserves full nonlinear (z, tech) interactions while enforcing exact zero-mean
          gauge anchoring (g_tech ≡ 0 at neutral_tech=True, E[g_tech] ≡ 0 over observed tech).
+    For fully observed multi-batch integration use `fit_integration`. The
+    default C1 loss uses shared support only. The one-section forward pass
+    has no batch alignment and keeps the original prediction interface.
     """
 
     def __init__(
@@ -480,8 +480,18 @@ class SMFVIGF_Paired(nn.Module):
         latent_dim: int = 16,
         hidden_dim: int = 64,
         spatial_dim: int = 0,
+        c1_guardrail: bool = True,
+        diffusion: str = "one_step",
     ) -> None:
         super().__init__()
+        if not isinstance(c1_guardrail, bool):
+            raise TypeError("c1_guardrail must be True or False")
+        self.c1_guardrail = c1_guardrail
+        if diffusion not in {"one_step", "chebyshev"}:
+            raise ValueError("Unsupported diffusion mode")
+        self.mod_dim = int(mod_dim)
+        self.out_dim = int(out_dim)
+        self.diffusion = diffusion
         self.register_buffer("freqs", (2.0 ** torch.arange(3, dtype=torch.float32)) * np.pi)
         self.spatial_dim = int(spatial_dim)
         coord_in = spatial_dim if spatial_dim > 0 else 14
@@ -512,6 +522,25 @@ class SMFVIGF_Paired(nn.Module):
         )
         self.register_buffer("tech_rm", torch.zeros(1, out_dim))
         self.tech_dim = int(tech_dim)
+
+    def coupled_features(
+        self, xy: np.ndarray, companion: np.ndarray, *, sigma: float = 2.2, k: int = 20,
+        delta: float | None = None, time: float = 1., order: int = 24,
+    ) -> np.ndarray:
+        """Compute once per fold, using the observed modality and raw positions."""
+        return coupled_modality_diffusion(xy, companion, sigma=sigma, k=k, delta=delta,
+                                          diffusion=self.diffusion, time=time, order=order)
+
+    def fit_integration(
+        self, coords: np.ndarray, companion: np.ndarray, target: np.ndarray,
+        batch_labels: np.ndarray, *, seed: int, support_features: np.ndarray | None = None,
+        epochs: int = 150, global_hsic_weight: float | None = None,
+    ) -> IntegrationResult:
+        """Fit on fully observed sections. Never pass query or guard RNA here."""
+        return fit_integration(
+            self, coords, companion, target, batch_labels, seed=seed,
+            support_features=support_features, epochs=epochs, global_hsic_weight=global_hsic_weight,
+        )
 
     def _coord_features(self, coords: torch.Tensor) -> torch.Tensor:
         if self.spatial_dim > 0:
@@ -560,7 +589,10 @@ class SMFVIGF_Paired(nn.Module):
         kl = 0.5 * (pv - lv + (lv - pv).exp() + (mu - pm).square() * pp - 1.0).mean()
         z = mu + torch.randn_like(mu) * torch.exp(0.5 * lv) if (sample and self.training) else mu
 
-        if self.tech_dim > 0 and tech is not None:
+        if self.tech_dim > 0:
+            if tech is None:
+                tech = z.new_zeros((len(z), self.tech_dim))
+                neutral_tech = True
             z0 = torch.zeros_like(tech)
             bio_pred = self.dec(torch.cat([z, z0], dim=-1))
             if neutral_tech:
@@ -588,6 +620,9 @@ class SMFVIGF_Paired(nn.Module):
 
 
 # ---------------------------------------------------------------------------
+SMFVI_GF = SMFVI_GF_C1_Guardrailed = SMFVIGF_Paired
+
+
 # Module 3: Inductive Gauge-Fixed Multi-Platform Field (`SMFVIGF_Atlas`)
 # Breaking the 18-Patient / 25-Section Heterogeneous Scaling Paradox!
 # ---------------------------------------------------------------------------

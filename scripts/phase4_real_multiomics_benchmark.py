@@ -29,22 +29,32 @@ Also evaluates:
 
 from __future__ import annotations
 
+import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import json
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-PROJ_ROOT = Path("/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology")
+PROJ_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJ_ROOT / "src"))
 
-CODEX_WORK = Path("/Users/swethasunilkumar/Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work")
-sys.path.insert(0, str(CODEX_WORK / "next"))
-from data import Section
+CODEX_WORK = Path(os.getenv("SMFVI_PAIRED_WORK", Path.home() /
+                           "Documents/Codex/2026-12-28/now-look-deeply-into-my-smfvi-2/work"))
+if TYPE_CHECKING:
+    from data import Section
 
 from smfvi_ft.baselines import (
     build_spatial_basis,
@@ -53,7 +63,7 @@ from smfvi_ft.baselines import (
     fit_predict_spatial_ridge,
     fit_predict_spatialglue,
 )
-from smfvi_ft.gauge_theory import hsic_rbf
+from smfvi_ft.paired import PairedFold, train_paired
 from smfvi_ft.metrics import (
     paired_t_ci,
     safe_pearson,
@@ -61,11 +71,9 @@ from smfvi_ft.metrics import (
     spatial_moran_i,
     within_gene_spatial_r,
 )
-from smfvi_ft.model_smfvi_gf import SMFVIGF_Paired, coupled_modality_diffusion
+from smfvi_ft.model_smfvi_gf import SMFVI_GF
 from smfvi_ft.spatial_topology import (
-    build_spatial_diffusion_operator,
     compare_coupled_topology,
-    multiscale_topology_loss_torch,
     scale_resolved_spectral_fidelity,
 )
 
@@ -211,66 +219,12 @@ def train_original_smfvi(fd: dict, seed: int, epochs: int = 160) -> tuple[np.nda
         return pred_raw, out["z"].numpy()
 
 
-def train_smfvi_gf_paired(fd: dict, seed: int, epochs: int = 95) -> tuple[np.ndarray, np.ndarray]:
-    torch.manual_seed(seed); np.random.seed(seed)
-    tr, va = fd["tr_idx"], fd["va_idx"]
-    # Exact Phase 2 -> Phase 3 Unified Bridge: Coupled Spatial-Feature Diffusion Operator P_{sigma, delta}(mod)
-    # (uses ONLY coordinates + observed complementary modality, ZERO target RNA leakage!)
-    mc_all = coupled_modality_diffusion(fd["xy_all"], fd["mf_all"], sigma=2.2, k=20)
-    sp_all = build_spatial_basis(fd["coord_all"], n_knots_side=5).astype(np.float32)
-
-    m = SMFVIGF_Paired(
-        mod_dim=fd["mf_all"].shape[1],
-        tech_dim=fd["tech_all"].shape[1],
-        out_dim=fd["y_tr"].shape[1],
-        latent_dim=16,
-        hidden_dim=64,
-        spatial_dim=sp_all.shape[1],
-    )
-    opt = torch.optim.AdamW(m.parameters(), lr=3e-3, weight_decay=3e-3)
-
-    s_tr = torch.from_numpy(sp_all[tr])
-    mf_tr = torch.from_numpy(fd["mf_all"][tr])
-    mc_tr = torch.from_numpy(mc_all[tr])
-    t_tr = torch.from_numpy(fd["tech_all"][tr])
-    y_tr = torch.from_numpy(fd["y_tr"])
-
-    # Training-only sparse spatial diffusion operators for differentiable multiscale spectral loss (ZERO val leakage!)
-    _, P_fine_sp = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=1.5, k_neighbors=16)
-    _, P_coarse_sp = build_spatial_diffusion_operator(fd["xy_all"][tr], sigma=5.5, k_neighbors=32)
-
-    def _to_sparse(mat):
-        coo = mat.tocoo()
-        idx = torch.tensor(np.vstack([coo.row, coo.col]), dtype=torch.long)
-        val = torch.tensor(coo.data, dtype=torch.float32)
-        return torch.sparse_coo_tensor(idx, val, size=coo.shape).coalesce()
-
-    P_fine = _to_sparse(P_fine_sp)
-    P_coarse = _to_sparse(P_coarse_sp)
-
-    for _ in range(epochs):
-        m.train()
-        out = m(s_tr, mf_tr, mc_tr, t_tr, neutral_tech=False, sample=True)
-        recon = F.mse_loss(out["mean"], y_tr)
-        hp_loss, lp_loss = multiscale_topology_loss_torch(out["mean"], y_tr, P_fine, P_coarse, energy_weight=0.04)
-        loss = recon + 0.16 * hp_loss + 0.04 * lp_loss + 0.01 * out["kl"]
-        opt.zero_grad(set_to_none=True); loss.backward()
-        nn.utils.clip_grad_norm_(m.parameters(), 3.0)
-        opt.step()
-
-    m.eval()
-    m.refresh_gauge_anchor(s_tr, mf_tr, mc_tr, t_tr)
-    with torch.no_grad():
-        out = m(
-            torch.from_numpy(sp_all[va]),
-            torch.from_numpy(fd["mf_all"][va]),
-            torch.from_numpy(mc_all[va]),
-            torch.from_numpy(fd["tech_all"][va]),
-            neutral_tech=False,
-            sample=False,
-        )
-        pred_raw = out["mean"].numpy() * fd["y_sd"] + fd["y_mu"]
-        return pred_raw, out["z_bio"].numpy()
+def train_smfvi_gf_paired(
+    fd: dict, seed: int, epochs: int = 95, *, laplacian_weight: float = 0.,
+    diffusion: str = "one_step", c1_guardrail: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    return train_paired(PairedFold.from_phase4(fd), seed=seed, epochs=epochs,
+                        laplacian_weight=laplacian_weight, diffusion=diffusion, c1_guardrail=c1_guardrail)
 
 
 def score_fold_prediction(fd: dict, pred_raw: np.ndarray, compute_ph: bool = True) -> dict[str, float]:
@@ -432,12 +386,12 @@ def run_biological_anatomical_validation(sections_cache: dict[str, Section]):
     return bdf
 
 
-def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
+def run_multisection_scib_pareto(sections_cache: dict[str, Section], *, c1_guardrail: bool = True):
     """Multi-section human Spatial-CITE-seq scIB Bio Conservation vs Batch Correction Pareto benchmark.
 
     Integrates 4 human Spatial-CITE-seq sections (humantonsil, humanspleen, humanthymus, humanskin)
-    on their shared protein+RNA space (batch = tissue/section; bio = anatomical cell-state clusters
-    derived from canonical immune/epithelial/stromal protein markers independent of the evaluated embeddings).
+    on their shared protein+RNA space. Biological labels are six within-section
+    protein-derived clusters used as surrogates for this preservation diagnostic.
     """
     print("\n=== MULTI-SECTION scIB BIO-CONSERVATION vs BATCH-CORRECTION PARETO ===", flush=True)
     human_tissues = ("humantonsil", "humanspleen", "humanthymus", "humanskin")
@@ -446,10 +400,10 @@ def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
     shared_p = sorted(set.intersection(*(set(str(x) for x in s.info["proteins"] if "isotype" not in str(x).lower()) for s in secs)))
     shared_g = sorted(set.intersection(*(set(str(g) for g in s.genes) for s in secs)))
 
-    # Subsample 400 spots per section (= 1600 spots across 4 batches)
+    # Subsample 350 spots per section (1,400 spots across four batches).
     rng = np.random.default_rng(42)
     X_p_list, X_r_list, xy_list, batch_list = [], [], [], []
-    # Pick top 128 shared variable genes by average log1p expression
+    # Pick the top 128 shared genes by pooled counts.
     g_sum = np.zeros(len(shared_g))
     for s in secs:
         g_idx = [list(s.genes).index(g) for g in shared_g]
@@ -485,8 +439,7 @@ def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
     Xp_std = ((Xp_all - Xp_all.mean(0, keepdims=True)) / np.maximum(Xp_all.std(0, keepdims=True), 1e-4)).astype(np.float32)
     Xr_std = ((Xr_all - Xr_all.mean(0, keepdims=True)) / np.maximum(Xr_all.std(0, keepdims=True), 1e-4)).astype(np.float32)
 
-    # Independent biological niche labels: within-section z-scored protein PCA + KMeans(k=6)
-    # (removing batch mean before clustering yields section-invariant cell-type/niche ground truth!)
+    # Surrogate niche labels from within-section z-scored proteins and KMeans(k=6).
     Xp_within = np.vstack([
         (x - x.mean(0, keepdims=True)) / np.maximum(x.std(0, keepdims=True), 1e-4) for x in X_p_list
     ])
@@ -527,19 +480,12 @@ def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
         idx_all = np.arange(len(xy_all))
         _, z_sg = fit_predict_spatialglue(xy_all, Mp, B_oh, Xr_std, idx_all, idx_all, seed=seed, epochs=140)
 
-        # 6. SMFVI-GF (Zero-Mean Batch Gauge Anchor + Strong HSIC Batch-Bio Independence!)
-        m_gf = SMFVIGF_Paired(24, 4, 128, latent_dim=16, hidden_dim=96)
-        opt = torch.optim.AdamW(m_gf.parameters(), lr=3e-3, weight_decay=1e-3)
-        rng_s = np.random.default_rng(seed)
-        for _ in range(160):
-            out = m_gf(ct, mt, mt, bt, neutral_tech=False, sample=True)
-            # Batch-invariant HSIC penalty directly decouples biological latent z_bio from batch one-hot!
-            sub_i = rng_s.choice(len(ct), 256, replace=False)
-            hsic_b = hsic_rbf(out["z_bio"][sub_i], bt[sub_i])
-            loss = F.mse_loss(out["mean"], yt) + 0.005 * out["kl"] + 0.35 * hsic_b
-            opt.zero_grad(); loss.backward(); opt.step()
-        with torch.no_grad():
-            z_gf = m_gf(ct, mt, mt, bt, neutral_tech=True, sample=False)["z_bio"].numpy()
+        # The canonical readout and explicit global-HSIC control share the same input boundary.
+        torch.manual_seed(seed)
+        m_gf = SMFVI_GF(24, 4, 128, latent_dim=16, hidden_dim=96, c1_guardrail=c1_guardrail)
+        fit = m_gf.fit_integration(xy_all, Mp, Xr_std, batch_all, seed=seed,
+                                   support_features=np.hstack([Xp_std, Xr_std]))
+        z_gf = fit.embedding
 
         for mlabel, Z in (
             ("Unintegrated_PCA", z_raw),
@@ -547,7 +493,7 @@ def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
             ("MultiVI_CondVAE", z_mvi),
             ("MEFISTO_SpatialGP", z_mef),
             ("SpatialGlue_DualAttn_GNN", z_sg),
-            ("SMFVI_GF", z_gf),
+            ("SMFVI_GF" if c1_guardrail else "SMFVI_GF_GlobalHSIC_0.35", z_gf),
         ):
             sc = scib_bio_batch_metrics(Z, bio_labels, batch_all, k_lisi=25, seed=seed)
             pareto_rows.append({"model": mlabel, "seed": seed, **sc})
@@ -559,6 +505,8 @@ def run_multisection_scib_pareto(sections_cache: dict[str, Section]):
 
 
 def main():
+    sys.path.insert(0, str(CODEX_WORK / "next"))
+    from data import Section
     torch.set_num_threads(1)
     print("=== PHASE 4 BENCHMARK 3: REAL PAIRED SPATIAL MULTI-OMICS (13 CITE/DBiT SECTIONS + scIB + ANATOMY) ===", flush=True)
     sections_cache = {t: Section(CODEX_WORK / "input", t) for t in ALL_13}
