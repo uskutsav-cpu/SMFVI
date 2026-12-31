@@ -1,0 +1,141 @@
+#m6-shell {
+  --ink: #132f40; --text: #294653; --faded: #4c6673; --line: #d6e2e4;
+  --accent: #006e68; --soft: #e4f3ee; --paper: #fff; --page: #f3f7f7;
+  --warm: #aa4321; --cool: #206699;
+  color: var(--text); background: var(--page); color-scheme: light; font: 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric: tabular-nums; text-align: left; --gutter: clamp(16px,3.6vw,54px);
+}
+#m6-shell *, #m6-shell *::after, #m6-shell *::before { box-sizing: border-box; min-width: 0 }
+#m6-shell [hidden] { display:none !important }
+#m6-shell h2, #m6-shell h3, #m6-shell h4, #m6-shell p { margin: 0; max-width: 84ch }
+#m6-shell h2, #m6-shell h3 { font: 500 clamp(27px,3.8vw,50px)/1.1 Georgia,"Times New Roman",serif; letter-spacing: -.035em; color:var(--ink) }
+#m6-shell h3 { font-size: clamp(24px,2.7vw,34px) }
+#m6-shell h4 { color:var(--ink); font-size: 18px; line-height: 1.3; letter-spacing: -.025em }
+#m6-shell p { margin-top: 8px; font-size:14px }
+#m6-shell button, #m6-shell select {
+  display:inline-flex; align-items:center; padding: 9px 14px; background: var(--paper); color:var(--ink);
+  border: 1px solid #b6cacc; border-radius:6px; font: 600 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:40px; cursor:pointer; text-align:left; max-width:100%
+}
+#m6-shell select { display: block; width: 100%; padding:8px 26px 8px 10px; margin-top:4px; text-overflow:ellipsis }
+#m6-shell label { display:block; font-size:12px; color:var(--faded); font-weight:600 }
+#m6-shell button:hover, #m6-shell select:hover { background:var(--soft); border-color:var(--accent) }
+#m6-shell button[aria-pressed="true"] { color:#fff; background:var(--accent); border-color:var(--accent) }
+#m6-shell :focus-visible { outline: 3px solid #c27810; outline-offset: 2px }
+#m6-shell .m6-kicker { display:flex; gap:10px; align-items: center; color:var(--accent); font-size:11.5px; font-weight:700; letter-spacing:.13em; line-height:1.4; text-transform:uppercase; margin-bottom:9px }
+#m6-shell .m6-kicker svg { width:26px; height:20px }
+#m6-shell .m6-mast {
+  display:grid; grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr); align-items:center; gap:32px;
+  background:var(--paper); padding:clamp(25px,3vw,42px) var(--gutter) 26px;
+}
+#m6-shell .m6-mast p { font-size:16px; max-width:60ch }
+#m6-shell .m6-endpoint { padding: 4px 0 4px 26px; border-left:3px solid var(--accent); line-height: 1.45 }
+#m6-shell .m6-endpoint b { display:block; font-size: 21px; letter-spacing:-.025em; color:var(--ink) }
+#m6-shell .m6-endpoint .m6-kicker { font-size:11px; margin-bottom:5px }
+#m6-shell .m6-endpoint p { font-size:13px; margin-top:4px; color:var(--faded) }
+#m6-shell .m6-tabs { padding:0 var(--gutter); display:flex; gap:25px; border-bottom:1px solid var(--line); background:white }
+#m6-shell .m6-tabs button { line-height:1.2; border:none; border-bottom:3px solid transparent; border-radius:0; background:none; padding:14px 0; color:var(--faded); font-size:15px; justify-content:center }
+#m6-shell .m6-tabs button:hover, #m6-shell .m6-tabs button[aria-pressed="true"] { border-bottom-color:var(--accent); color:var(--accent) }
+#m6-shell .m6-pane { padding:28px var(--gutter) 18px }
+#m6-shell .m6-topline { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:18px }
+#m6-shell .m6-topline p { margin-top:6px; color:var(--faded) }
+#m6-shell .m6-tools, #m6-shell #m6-key { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end }
+#m6-shell .m6-block { border:1px solid var(--line); border-radius:10px; background:var(--paper); padding:clamp(14px,1.9vw,26px); margin-bottom:16px }
+#m6-shell .m6-block .m6-topline { align-items:center; margin-bottom:12px }
+#m6-shell .m6-grid { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#m6-shell .m6-split { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) }
+#m6-shell .m6-archive { grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr); align-items:start }
+#m6-shell .m6-caption { font-size:13px; color:var(--faded); margin-top:10px; line-height:1.55 }
+#m6-shell .m6-caption b, #m6-shell strong { color:var(--ink) }
+#m6-shell .m6-small { font-size:12.5px; color:var(--faded); font-weight:400 }
+#m6-shell .m6-scroll { overflow-x:auto; margin:12px 0 5px }
+#m6-shell table { font-size:13.5px; border-collapse:separate; border-spacing:0; width:100%; color:var(--text) }
+#m6-shell th,#m6-shell td { font-size:inherit; line-height:1.4; white-space:nowrap; padding:9px; text-align:right; border-bottom:1px solid #e3eaec }
+#m6-shell th { position:static; font-weight:600; color:var(--faded); background:#f1f6f6; font-size:12px; user-select:text; cursor:default }
+#m6-shell tr > :first-child { text-align:left; position:sticky; left:0; background:#fff; font-weight:600; color:var(--ink) }
+#m6-shell thead tr > :first-child { background:#f1f6f6 }
+#m6-shell tr.m6-active td { color:#07594f; background:var(--soft); font-weight:600 }
+#m6-shell tr > td.m6-wrap { white-space:normal; max-width:360px; min-width:120px; text-align:left }
+#m6-shell .m6-wrap code, #m6-shell code { color:#214554; font: 12px/1.55 ui-monospace,monospace; overflow-wrap:anywhere }
+#m6-shell details { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:14px }
+#m6-shell summary { cursor:pointer; font-weight:600; color:var(--accent); width:fit-content }
+#m6-shell #m6-maps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+#m6-shell #m6-maps.m6-one { grid-template-columns:1fr }
+#m6-shell .m6-sheet { padding:12px 14px 5px; background:#f8fafa; border:1px solid #e6eeee; border-radius:7px }
+#m6-shell .m6-map-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px; color:var(--ink) }
+#m6-shell .m6-sheet canvas { width:100%; max-width:560px; aspect-ratio: 560 / 274; display:block; margin:0 auto; cursor:crosshair }
+#m6-shell .m6-sheet .m6-counts { display:flex; flex-wrap:wrap; gap:3px 11px; font-size:12px; margin-bottom:5px; justify-content:center }
+#m6-shell .m6-i { display:inline-block; width:.77em; height:.77em; border-radius:2px; margin-right:5px; vertical-align:0 }
+#m6-shell #m6-key { justify-content:center; gap:5px; margin:14px 0 6px }
+#m6-shell #m6-key button, #m6-shell .m6-state { padding:6px 10px; min-height:33px; font-size:13px }
+#m6-shell button[aria-pressed="true"] .m6-i { box-shadow:0 0 0 1px #fff }
+#m6-shell .m6-state { background:none; border:1px solid transparent; margin:-4px; font-weight:600 }
+#m6-shell #m6-map-note { text-align:center; min-height:21px }
+#m6-shell .m6-focus { padding:15px 0; font-size:19px; letter-spacing:-.025em; color:var(--ink); line-height:1.4; font-weight:600; overflow-wrap:anywhere }
+#m6-shell .m6-pair { display:grid; grid-template-columns:35px 1fr 64px; gap:9px; align-items:center; font-size:13px; margin:12px 0 }
+#m6-shell .m6-track { display:block; position:relative; height:4px; border-radius:2px; background:#e0e9eb }
+#m6-shell .m6-track i { display:block; position:absolute; width:11px; height:11px; border:1px solid white; border-radius:50%; top:-3.5px; transform:translateX(-50%) }
+#m6-shell .m6-pair strong { font-size:13px; text-align:right; white-space:nowrap }
+#m6-shell #m6-caveat { margin:0 0 18px; max-width:98ch }
+#m6-shell .m6-head-stat { padding:14px 19px; margin-bottom:16px; border-radius:8px; background:var(--soft); color:#104c46; border-left:3px solid var(--accent) }
+#m6-shell .m6-head-stat p { max-width:none; margin-top:4px }
+#m6-shell .m6-chart { margin:6px auto; display:block; width:100%; max-width:600px; height:auto; overflow:visible }
+#m6-shell .m6-chart text { font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; fill:var(--faded); font-variant-numeric:tabular-nums }
+#m6-shell .m6-chart .m6-bold { font-weight:700 }
+#m6-shell .m6-legend { display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap; font-size:13px; color:var(--text); margin:8px 0 }
+#m6-shell .m6-arm + .m6-arm { border-left:1px solid var(--line); padding-left:20px }
+#m6-shell .m6-gene { display:grid; grid-template-columns: minmax(75px,1fr) 1.5fr 68px 56px; gap:8px; align-items:center; font-size:13px; padding:8px 0; border-bottom:1px solid #ebeeee }
+#m6-shell .m6-gene span, #m6-shell .m6-gene code { text-align:right }
+#m6-shell .m6-gene div { display:flex; align-items:center; height:11px; background:#f0f5f5; border-radius:2px }
+#m6-shell .m6-gene i { height:100%; border-radius:2px }
+#m6-shell .m6-archive label, #m6-shell .m6-archive code { display:block; margin:12px 0 }
+#m6-shell #m6-pdf, #m6-shell #m6-download { border-color:var(--accent); background:var(--accent); color:white }
+#m6-shell #m6-pdf:hover, #m6-shell #m6-download:hover { background:#034b45 }
+#m6-shell #m6-figure { display:block; width:100%; height:auto }
+#m6-shell .m6-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:16px var(--gutter); color:var(--faded); border-top:1px solid var(--line); font-size:12.5px }
+@media(max-width:1010px){
+  #m6-shell .m6-split, #m6-shell .m6-archive { grid-template-columns:minmax(0,1fr); gap:0 }
+  #m6-shell .m6-archive > div + div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px }
+  #m6-shell .m6-archive > div + div > :last-child { grid-column:1/-1 }
+}
+@media(max-width:800px){
+  #m6-shell .m6-mast, #m6-shell .m6-clinical, #m6-shell #m6-genes .m6-grid { grid-template-columns:minmax(0,1fr); gap:0 }
+  #m6-shell .m6-endpoint { border-left-width:2px; padding:0 0 0 14px; margin-top:18px }
+  #m6-shell .m6-arm + .m6-arm { margin-top:25px; border-left:none; padding:0 }
+  #m6-shell .m6-tabs { gap:15px }
+  #m6-shell .m6-mast p { font-size:14px }
+}
+@media(max-width:620px){
+  #m6-shell { --gutter:12px }
+  #m6-shell .m6-mast { padding:21px 16px }
+  #m6-shell .m6-kicker { font-size:10.5px }
+  #m6-shell .m6-endpoint b { font-size:18px }
+  #m6-shell .m6-endpoint p { font-size:13px }
+  #m6-shell .m6-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px }
+  #m6-shell .m6-tabs button { font-size:14px; padding:10px 0 }
+  #m6-shell .m6-pane { padding-top:20px }
+  #m6-shell .m6-tools { width:100%; flex-wrap:nowrap; gap:7px }
+  #m6-shell .m6-tools > * { flex:1 1 50% }
+  #m6-shell .m6-tools select, #m6-shell .m6-tools button { font-size:13px; padding-left:7px; padding-right:6px }
+  #m6-shell .m6-block { padding:12px }
+  #m6-shell #m6-maps, #m6-shell .m6-archive > div + div { grid-template-columns:minmax(0,1fr) }
+  #m6-shell .m6-sheet { padding:9px 7px }
+  #m6-shell #m6-key button { padding:7px 8px; min-height:36px }
+  #m6-shell .m6-gene { grid-template-columns:75px 1fr 62px 47px; gap:5px; font-size:12px }
+  #m6-shell .m6-gene code { font-size:11px }
+  #m6-shell th, #m6-shell td { padding:8px 6px }
+  #m6-shell .m6-chart text { font-size:15px }
+}
+@media print {
+  #m6-shell .m6-tabs, #m6-shell button { display:none }
+  #m6-shell .m6-block { break-inside:avoid }
+  #m6-shell { --gutter:6px; print-color-adjust:exact }
+}
+
+#m6-shell .m6-i { flex-shrink:0 }
+@media(max-width:800px){
+  #m6-shell .m6-nullgrid { grid-template-columns:minmax(0,1fr) }
+  #m6-shell .m6-scroll::before { content:"Scroll across for all columns →"; color:var(--faded); font-size:11.5px; display:block; margin-bottom:5px }
+  #m6-shell tr > :first-child { white-space:normal; min-width:106px; max-width:140px }
+  #m6-shell .m6-state { white-space:nowrap }
+}

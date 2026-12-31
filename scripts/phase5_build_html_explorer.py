@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a self-contained, interactive HTML Results Explorer (`results/SMFVI_GF_Explorer.html`)
-unifying publication figures, the M2, M4a and M5 experiments, filterable tables, Lean 4 verified
+unifying publication figures, the M2, M4a, M5 and M6 experiments, filterable tables, Lean 4 verified
 identifiability proofs, and Phase 0-4 diagnostic findings.
 """
 
@@ -61,9 +61,11 @@ def build_explorer():
     from m2_explorer import fragment
     from m4a_explorer import fragment as m4a_fragment
     from m5_explorer import fragment as m5_fragment
+    from m6_explorer import fragment as m6_fragment
     official_m2 = fragment()
     sparse_m4a = m4a_fragment()
     transfer_m5 = m5_fragment()
+    clinical_m6 = m6_fragment()
     # Load verified summary tables
     p0_3w = pd.read_csv(RES_DIR / "phase0" / "gse293065_three_way_mse_decomposition.csv")
     p2a = pd.read_csv(RES_DIR / "phase2" / "exp2a_nontriviality_controls.csv")
@@ -204,13 +206,13 @@ def build_explorer():
   input.filter {{ background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 280px; margin-bottom: 8px; font-size: 13px; }}
   pre {{ background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; color: #a7f3d0; max-height: 520px; }}
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
-  body:has(#tab9.active, #tabM4a.active, #tabM5.active) .kpis {{ display:none; }}
-  #tab9, #tabM4a, #tabM5 {{ border-radius:10px;overflow:hidden; }}
+  body:has(#tab9.active, #tabM4a.active, #tabM5.active, #tabM6.active) .kpis {{ display:none; }}
+  #tab9, #tabM4a, #tabM5, #tabM6 {{ border-radius:10px;overflow:hidden; }}
   nav button:focus-visible {{ outline:3px solid #facc15;outline-offset:2px; }}
   @media(max-width:760px) {{
     header {{ padding:14px 16px; }}
     header h1 {{ font-size:17px; }}
-    body:has(#tabM4a.active, #tabM5.active) header p {{ display:none; }}
+    body:has(#tabM4a.active, #tabM5.active, #tabM6.active) header p {{ display:none; }}
     nav {{ position:static;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px; }}
     nav button {{ white-space:nowrap;padding:8px 10px; }}
     main {{ padding:12px 6px 30px; }}
@@ -221,7 +223,7 @@ def build_explorer():
 <body>
 <header>
   <h1>SMFVI × Feature Topology</h1>
-  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. M5 tests hidden-gene transfer across spatial scales. Earlier figures retain their original model IDs and comparators.</p>
+  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. M5 tests hidden-gene transfer across spatial scales. M6 compares osteosarcoma tissue sites and tests frozen scores in two independent cohorts. Earlier figures retain their original model IDs and comparators.</p>
 </header>
 
 <div class="kpis">
@@ -236,6 +238,7 @@ def build_explorer():
 <nav aria-label="Milestones and figures">
   <button class="active" onclick="showTab('tabM4a', this)">Fig 8 · M4a sparse diffusion</button>
   <button id="navM5" onclick="showTab('tabM5', this)">Fig 8 · M5 gene transfer</button>
+  <button id="navM6" onclick="showTab('tabM6', this)">Fig 9 · M6 osteosarcoma</button>
   <button onclick="showTab('tab9', this)">M2 · Official benchmarks</button>
   <button onclick="showTab('tab1', this)">Fig 1 · Unified Framework</button>
   <button onclick="showTab('tab2', this)">Fig 2 · Gauge Identifiability</button>
@@ -253,6 +256,9 @@ def build_explorer():
   </section>
   <section id="tabM5" class="tab">
     {transfer_m5}
+  </section>
+  <section id="tabM6" class="tab">
+    {clinical_m6}
   </section>
   <section id="tab9" class="tab">
     {official_m2}
@@ -376,7 +382,7 @@ function showTab(id, btn) {{
   }});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  if (id === 'tabM5') {{
+  if (id === 'tabM5' || id === 'tabM6') {{
     const section = document.getElementById(id);
     const clearance = btn.closest('nav').offsetHeight + 24;
     section.style.scrollMarginTop = clearance + 'px';
@@ -387,6 +393,7 @@ document.querySelectorAll('body > nav > button').forEach(b =>
   b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
 function openTransferFromLink() {{
   if (location.hash === '#tabM5') showTab('tabM5', document.getElementById('navM5'));
+  if (location.hash === '#m6' || location.hash === '#tabM6') showTab('tabM6', document.getElementById('navM6'));
 }}
 window.addEventListener('hashchange', openTransferFromLink);
 openTransferFromLink();
