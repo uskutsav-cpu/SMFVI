@@ -25,15 +25,18 @@ Provides:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
+import torch
 from scipy import sparse
 from scipy.sparse.csgraph import shortest_path
 from scipy.spatial import cKDTree
 from scipy.spatial.distance import pdist, squareform
 from ripser import ripser
 from persim import wasserstein, bottleneck
+
+from .sparse_diffusion import build_coupled_graph, chebyshev_trace, lazy_power_coefficients
 
 
 def build_spatial_diffusion_operator(
@@ -242,44 +245,47 @@ def coupled_spectral_dimension(
     tau_values: Sequence[int] = (1, 2, 3, 4, 6, 8, 12, 16, 24),
     k_neighbors: int = 16,
     lazy_rho: float = 0.8,
+    backend: str = "auto",
+    order: int = 64,
+    probes: int | None = 32,
+    seed: int = 0,
+    block_size: int = 8,
 ) -> dict[str, np.ndarray]:
-    """Compute effective spectral dimension D_s(tau) on the coupled spatial-feature diffusion graph
-    (direct bridge to `cdt-topology-dimred` spectral dimensional reduction):
+    """Coupled spectral dimension from the positive part of the lazy walk.
 
-        W_{ij}(sigma, delta) = exp(-||s_i - s_j||^2 / (2 sigma^2)) * exp(-||x_i - x_j||^2 / (2 delta^2))
-        M = (1 - rho) I + rho D^{-1/2} W D^{-1/2}
-        P(tau) = (1 / N) Tr(M^tau) = (1 / N) sum_k mu_k^tau
-        D_s(tau) = -2 d(log P(tau)) / d(log tau)
+    P(t) = tr(clip((1-rho) I + rho S, 0, 1)^t) / N, with spectral clipping.
+    D_s = -2 d log P / d log t. Keep the historical small-graph scores exact.
+    Above 512 spots the only path is a sparse Chebyshev trace estimate. Its
+    probe SE describes sampling noise in P, excluding truncation and the
+    nonlinear log derivative. No persistent homology is computed here.
     """
-    coords = np.asarray(coords, dtype=np.float64)
-    X = np.asarray(features, dtype=np.float64)
-    n = len(coords)
-    k = min(max(k_neighbors + 1, 3), n)
-    tree = cKDTree(coords)
-    dists, idx = tree.query(coords, k=k)
-    rows = np.repeat(np.arange(n), k)
-    cols = idx.ravel()
-    keep = rows != cols
-    rows, cols = rows[keep], cols[keep]
-    w_s = np.exp(-0.5 * (dists.ravel()[keep] / max(float(sigma), 1e-8)) ** 2)
-    dx2 = np.sum((X[rows] - X[cols]) ** 2, axis=1)
-    w_x = np.exp(-0.5 * dx2 / (max(float(delta), 1e-8) ** 2))
-    w = w_s * w_x
-    W = sparse.csr_matrix((w, (rows, cols)), shape=(n, n))
-    W = 0.5 * (W + W.T)
-    deg = np.asarray(W.sum(axis=1)).ravel()
-    inv_sqrt_d = np.divide(1.0, np.sqrt(deg), out=np.zeros_like(deg), where=deg > 1e-12)
-    S_norm = (sparse.diags(inv_sqrt_d) @ W @ sparse.diags(inv_sqrt_d)).toarray()
-    M = (1.0 - lazy_rho) * np.eye(n) + lazy_rho * S_norm
-    eigvals = np.linalg.eigvalsh(M)
-    eigvals = np.clip(eigvals, 0.0, 1.0)
-
     taus = np.asarray(tau_values, dtype=np.float64)
-    P_tau = np.asarray([float(np.mean(eigvals ** t)) for t in taus], dtype=np.float64)
-    log_t = np.log(taus)
-    log_P = np.log(np.maximum(P_tau, 1e-15))
-    Ds = -2.0 * np.gradient(log_P, log_t)
-    return {"tau": taus, "return_prob": P_tau, "spectral_dim": Ds}
+    if (taus.ndim != 1 or len(taus) < 2 or not np.isfinite(taus).all() or taus[0] <= 0
+            or np.any(np.diff(taus) <= 0) or not 0 <= lazy_rho <= 1):
+        raise ValueError("Use increasing positive times and lazy_rho in [0,1]")
+    n = len(coords)
+    if backend == "auto":
+        backend = "dense" if n <= 512 else "chebyshev"
+    if backend not in {"dense", "chebyshev"}:
+        raise ValueError("Unknown spectral backend")
+    if n > 512 and (backend == "dense" or probes is None):
+        raise ValueError("Dense and complete-basis checks are limited to 512 spots")
+    graph = build_coupled_graph(coords, np.asarray(features, dtype=np.float64),
+                                sigma=sigma, delta=delta, k=k_neighbors, absorb_isolates=False)
+    if backend == "dense":
+        mat = lazy_rho * graph.normalized.toarray()
+        mat[np.diag_indices(n)] += 1 - lazy_rho
+        eigvals = np.clip(np.linalg.eigvalsh(mat), 0., 1.)
+        returns = np.array([np.mean(eigvals ** t) for t in taus])
+        stderr = np.zeros_like(returns)
+    else:
+        coeff = lazy_power_coefficients(taus, lazy_rho, order)
+        returns, stderr = chebyshev_trace(graph.normalized, coeff, probes=probes,
+                                          seed=seed, block_size=block_size)
+        if np.any(returns <= 0) or not np.isfinite(returns).all():
+            raise ArithmeticError("Invalid estimated return. Increase order or probe count.")
+    ds = -2.0 * np.gradient(np.log(np.maximum(returns, 1e-15)), np.log(taus))
+    return {"tau": taus, "return_prob": returns, "spectral_dim": ds, "return_se": stderr}
 
 
 @dataclass(frozen=True)
@@ -413,7 +419,6 @@ def multiscale_topology_loss_torch(
          so predictable fine structure is sharpened without amplifying single-spot shot noise!).
       2. Coarse-scale macro consistency: P_coarse pred vs P_coarse target.
     """
-    import torch
 
     # Coarse & fine decomposed fields (supports both dense and sparse P operators)
     def _mm(P, X):

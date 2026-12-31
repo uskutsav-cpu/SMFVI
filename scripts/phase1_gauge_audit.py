@@ -14,6 +14,15 @@
 
 from __future__ import annotations
 
+import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
 import json
 import sys
 import types
@@ -25,7 +34,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr, pearsonr
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -201,7 +209,7 @@ def fit_external_baseline(kind: str, data, seed: int = 17):
 
 
 def main() -> None:
-    torch.set_num_threads(4)
+    torch.set_num_threads(1)
     print("=== PHASE 1: CONTINUOUS GAUGE ORBIT & IDENTIFIABILITY GAP AUDIT ===", flush=True)
 
     # 1. Audit frozen SMFVI nuisance optimization checkpoints across all 3 confounding regimes

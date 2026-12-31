@@ -29,6 +29,11 @@ for _v in (
     "NUMBA_NUM_THREADS",
 ):
     os.environ[_v] = "1"
+
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
 os.environ["TQDM_DISABLE"] = "1"
 
 import argparse
@@ -39,13 +44,6 @@ import time
 from pathlib import Path
 
 import numpy as np
-import torch
-
-torch.set_num_threads(1)
-try:
-    torch.set_num_interop_threads(1)
-except RuntimeError:
-    pass
 
 
 def _file_sha256(path_str: str) -> str:

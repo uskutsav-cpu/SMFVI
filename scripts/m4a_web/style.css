@@ -1,0 +1,104 @@
+#m4a {
+  --ink:#142f38; --body:#233d45; --sub:#465f68; --faint:#e2e9e7; --edge:#c7d5d1;
+  --green:#006856; --leaf:#e3f2eb; --rust:#a03b1e; --blue:#365d99;
+  color:var(--body); background:#fafbf9; color-scheme:light;
+  font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#m4a * {box-sizing:border-box}
+#m4a :focus-visible {outline:3px solid #976600;outline-offset:3px}
+#m4a .mast {padding:23px 34px 18px}
+#m4a .line {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;
+  border-bottom:1.5px solid var(--ink);padding-bottom:10px;color:var(--sub);font-size:13px}
+#m4a .line strong {color:var(--green);letter-spacing:.1em;font-weight:750}
+#m4a h2,#m4a h3,#m4a h4 {color:var(--ink);letter-spacing:-.018em;line-height:1.18}
+#m4a h2 {font:normal clamp(26px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-.02em;margin:16px 0 6px}
+#m4a h3 {font-size:21px;margin:0 0 7px}
+#m4a h4 {font-size:16px;margin:0 0 8px}
+#m4a p {max-width:94ch;color:var(--sub);margin:5px 0 0}
+#m4a b,#m4a strong {color:var(--ink)}
+#m4a code {color:var(--ink);background:#ecf1ef;padding:.1em .26em;font-size:.92em;overflow-wrap:anywhere}
+#m4a .sections,#m4a .row,#m4a .toolbar,#m4a .download {display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+#m4a .sections {padding:0 34px;border-bottom:1px solid var(--edge);gap:18px}
+#m4a button,#m4a a.action,#m4a select {font:inherit;font-size:14px;cursor:pointer;border-radius:6px;
+  padding:9px 12px;line-height:1.25;min-height:39px;border:1px solid var(--edge);color:var(--ink);
+  max-width:100%;background:white;text-decoration:none}
+#m4a button:hover,#m4a select:hover {border-color:var(--green);color:var(--green)}
+#m4a .sections button {color:var(--sub);border:none;border-bottom:3px solid transparent;
+  font-weight:650;background:none;border-radius:0;font-size:15px;padding:12px 4px}
+#m4a .sections button[aria-pressed=true],#m4a .sections button:hover {color:var(--green);border-bottom-color:var(--green)}
+#m4a .action {display:inline-flex;align-items:center;justify-content:center;background:var(--green);
+  color:white;font-weight:600;border-color:var(--green)}
+#m4a .action:hover {background:#084b3f;color:white}
+#m4a-view {padding:24px 34px 30px}
+#m4a label {display:flex;flex-direction:column;gap:5px;color:var(--sub);font-size:12px;font-weight:650;max-width:100%}
+#m4a select {font-weight:500}
+#m4a .toolbar {justify-content:space-between;gap:16px;margin-bottom:18px}
+#m4a .toolbar p {font-size:14px}
+#m4a .split {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:20px;align-items:stretch}
+#m4a .sheet {min-width:0;border:1px solid var(--edge);padding:20px 22px;border-radius:8px;background:white}
+#m4a .sheet p,#m4a .caption,#m4a .download p {font-size:13px;line-height:1.5}
+#m4a .sheet svg {display:block;width:100%;height:auto;max-height:352px;margin:7px auto}
+#m4a [data-point] {cursor:pointer}
+#m4a [data-point]:hover .target,#m4a [data-point]:focus-visible .target {fill:#006856;fill-opacity:.14}
+#m4a .readings {background:#f0f5f2;display:flex;flex-direction:column;justify-content:space-between}
+#m4a .big {font:normal clamp(28px,3vw,42px)/1.2 Georgia,serif;color:var(--green);margin:1px 0 6px}
+#m4a dl {margin:10px 0}
+#m4a dl div {display:flex;flex-wrap:wrap;column-gap:16px;justify-content:space-between;padding:7px 0;
+  border-top:1px solid #d2dedb;font-size:14px}
+#m4a dt {color:var(--sub)}
+#m4a dd {color:var(--ink);font-weight:600;margin:0}
+#m4a .block {margin-top:25px}
+#m4a .aside {background:var(--leaf);border-left:3px solid var(--green);padding:13px 16px;margin-top:16px;
+  font-size:14px;color:var(--ink)}
+#m4a .aside.warn {background:#f9efe6;border-color:#ba632e}
+#m4a .pass {color:var(--green);font-weight:700}
+#m4a .fail {color:var(--rust);font-weight:700}
+#m4a .grid {max-width:100%;overflow-x:auto;margin:11px 0 8px;border:1px solid var(--edge);
+  border-radius:7px;background:white}
+#m4a .block:has(.grid.wide) h4::after {content:"Scroll for more columns  ↔";font-size:12px;
+  display:block;margin-top:5px;color:var(--sub);font-weight:500;letter-spacing:0}
+#m4a .grid.wide :is(th,td):first-child {position:sticky;left:0;background:white;z-index:1;
+  box-shadow:1px 0 0 var(--edge)}
+#m4a .grid.wide th:first-child {background:#eaf0ef}
+#m4a .grid.wide tr.chosen td:first-child {background:#edf6f2}
+#m4a table {width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+#m4a th,#m4a td {background:transparent;white-space:nowrap;text-align:right;border:0;padding:10px 14px;
+  border-bottom:1px solid var(--faint);vertical-align:middle}
+#m4a th {background:#eaf0ef;color:var(--sub);font-size:13px;position:static;font-weight:600;cursor:default}
+#m4a td {color:var(--body)}
+#m4a th:first-child,#m4a td:first-child {text-align:left}
+#m4a tr:last-child td {border:0}
+#m4a tr.chosen td {font-weight:650;color:var(--green);background:#edf6f2}
+#m4a tbody tr:hover {background:#f4f8f7}
+#m4a .download {background:#eaf0ee;padding:20px 34px;justify-content:space-between;align-items:center}
+#m4a .download h3 {font-size:17px}
+#m4a .row {max-width:100%}
+#m4a .paper-frame {max-width:100%;overflow:auto;border:1px solid var(--edge)}
+#m4a .paper {display:block;background:white;width:100%;height:auto}
+#m4a .paper-frame.zoom .paper {width:180%;min-width:1440px;max-width:none}
+@media(max-width:950px) {
+  #m4a .split {grid-template-columns:minmax(0,1fr)}
+  #m4a .toolbar {align-items:flex-start}
+  #m4a .sheet {padding:17px}
+  #m4a .sections {gap:8px}
+  #m4a .mast,#m4a .sections,#m4a-view,#m4a .download {padding-left:20px;padding-right:20px}
+}
+@media(max-width:620px) {
+  #m4a {font-size:14px}
+  #m4a .mast,#m4a .sections,#m4a-view,#m4a .download {padding-left:13px;padding-right:13px}
+  #m4a .mast,#m4a-view {padding-top:16px}
+  #m4a .mast p {display:none}
+  #m4a .sections {gap:0 12px}
+  #m4a .sections button {font-size:13px;padding:7px 0}
+  #m4a .sheet {padding:12px}
+  #m4a .sheet svg text {font-size:19px}
+  #m4a .split {gap:12px}
+  #m4a h3 {font-size:19px}
+  #m4a .row {gap:8px}
+  #m4a .row label {flex:1 1 125px}
+  #m4a .row select {font-size:14px;padding:8px}
+  #m4a th,#m4a td {padding:9px}
+  #m4a table {width:max-content;min-width:100%}
+  #m4a .grid :is(th,td):first-child {min-width:48px;max-width:37vw;white-space:normal;overflow-wrap:normal}
+}

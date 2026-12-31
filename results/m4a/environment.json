@@ -1,0 +1,76 @@
+{
+  "cpu": "Apple M1",
+  "system": "Darwin",
+  "machine": "arm64",
+  "system_version": "26.5.1",
+  "ram_bytes": 8589934592,
+  "python": "3.13.13",
+  "numpy": "2.4.3",
+  "scipy": "1.18.1",
+  "torch": "2.14.0",
+  "pools": {
+    "0_openmp": 1
+  },
+  "threads": {
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "OPENBLAS_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "BLIS_NUM_THREADS": 1
+  },
+  "seeds": [
+    7,
+    17,
+    29,
+    43,
+    59
+  ],
+  "sizes": [
+    1000,
+    2500,
+    5000,
+    10000,
+    25000,
+    50000,
+    75000,
+    100000
+  ],
+  "k": 20,
+  "width": 24,
+  "heat_order": 24,
+  "heat_time": 2.0,
+  "trace_order": 64,
+  "probes": 32,
+  "k_sweep_at": 25000,
+  "k_sweep": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "readout_width": 128,
+  "batch_size": 2048,
+  "gradient_width": 4,
+  "validation": "scipy.sparse.linalg.expm_multiply",
+  "validation_width": 24,
+  "fixture": "2D jittered grid",
+  "sigma": 2.2,
+  "feature_bandwidth": "median squared distance",
+  "input_dtype": "float32",
+  "operator_dtype": "float64",
+  "block_edges": 32768,
+  "trace_block_size": 8,
+  "lazy_rho": 0.8,
+  "trace_times": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    8.0,
+    12.0,
+    16.0,
+    24.0
+  ]
+}
