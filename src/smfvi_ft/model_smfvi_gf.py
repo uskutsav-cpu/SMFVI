@@ -107,6 +107,56 @@ class ZeroMeanGaugeHead(nn.Module):
         return raw - self.running_mean
 
 
+class SeparableNonlinearInteractionHead(nn.Module):
+    """Pointwise C2-NL Gauge-Anchored Nonlinear Biological x Technical Interaction Head.
+
+    Directly instantiates Lean 4.15 Theorem NL-5 (`separable_interaction_satisfies_c2nl`):
+        Delta_inter(z_bio, c) = sum_{r=1}^R u_r(z_bio) * v_r^{centered}(c)
+    where each technical factor v_r^{centered}(c) = v_r(c) - E_{c' in H_ref}[v_r(c')] is
+    centered by `ZeroMeanGaugeHead`. Consequently, for EVERY fixed biological state z_bio:
+        E_{c in H_ref}[Delta_inter(z_bio, c)] == 0   (exact pointwise C2-NL!),
+    while still capturing arbitrary smooth multiplicative/saturating bio x tech interactions.
+    """
+
+    def __init__(
+        self,
+        bio_in_dim: int,
+        tech_in_dim: int,
+        out_dim: int,
+        *,
+        rank: int = 8,
+        hidden_dim: int = 48,
+        ema_momentum: float = 0.05,
+    ) -> None:
+        super().__init__()
+        self.rank = int(rank)
+        self.out_dim = int(out_dim)
+        self.u_net = nn.Sequential(
+            nn.Linear(bio_in_dim, hidden_dim),
+            nn.LayerNorm(hidden_dim),
+            nn.GELU(),
+            nn.Linear(hidden_dim, self.rank),
+            nn.Tanh(),
+        )
+        self.v_head = ZeroMeanGaugeHead(
+            tech_in_dim, self.rank * self.out_dim, hidden_dim=hidden_dim, ema_momentum=ema_momentum
+        )
+
+    def refresh_running_mean(self, tech_feat: torch.Tensor) -> None:
+        with torch.no_grad():
+            self.v_head.running_mean.copy_(self.v_head.raw_forward(tech_feat).mean(dim=0, keepdim=True))
+            self.v_head.initialized.fill_(True)
+
+    def forward(
+        self, bio_feat: torch.Tensor, tech_feat: torch.Tensor, *, neutral: bool = False
+    ) -> torch.Tensor:
+        if neutral:
+            return bio_feat.new_zeros((len(bio_feat), self.out_dim))
+        u = self.u_net(bio_feat)  # (N, R)
+        v = self.v_head(tech_feat, neutral=False).reshape(len(bio_feat), self.rank, self.out_dim)
+        return torch.einsum("nr,nrg->ng", u, v)
+
+
 # ---------------------------------------------------------------------------
 # Module 1: Gauge-Fixed Multi-Scale Spatial Field for Confounding Benchmark
 # ---------------------------------------------------------------------------
@@ -150,12 +200,14 @@ class SMFVIGF_Confounding(nn.Module):
         tech_dim: int = 8,
         tech_emb_dim: int = 16,
         allow_interaction: bool = True,
+        nonlinear_interaction_rank: int = 0,
     ) -> None:
         super().__init__()
         self.output_dim = int(output_dim)
         self.cardinalities = tuple(int(c) for c in categorical_cardinalities)
         self.continuous_dim = int(continuous_dim)
         self.allow_interaction = bool(allow_interaction)
+        self.nonlinear_interaction_rank = int(nonlinear_interaction_rank)
 
         # 1. Multi-scale biological spatial field (Coarse macro + Fine residual)
         self.coord_enc = MultiScaleFourierEncoder(2, coarse_freqs=(0.5, 1.0), fine_freqs=(2.0, 3.0))
@@ -214,6 +266,18 @@ class SMFVIGF_Confounding(nn.Module):
             self.inter_head = ZeroMeanGaugeHead(2 * raw_tech_in, output_dim, hidden_dim=32)
         else:
             self.inter_head = None
+
+        # Optional Theorem NL-5 Pointwise C2-NL separable biological x technical interaction head
+        if self.nonlinear_interaction_rank > 0:
+            self.sep_inter_head = SeparableNonlinearInteractionHead(
+                bio_in_dim=bio_dim + output_dim + 2,
+                tech_in_dim=raw_tech_in + tech_emb_dim + tech_dim,
+                out_dim=output_dim,
+                rank=self.nonlinear_interaction_rank,
+                hidden_dim=max(48, hidden_dim // 2),
+            )
+        else:
+            self.sep_inter_head = None
 
         # Heteroscedastic uncertainty head
         self.logvar_head = nn.Sequential(
@@ -283,11 +347,17 @@ class SMFVIGF_Confounding(nn.Module):
                 if (sample and self.training)
                 else tech_mu
             )
-            tech_eff = self.tech_head(torch.cat([raw_t, h_t, z_tech], dim=-1), neutral=False)
+            tech_in_full = torch.cat([raw_t, h_t, z_tech], dim=-1)
+            tech_eff = self.tech_head(tech_in_full, neutral=False)
             if self.inter_head is not None:
                 # Strictly bilinear (coords - 0.5) (x) raw_t -> exact 0 when raw_t = 0!
                 bi = ((coords - 0.5).unsqueeze(-1) * raw_t.unsqueeze(1)).reshape(len(coords), -1)
                 tech_eff = tech_eff + 0.5 * self.inter_head(bi, neutral=False)
+            if self.sep_inter_head is not None:
+                # Pointwise C2-NL separable nonlinear interaction (Theorem NL-5):
+                # E_c[u(z_bio, bio_mean, coords) * v_centered(c)] == 0 for every z_bio!
+                bio_feat = torch.cat([z_bio, bio_mean, coords - 0.5], dim=-1)
+                tech_eff = tech_eff + self.sep_inter_head(bio_feat, tech_in_full, neutral=False)
 
         mean = bio_mean + tech_eff
         logvar = self.logvar_head(torch.cat([z_bio, z_tech], dim=-1)).clamp(-8.0, 5.0)

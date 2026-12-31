@@ -73,6 +73,39 @@ def build_explorer():
     scib_df = pd.read_csv(RES_DIR / "phase4" / "real_multiomics" / "scib_multisection_pareto.csv")
     scib_tbl = scib_df.groupby("model", as_index=False)[["bio_score", "batch_score", "scib_total", "asw_bio", "ari", "nmi", "asw_batch", "ilisi", "pcr_batch"]].mean().sort_values("scib_total", ascending=False)
 
+    # Milestone 1 Forensic Hardening tables
+    m1_dir = RES_DIR / "m1"
+    m1_tr = pd.read_csv(m1_dir / "two_regime_confounding_all_runs.csv")
+    m1_tr_b = (
+        m1_tr[m1_tr["dgp_regime"] == "RegimeB_Nonlinear_Multiplicative"]
+        .groupby("model", as_index=False)[["obs_rmse", "bio_rmse", "bio_level_mse", "bio_centered_mse", "bio_gene_r", "delta_id_l2"]]
+        .mean()
+        .sort_values("bio_rmse")
+    )
+    m1_u12 = pd.read_csv(m1_dir / "untouched_12tissue_summary.csv")
+    m1_u12_tbl = m1_u12[m1_u12["cohort"] == "untouched_12_all"].drop(columns=["cohort", "n_sections"]).sort_values("rmse")
+    m1_prov_tbl = pd.read_csv(m1_dir / "baseline_provenance_table.csv")[
+        ["baseline_id", "provenance_tier", "official_package", "official_pkg_installed", "source_file", "source_sha256_12"]
+    ]
+    m1_osteo = (
+        pd.read_csv(m1_dir / "scib_same_tissue_gse293065_replicates.csv")
+        .groupby("model", as_index=False)[["bio_score", "batch_score", "bio_retention", "ilisi", "pcr_batch", "ari", "nmi", "guardrail_pass", "scib_total"]]
+        .mean()
+        .sort_values("scib_total", ascending=False)
+    )
+    m1_dbit = (
+        pd.read_csv(m1_dir / "scib_same_tissue_dbit_replicates.csv")
+        .groupby("model", as_index=False)[["bio_score", "batch_score", "bio_retention", "ilisi", "pcr_batch", "ari", "nmi", "guardrail_pass", "scib_total"]]
+        .mean()
+        .sort_values("scib_total", ascending=False)
+    )
+    m1_cross = (
+        pd.read_csv(m1_dir / "scib_cross_organ_guardrail.csv")
+        .groupby("model", as_index=False)[["bio_score", "batch_score", "bio_retention", "ilisi", "organ_knn_purity", "organ_marker_r2", "organ_marker_r2_retention", "ari", "guardrail_pass"]]
+        .mean()
+        .sort_values("organ_marker_r2_retention", ascending=False)
+    )
+
     bio_tbl = pd.read_csv(RES_DIR / "phase4" / "real_multiomics" / "biological_anatomical_markers.csv")
     lean_code = html.escape((PROJ_ROOT / "formal" / "GaugeIdentifiability.lean").read_text())
 
@@ -84,6 +117,7 @@ def build_explorer():
         ("fig3", "fig3_feature_topology_trajectory.svg"),
         ("fig4", "fig4_patient_scaling_inversion.svg"),
         ("fig5", "fig5_real_multiomics_benchmarks.svg"),
+        ("fig6", "fig6_m1_forensic_hardening.svg"),
     ):
         figs[k] = img_to_data_uri(FIG_DIR / fname)
 
@@ -93,8 +127,11 @@ def build_explorer():
     did_red = 100.0 * (1.0 - gf_did / max(nz_did, 1e-8))
     gf_pat_c = p4_me_pat[(p4_me_pat["protocol"] == "contiguous") & (p4_me_pat["model"] == "SMFVI_GF_Expanded_MultiPlat_48")]["rmse"].mean()
     gf_pat_r = p4_me_pat[(p4_me_pat["protocol"] == "tile_holdout") & (p4_me_pat["model"] == "SMFVI_GF_Expanded_MultiPlat_48")]["gene_pearson_macro"].mean()
-    gf_14_r = df14[df14["model"] == "SMFVI_GF"]["gene_r"].mean()
-    or_14_r = df14[df14["model"] == "Original_SMFVI"]["gene_r"].mean()
+    gf_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "SMFVI_GF"]["gene_r"].values[0]
+    or_u12_r = m1_u12_tbl[m1_u12_tbl["model"] == "Original_SMFVI"]["gene_r"].values[0]
+    rb_gf_bio = m1_tr_b[m1_tr_b["model"] == "SMFVI_GF_Full"]["bio_rmse"].values[0]
+    rb_ri_bio = m1_tr_b[m1_tr_b["model"] == "Ridge_Spatial_Nuisance"]["bio_rmse"].values[0]
+    rb_lift = 100.0 * (1.0 - rb_gf_bio / max(rb_ri_bio, 1e-8))
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -147,11 +184,11 @@ def build_explorer():
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="val">-{did_red:.1f}%</div><div class="lbl">Identifiability Gap &Delta;<sub>ID</sub> Shrinkage vs Nuisance SMFVI</div></div>
-  <div class="kpi"><div class="val">{gf_pat_c:.3f}</div><div class="lbl">18-Patient Expanded RMSE (vs 0.770 Naive / 0.461 Curated Orig.)</div></div>
-  <div class="kpi"><div class="val">+{gf_pat_r:.3f}</div><div class="lbl">Osteosarcoma Tile Within-Gene r (vs 0.004 Orig. SMFVI)</div></div>
-  <div class="kpi"><div class="val">+{gf_14_r:.3f}</div><div class="lbl">14-Section Real Multi-Omics Gene r (vs +{or_14_r:.3f} Orig. SMFVI)</div></div>
-  <div class="kpi"><div class="val">0 sorry</div><div class="lbl">Lean 4.15 Machine-Checked Continuous Gauge Theorems</div></div>
+  <div class="kpi"><div class="val">-{did_red:.1f}%</div><div class="lbl">Identifiability Gap &Delta;<sub>ID</sub> Shrinkage (18 Lean 4.15 Theorems)</div></div>
+  <div class="kpi"><div class="val">-{rb_lift:.1f}%</div><div class="lbl">Regime B Nonlinear Bio RMSE vs. Linear Ridge ({rb_gf_bio:.3f} vs {rb_ri_bio:.3f})</div></div>
+  <div class="kpi"><div class="val">{gf_pat_c:.3f}</div><div class="lbl">18-Patient Expanded RMSE (Eliminates +0.309 Drift; 0 Degradation)</div></div>
+  <div class="kpi"><div class="val">+{gf_u12_r:.3f}</div><div class="lbl">Untouched 12-Tissue Gene r (vs +{or_u12_r:.3f} Orig*; #1 on All 4 Metrics)</div></div>
+  <div class="kpi"><div class="val">0 sorry</div><div class="lbl">Lean 4.15 Linear + Nonlinear Counterfactual Gauge Proofs</div></div>
 </div>
 
 <nav>
@@ -159,7 +196,8 @@ def build_explorer():
   <button onclick="showTab('tab2', this)">Fig 2 · Gauge Identifiability</button>
   <button onclick="showTab('tab3', this)">Fig 3 · Feature Topology T(&sigma;,&delta;)</button>
   <button onclick="showTab('tab4', this)">Fig 4 · 18-Patient Scaling</button>
-  <button onclick="showTab('tab5', this)">Fig 5 · 14 Real Tissues &amp; scIB</button>
+  <button onclick="showTab('tab5', this)">Fig 5 · Real Tissues &amp; scIB</button>
+  <button onclick="showTab('tab7', this)">Fig 6 · M1 Forensic Hardening</button>
   <button onclick="showTab('tab6', this)">Lean 4 Proofs &amp; Phase 0 Audit</button>
 </nav>
 
@@ -218,9 +256,28 @@ def build_explorer():
     </div>
   </section>
 
+  <section id="tab7" class="tab">
+    <div class="card">
+      <h2>Figure 6 · Milestone 1 Forensic Hardening (Two-Regime Confounding, Untouched-12, Provenance &amp; Decomposed scIB Guardrail)</h2>
+      <div class="fig-box"><img src="{figs['fig6']}" alt="Figure 6"/></div>
+      <h3>Task 2 · Regime B Nonlinear &amp; Multiplicative Confounding (45 Paired Runs/Model, Zero Test Leakage)</h3>
+      {df_to_html_table(m1_tr_b, 'tbl_m1_regb')}
+      <h3>Task 3 · Strictly Untouched 12-Tissue Confirmatory Cohort (Excl. Tonsil &amp; Spleen Dev Tissues)</h3>
+      {df_to_html_table(m1_u12_tbl, 'tbl_m1_u12')}
+      <h3>Task 4 · Programmatic Baseline Provenance Audit (AST + Runtime Package Inspection)</h3>
+      {df_to_html_table(m1_prov_tbl, 'tbl_m1_prov')}
+      <h3>Task 5A · Same-Tissue Osteosarcoma 14-Replicate Decomposed scIB (Condition C1 Satisfied)</h3>
+      {df_to_html_table(m1_osteo, 'tbl_m1_osteo')}
+      <h3>Task 5B · Same-Tissue DBiT-seq E10 Embryo 4-Replicate Decomposed scIB (Condition C1 Satisfied)</h3>
+      {df_to_html_table(m1_dbit, 'tbl_m1_dbit')}
+      <h3>Task 5C · Cross-Organ 4-Human-Organ Over-Correction Guardrail (Condition C1 Violated)</h3>
+      {df_to_html_table(m1_cross, 'tbl_m1_cross')}
+    </div>
+  </section>
+
   <section id="tab6" class="tab">
     <div class="card">
-      <h2>Formal Lean 4.15 Machine-Checked Proofs <span class="badge">0 Errors · 0 Warnings · 0 Sorry</span></h2>
+      <h2>Formal Lean 4.15 Machine-Checked Proofs (18 Theorems: Affine + Nonlinear Counterfactual Gauge Theory) <span class="badge">0 Errors · 0 Warnings · 0 Sorry</span></h2>
       <pre>{lean_code}</pre>
     </div>
     <div class="card">
