@@ -35,12 +35,14 @@ def evidence():
     sources += [ROOT / "src/smfvi_ft/m2" / (s+".py") for s in
                 ("cache", "embedding", "native", "neighbors", "protocol", "variational")]
     sources += [ROOT / "scripts" / f"m6_{s}" for s in
-                ("prepare.py", "field.py", "official.py", "official.sh", "domains.py", "freeze.py", "cox.R")]
+                ("prepare.py", "field.py", "official.py", "official.sh", "domains.py",
+                 "freeze.py", "cox.R", "confirm.py")]
     sources += [ROOT / "src/smfvi_ft/m6" / (s+".py") for s in
                 ("__init__", "common", "lock", "field", "spatial_data", "smfvi_fast_ops", "spatial_eval", "states", "discovery",
-                 "survival", "validation", "scoring")]
+                 "survival", "validation", "scoring", "sensitivity")]
     sources += [RESULT / f for f in ("engine.json", "runtime_recheck.json", "state_support.csv", "workspace_qc.csv",
                                      "pilot_diagnostics.csv", "discovery_provenance.json", "sections.csv",
+                                     "graph_sensitivity.csv", "graph_sections.csv", "retired_graph_weights.json",
                                      "gene_panels.json", "input_manifest.csv", "fit_receipts.json",
                                      "centers.csv", "marker_stability.csv", "discovery_folds.json",
                                      "spatial_atlas.npz", "site_randomizations.npz", "site_tests.csv",

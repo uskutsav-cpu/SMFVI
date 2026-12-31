@@ -22,7 +22,9 @@ if __name__ == "__main__":
     else:
         from smfvi_ft.m6.discovery import assemble
         from smfvi_ft.m6 import replay
+        from smfvi_ft.m6.sensitivity import compare_graphs
         weights = assemble()
+        compare_graphs()
         candidate = envelope(weights)
         verify_document(candidate)
         print("Verified full cached fits", replay.receipts(caches=True), flush=True)
