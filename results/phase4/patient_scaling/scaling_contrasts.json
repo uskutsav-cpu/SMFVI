@@ -1,0 +1,236 @@
+[
+  {
+    "protocol": "contiguous",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - SMFVI_GF_Curated_SinglePlat",
+    "n_patients": 18,
+    "delta_rmse_mean": 0.0005061558734121008,
+    "delta_rmse_boot95": [
+      -5.8402247952034495e-06,
+      0.001051795287096298
+    ],
+    "delta_r_mean": -0.002013623332341998,
+    "delta_r_boot95": [
+      -0.003794587352954801,
+      -0.00032090016288387056
+    ],
+    "seed_rmse_t": {
+      "n": 5,
+      "mean": 0.0005061558734121175,
+      "sd": 0.00040291122985650833,
+      "ci95_low": 5.875504827289476e-06,
+      "ci95_high": 0.0010064362419969454,
+      "t_stat": 2.809052854057577,
+      "p_value": 0.04836353203496424
+    },
+    "seed_r_t": {
+      "n": 5,
+      "mean": -0.0020136233323420002,
+      "sd": 0.0009064355293835234,
+      "ci95_low": -0.003139111695870291,
+      "ci95_high": -0.0008881349688137092,
+      "t_stat": -4.967367789806993,
+      "p_value": 0.007665820065955176
+    }
+  },
+  {
+    "protocol": "contiguous",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Ablation_Expanded_NoGaugeAnchor",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.06787897682405264,
+    "delta_rmse_boot95": [
+      -0.09055458061518193,
+      -0.047179799119075876
+    ],
+    "delta_r_mean": -0.0005575992577435758,
+    "delta_r_boot95": [
+      -0.005256294956492455,
+      0.003593599693337016
+    ],
+    "seed_rmse_t": {
+      "n": 5,
+      "mean": -0.06787897682405263,
+      "sd": 0.0042011867275729125,
+      "ci95_low": -0.07309543913341139,
+      "ci95_high": -0.06266251451469386,
+      "t_stat": -36.128364736932596,
+      "p_value": 3.503830622753057e-06
+    },
+    "seed_r_t": {
+      "n": 5,
+      "mean": -0.000557599257743574,
+      "sd": 0.0032402661064177994,
+      "ci95_low": -0.004580921026682442,
+      "ci95_high": 0.003465722511195294,
+      "t_stat": -0.38479242246448125,
+      "p_value": 0.7199751238850576
+    }
+  },
+  {
+    "protocol": "contiguous",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Gene_Mean",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.004088679086846956,
+    "delta_rmse_boot95": [
+      -0.007116501442916191,
+      -0.0015278562265395885
+    ],
+    "delta_r_mean": NaN,
+    "delta_r_boot95": [
+      NaN,
+      NaN
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  },
+  {
+    "protocol": "contiguous",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Spatial_IDW8",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.015451924184843726,
+    "delta_rmse_boot95": [
+      -0.01837860928707119,
+      -0.01260101782851137
+    ],
+    "delta_r_mean": 0.00884638343205499,
+    "delta_r_boot95": [
+      0.005659950377238809,
+      0.012094760789949173
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  },
+  {
+    "protocol": "contiguous",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Spatial_Ridge",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.4827123573913612,
+    "delta_rmse_boot95": [
+      -1.0007487953103178,
+      -0.175489873131698
+    ],
+    "delta_r_mean": 0.02098519679814714,
+    "delta_r_boot95": [
+      0.00972883071780743,
+      0.0326813068586125
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  },
+  {
+    "protocol": "tile_holdout",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - SMFVI_GF_Curated_SinglePlat",
+    "n_patients": 18,
+    "delta_rmse_mean": 0.0002476307526608567,
+    "delta_rmse_boot95": [
+      -0.00012959848101207577,
+      0.0007084485856550142
+    ],
+    "delta_r_mean": -0.0024622830252832998,
+    "delta_r_boot95": [
+      -0.004066264205360411,
+      -0.0002037928405341717
+    ],
+    "seed_rmse_t": {
+      "n": 5,
+      "mean": 0.00024763075266086564,
+      "sd": 0.000356007939105587,
+      "ci95_low": -0.00019441148840125967,
+      "ci95_high": 0.0006896729937229909,
+      "t_stat": 1.5553563149750633,
+      "p_value": 0.19483907018319213
+    },
+    "seed_r_t": {
+      "n": 5,
+      "mean": -0.0024622830252832824,
+      "sd": 0.0006921228414125129,
+      "ci95_low": -0.003321667039799693,
+      "ci95_high": -0.0016028990107668718,
+      "t_stat": -7.954992806104655,
+      "p_value": 0.0013526041936073874
+    }
+  },
+  {
+    "protocol": "tile_holdout",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Ablation_Expanded_NoGaugeAnchor",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.07202193775052117,
+    "delta_rmse_boot95": [
+      -0.0889894763249409,
+      -0.05704736916451593
+    ],
+    "delta_r_mean": -0.0030533370349427554,
+    "delta_r_boot95": [
+      -0.008844684918421164,
+      0.002426764006966955
+    ],
+    "seed_rmse_t": {
+      "n": 5,
+      "mean": -0.07202193775052115,
+      "sd": 0.005166491582908673,
+      "ci95_low": -0.07843698434604163,
+      "ci95_high": -0.06560689115500068,
+      "t_stat": -31.17123992114522,
+      "p_value": 6.3119131759048486e-06
+    },
+    "seed_r_t": {
+      "n": 5,
+      "mean": -0.003053337034942749,
+      "sd": 0.0033479082125140993,
+      "ci95_low": -0.0072103141317122225,
+      "ci95_high": 0.0011036400618267246,
+      "t_stat": -2.039323880753163,
+      "p_value": 0.11102892466088887
+    }
+  },
+  {
+    "protocol": "tile_holdout",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Gene_Mean",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.006755520428710013,
+    "delta_rmse_boot95": [
+      -0.01004650171134684,
+      -0.003985222481791683
+    ],
+    "delta_r_mean": NaN,
+    "delta_r_boot95": [
+      NaN,
+      NaN
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  },
+  {
+    "protocol": "tile_holdout",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Spatial_IDW8",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.010315104975176664,
+    "delta_rmse_boot95": [
+      -0.012916272768773399,
+      -0.007424256292465838
+    ],
+    "delta_r_mean": 0.016530620633894648,
+    "delta_r_boot95": [
+      0.0124075715557883,
+      0.020552063373554752
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  },
+  {
+    "protocol": "tile_holdout",
+    "contrast": "SMFVI_GF_Expanded_MultiPlat - Support_Spatial_Ridge",
+    "n_patients": 18,
+    "delta_rmse_mean": -0.0029829271561629045,
+    "delta_rmse_boot95": [
+      -0.015720705277094058,
+      0.004777744542643509
+    ],
+    "delta_r_mean": 0.0051276271645492935,
+    "delta_r_boot95": [
+      0.0004686649963408469,
+      0.010477314412679012
+    ],
+    "seed_rmse_t": {},
+    "seed_r_t": {}
+  }
+]

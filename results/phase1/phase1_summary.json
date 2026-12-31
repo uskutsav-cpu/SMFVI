@@ -1,0 +1,66 @@
+{
+  "n_models_audited": 39,
+  "eps_budget": 0.015,
+  "spearman_delta_id_vs_bio_rmse": {
+    "rho": 0.5242914979757085,
+    "p": 0.000612618625827617
+  },
+  "spearman_delta_id_vs_bio_degradation_smfvi": {
+    "rho": 0.6479438677083231,
+    "p": 4.567081218086634e-05
+  },
+  "spearman_delta_id_vs_orbit_span": {
+    "rho": 0.667004048582996,
+    "p": 3.537958227993152e-06
+  },
+  "by_regime_mean": [
+    {
+      "family": "External",
+      "regime": "independent",
+      "obs_rmse_test": 0.9131509810686111,
+      "bio_rmse_test": 0.9205182790756226,
+      "delta_id_l2": 0.7731199860572815,
+      "orbit_bio_span": 0.09184662997722626
+    },
+    {
+      "family": "External",
+      "regime": "partial",
+      "obs_rmse_test": 0.8620400130748749,
+      "bio_rmse_test": 0.99742791056633,
+      "delta_id_l2": 0.6957609206438065,
+      "orbit_bio_span": 0.09784466028213501
+    },
+    {
+      "family": "External",
+      "regime": "strong",
+      "obs_rmse_test": 0.9399532973766327,
+      "bio_rmse_test": 1.0251509845256805,
+      "delta_id_l2": 0.9483649730682373,
+      "orbit_bio_span": 0.09249883890151978
+    },
+    {
+      "family": "SMFVI",
+      "regime": "independent",
+      "obs_rmse_test": 0.5650739615613763,
+      "bio_rmse_test": 0.5913826389746233,
+      "delta_id_l2": 0.40536083111708815,
+      "orbit_bio_span": 0.04920613765716553
+    },
+    {
+      "family": "SMFVI",
+      "regime": "partial",
+      "obs_rmse_test": 0.5718589425086975,
+      "bio_rmse_test": 0.6091631705110724,
+      "delta_id_l2": 0.3738115517930551,
+      "orbit_bio_span": 0.06285003098574551
+    },
+    {
+      "family": "SMFVI",
+      "regime": "strong",
+      "obs_rmse_test": 0.6544207524169575,
+      "bio_rmse_test": 0.7068412574854764,
+      "delta_id_l2": 0.4105105884373188,
+      "orbit_bio_span": 0.10743239792910489
+    }
+  ]
+}

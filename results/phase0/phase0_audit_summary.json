@@ -1,0 +1,41 @@
+{
+  "reproduction_check": {
+    "patient_macro_rmse": 0.46079881367535286,
+    "official_rmse": 0.461031,
+    "flattened_pearson": 0.5043064691934772,
+    "official_flattened_pearson": 0.503939,
+    "gene_pearson_macro": 0.0037598955749248643,
+    "official_gene_pearson_macro": 0.004361,
+    "moran_abs_error": 0.752138900277952,
+    "official_moran_abs_error": 0.760245
+  },
+  "three_way_mse_mean": {
+    "seed": 202.0,
+    "mse_global_gene_bias": 0.0567225209379428,
+    "mse_section_mean_shift": 0.05957331469163055,
+    "mse_within_section_spatial": 0.12243550197037516,
+    "mse_total_common_genes": 0.23873133759994847,
+    "share_global_bias": 0.23685251815635522,
+    "share_section_shift": 0.24952381295889658,
+    "share_within_spatial": 0.5136236688847481
+  },
+  "coord_extrapolation_mean": {
+    "support_norm_eval_x_min": 1.2075928449630737,
+    "support_norm_eval_x_max": 1.5093145370483398,
+    "whole_norm_eval_x_min": 0.8057847881317138,
+    "whole_norm_eval_x_max": 1.0
+  },
+  "spatial_variance_attribution": {
+    "mean_var_truth": 0.11253011714137158,
+    "mean_var_pred_frozen": 6.063971189986078e-06,
+    "var_ratio_frozen": 5.388754001178112e-05,
+    "mean_var_pred_coords_only": 4.814686803000078e-09,
+    "mean_var_pred_nuisance_only": 6.046522904191617e-06
+  },
+  "top4_heatmap_genes_GSM8875083": [
+    "S100A1",
+    "PTGDS",
+    "CCN2",
+    "FGFBP2"
+  ]
+}
