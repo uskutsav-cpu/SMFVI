@@ -64,6 +64,10 @@ def main():
     parser.add_argument("--atlas", type=Path)
     parser.add_argument("--cache", type=Path, default=ROOT / "archives/m5")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--verify", action="store_true",
+                        help="Rebuild designs and check frozen operator hashes when resuming")
+    parser.add_argument("--refresh", action="store_true",
+                        help="Verify previous designs and recompute stale fits")
     args = parser.parse_args()
     if set(args.study) & {"cross", "official", "whole"} and not args.atlas:
         parser.error("Cross-platform runs require --atlas pointing to full_smfvi_81")
@@ -75,7 +79,8 @@ def main():
             mosaic = args.cache / "spamosaic" if study == "official" else None
             for case in cases(study, args.atlas, args.slides):
                 start = time.monotonic()
-                for key in run_case(case, args.cache, mosaic=mosaic, force=args.force):
+                for key in run_case(case, args.cache, mosaic=mosaic, force=args.force,
+                                    verify=args.verify, refresh=args.refresh):
                     print(study, key, round(time.monotonic() - start, 2), flush=True)
                     start = time.monotonic()
                 del case

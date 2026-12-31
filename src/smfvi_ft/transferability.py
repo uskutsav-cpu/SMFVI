@@ -152,21 +152,28 @@ class TransferOperator:
             raise ValueError("Expected one label vector per source row")
         return _matrix(y.reshape(len(y), -1), "observed"), y.ndim == 1
 
-    def minimum_source_noise(self, observed, *, radius: float):
-        """Smallest possible ||Aw-y|| for ||w|| ≤ radius, independently per gene.
+    def minimum_source_noise(self, observed, *, radius: float, joint: bool = False):
+        """Smallest possible ||Aw-y|| for ||w|| ≤ radius.
 
-        This pre-fit falsification check uses A labels only. Use the full
-        numerical rank of the model, independent of the decoder's cutoff.
-        A feasible source budget says nothing about target-side drift.
+        By default each observed column has an independent radius. With
+        joint=True use one Frobenius radius and residual for the whole array.
+        This pre-fit falsification check uses the observation only. It
+        considers the full numerical rank, independent of the decoder's
+        cutoff. A feasible budget says nothing about target-side drift.
         """
         _nonnegative(radius=radius)
         y, vector = self._observed(observed)
         u = self.left[:, :self.rank]
         s = self.singular[:self.rank, None]
         if radius == 0 or self.rank == 0:
-            noise = np.linalg.norm(y, axis=0)
+            return float(np.linalg.norm(y)) if vector or joint else np.linalg.norm(y, axis=0)
         else:
             z = u.T @ y
+            if joint:
+                # The multiplier is shared by all columns. Row norms in the
+                # singular basis retain both squared Frobenius norms exactly.
+                outside_span = np.linalg.norm(y - u @ z)
+                z = np.linalg.norm(z, axis=1, keepdims=True)
             coef = z / s
             active = np.linalg.norm(coef, axis=0) > radius
             if active.any():
@@ -181,6 +188,8 @@ class TransferOperator:
                     lo = np.where(outside, mid, lo)
                     hi = np.where(outside, hi, mid)
                 coef[:, active] = numer / (s * s + hi)
+            if joint:
+                return float(np.hypot(outside_span, np.linalg.norm(z - s * coef)))
             noise = np.linalg.norm(y - u @ (s * coef), axis=0)
         return float(noise[0]) if vector else noise
 

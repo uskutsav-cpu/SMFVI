@@ -147,6 +147,47 @@ theorem multiband_iff {Band : Type} (a : State → Obs) (t : Band → State → 
     funext i
     exact h i x y e
 
+/-- A single-site perturbation on a fixed background. -/
+def pulse {Site V : Type} [DecidableEq Site] (site : Site) (base value : V) : Site → V :=
+  fun j => if j = site then value else base
+
+/-- In a model with independently variable latent vectors at each site, a
+    fixed spatial band has the same obstruction as the one-site gene map
+    if that filter detects a pulse at some site. For a linear filter applied
+    to each gene, any nonzero column suffices. A smoothness constraint
+    coupling the latent states would change the model class. -/
+theorem spatial_band_iff {Site Band : Type} [DecidableEq Site]
+    (site : Site) (background : State)
+    (o : State → Obs) (t : State → Target) (filter : (Site → Target) → Band)
+    (detect : ∀ a b, filter (pulse site (t background) a) =
+      filter (pulse site (t background) b) → a = b) :
+    Identifiable (fun x : Site → State => fun i => o (x i))
+      (fun x => filter (fun i => t (x i))) ↔ Identifiable o t := by
+  have applyPulse : ∀ x, (fun i => t (pulse site background x i)) =
+      pulse site (t background) (t x) := by
+    intro x
+    funext i
+    unfold pulse
+    split <;> rfl
+  constructor
+  · intro whole x y h
+    have e : (fun i => o (pulse site background x i)) =
+        (fun i => o (pulse site background y i)) := by
+      funext i
+      unfold pulse
+      split
+      · exact h
+      · rfl
+    have result := whole (pulse site background x) (pulse site background y) e
+    change filter (fun i => t (pulse site background x i)) =
+      filter (fun i => t (pulse site background y i)) at result
+    rw [applyPulse, applyPulse] at result
+    exact detect _ _ result
+  · intro point x y h
+    apply congrArg filter
+    funext i
+    exact point (x i) (y i) (congrFun h i)
+
 /-- No predictor can be exact in both indistinguishable worlds. -/
 theorem blind_direction_no_decoder (observe : State → Obs) (target : State → Target)
     (x y : State) (he : observe x = observe y) (hne : target x ≠ target y)
@@ -411,6 +452,7 @@ end SMFVI.Resolution
 #print axioms SMFVI.Resolution.kernel_criterion
 #print axioms SMFVI.Resolution.inner_inverse_residual_iff
 #print axioms SMFVI.Resolution.multiband_iff
+#print axioms SMFVI.Resolution.spatial_band_iff
 #print axioms SMFVI.Resolution.blind_direction_no_decoder
 #print axioms SMFVI.Resolution.two_world_lower_bound
 #print axioms SMFVI.Resolution.transfer_stability

@@ -25,7 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smfvi_ft.m5.benchmark import _store, experiment, load
+from smfvi_ft.m5.benchmark import _store, experiment, load, verify_design
 from smfvi_ft.m5.cohorts import Case
 from smfvi_ft.m5.phase import SEEDS
 from smfvi_ft.m5.physical import CONDITIONS, DEPTHS, PITCHES, WIDTHS, simulate
@@ -36,6 +36,10 @@ def main():
     parser.add_argument("--cache", type=Path, default=ROOT / "archives/m5/physical")
     parser.add_argument("--out", type=Path, default=ROOT / "results/m5")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--verify", action="store_true",
+                        help="Rebuild permitted designs on cached experiments")
+    parser.add_argument("--refresh", action="store_true",
+                        help="Verify previous designs and recompute stale fits")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -45,11 +49,19 @@ def main():
         case = Case("physical", "disk55", "square", condition, study.a, study.b, 100., pitch, ())
         for width in WIDTHS:
             path = args.cache / f"{seed}_{pitch}_{depth}_{condition}_{width}.json.gz"
-            if args.force or not path.exists():
+            run = None if args.force or not path.exists() else load(path)
+            if run is not None and (args.verify or args.refresh):
+                try:
+                    verify_design(case, study.plan(width), run)
+                except ValueError:
+                    if not args.refresh:
+                        raise
+                    print("Refreshing", path.name, flush=True)
+                    run = None
+            if run is None:
                 run = experiment(case, study.plan(width), seed,
                                  replay=seed == SEEDS[0] and width == WIDTHS[-1])
                 _store(run, path)
-            run = load(path)
             oracle = study.oracle(width)
             if oracle.identifiable != (condition == "shared" and width >= 8):
                 raise AssertionError("Unexpected log-rate rank")

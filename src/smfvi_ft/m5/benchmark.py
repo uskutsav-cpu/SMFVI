@@ -90,7 +90,22 @@ def experiment(case, panel, seed, *, mosaic=None, replay=False, epochs=EPOCHS):
     return record
 
 
-def run_case(case, cache, *, mosaic=None, force=False):
+def verify_design(case, panel, record, *, mosaic=None):
+    """Replay the entire permitted input path without opening the B labels."""
+    x = _release(case, panel, case.b)
+    if x.fingerprint() != record["allowed_sha256"]:
+        raise ValueError("Allowed measurements or panel changed")
+    design = inspect_design(x)
+    if design.fingerprint() != record["design_sha256"] or design.audit != record["preflight"]:
+        raise ValueError("Preprocessing, graph or certificate changed")
+    if mosaic is not None:
+        pred, official = checked_prediction(cache_path(mosaic, case.slide, record["seed"]),
+                                            missing_view(x, design), record["seed"])
+        if digest(pred) != record["predictions"][MOSAIC] or official != record["official"]:
+            raise ValueError("External masked-input fit changed")
+
+
+def run_case(case, cache, *, mosaic=None, force=False, verify=False, refresh=False):
     """A checkpoint is atomic. Interrupted runs can resume at the next full fit."""
     out = cache / ("official" if mosaic else case.study)
     out.mkdir(parents=True, exist_ok=True)
@@ -104,10 +119,18 @@ def run_case(case, cache, *, mosaic=None, force=False):
             dest = out / (name + ".json.gz")
             if dest.exists() and not force:
                 cached = load(dest)
-                if (cached["allowed_sha256"] != _release(case, panel, case.b).fingerprint()
-                        or (mosaic is None and cached["epochs"] != EPOCHS)):
-                    raise ValueError(f"Input changed for {name}. Re-run with --force.")
-                continue
+                try:
+                    if verify or refresh:
+                        verify_design(case, panel, cached, mosaic=mosaic)
+                    elif cached["allowed_sha256"] != _release(case, panel, case.b).fingerprint():
+                        raise ValueError("Changed input")
+                    if mosaic is None and cached["epochs"] != EPOCHS:
+                        raise ValueError("Changed epochs")
+                except ValueError as e:
+                    if not refresh:
+                        raise ValueError(f"Stale checkpoint for {name}. Re-run with --refresh.") from e
+                else:
+                    continue
             replay = (mosaic is None and case.study != "whole" and width == len(full.overlap)
                       and (seed == SEEDS[0] or case.study == "coarsen"))
             record = experiment(case, panel, seed, mosaic=mosaic, replay=replay)

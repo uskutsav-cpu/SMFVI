@@ -2,6 +2,16 @@
 from __future__ import annotations
 
 import os
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+    os.environ[_v] = "1"
+
+import torch
+torch.set_num_threads(1)
+if torch.get_num_interop_threads() != 1:
+    torch.set_num_interop_threads(1)
+
+
 import re
 import shutil
 import subprocess
@@ -10,7 +20,6 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-import torch
 from scipy import sparse
 
 from smfvi_ft.m5.cohorts import membership, occupied_grid, regions
@@ -49,7 +58,7 @@ def test_lean415_resolution_proofs_and_axiom_audit():
             "identifiability_resolution_phase_transition", "two_world_lower_bound",
             "transfer_stability", "sharp_critical_overlap", "redundant_overlap_fails",
             "postprocessing_preserves_ambiguity", "nested_threshold_exists",
-            "critical_budget_monotone", "linear_operator_error_budget"} <= set(thms)
+            "critical_budget_monotone", "linear_operator_error_budget", "spatial_band_iff"} <= set(thms)
     for group in re.findall(r"depends on axioms: \[([^\]]*)\]", run.stdout):
         assert set(group.replace("\n", "").replace(" ", "").split(",")) <= {
             "Classical.choice", "propext", "Quot.sound"}
@@ -318,3 +327,69 @@ def test_gene_chunked_whole_slide_score_agrees_with_single_pass():
     sliced, dense = run(2), run(None)
     for metric in dense:
         np.testing.assert_allclose(sliced[metric], dense[metric], atol=1e-12)
+
+
+def test_joint_budget_matches_vectorized_block_problem():
+    rng = np.random.default_rng(440)
+    for shape in ((7, 3), (4, 8)):
+        a = rng.normal(size=shape)
+        y = rng.normal(size=(len(a), 5))
+        op = TransferOperator.from_design(a)
+        stacked = TransferOperator.from_design(np.kron(np.eye(5), a))
+        for radius in (0., .2, 3., 1000.):
+            expected = stacked.minimum_source_noise(y.T.ravel(), radius=radius)
+            assert op.minimum_source_noise(y, radius=radius, joint=True) == pytest.approx(
+                expected, abs=1e-11)
+
+
+def test_program_certificate_and_training_free_prediction():
+    from smfvi_ft.m5.programs import Dictionary, frontier, infer
+
+    rng = np.random.default_rng(700)
+    p = Panel(tuple(f"x{i}" for i in range(32)), tuple(f"y{i}" for i in range(16)))
+    w, _ = np.linalg.qr(rng.normal(size=(48, 8)))
+    lib = Dictionary(p, w)
+    grid = list(frontier(lib, 8))
+    assert [row["identifiable"] for row in grid] == [False] * 7 + [True] * 25
+    x = rng.normal(size=(40, 8))
+    a, t = lib.operators(8, 8)
+    np.testing.assert_allclose((t @ a.solve(w[:8] @ x.T / np.sqrt(8))).T * 4,
+                               x @ w[-16:].T, atol=1e-12)
+    data = rng.poisson(3., size=(80, 32))
+    pred, check = infer(lib, data, 8)
+    assert check["identifiable"] and not check["feasible"]
+    assert pred.shape == (80, 16)
+    # Even a wide panel can be blind to a requested program.
+    v = w.copy()
+    v[:32, -1] = 0.
+    assert not any(row["identifiable"] for row in frontier(Dictionary(p, v), 8))
+
+
+def test_count_panel_preflight_rejects_extra_B_fields_before_read(tmp_path):
+    from smfvi_ft.m5.certificate import from_archive, panel_certificate
+
+    a, b, panel = fixture()
+    x = publish(a, b, panel, 100., 12.)
+    arrays = dict(a_x=x.a_x, a_xy=x.a_xy, a_pitch=x.a_pitch,
+                  b_x=x.b_x, b_xy=x.b_xy, b_pitch=x.b_pitch,
+                  overlap=panel.overlap, hidden=panel.hidden)
+    bare = panel_certificate(**arrays, **LIMITS)
+    assert bare["source_check"] is None
+    path = tmp_path / "observed.npz"
+    np.savez(path, **arrays, a_y=x.a_y)
+    result = from_archive(path, **LIMITS)
+    assert result["design_sha256"] == bare["design_sha256"] == inspect_design(x).fingerprint()
+    assert set(result["source_check"]) == set(panel.hidden)
+    assert result["error_bound"] == pytest.approx(
+        result["defect"] + .05 * result["noise_gain"] + .02)
+    allowed = panel_certificate(**arrays, a_y=x.a_y, **dict(LIMITS, noise=2., tolerance=100.))
+    assert all(v["operator_and_source"] for v in allowed["source_check"].values())
+    assert panel_certificate(**arrays, a_y=x.a_y*11, **LIMITS)["noise_gain"] == result["noise_gain"]
+    for field in ("b_y", "b_total", "hvg", "b_cluster", "b_protein"):
+        # An object array would fail to load with allow_pickle=False. The
+        # allow-list must reject the key before trying to decode its payload.
+        np.savez(path, **arrays, **{field: np.array([None], dtype=object)})
+        with pytest.raises(ValueError, match="only the documented"):
+            from_archive(path, **LIMITS)
+    with pytest.raises(ValueError):
+        panel_certificate(**dict(arrays, b_x=np.c_[x.b_x, b.read(panel.hidden)]), **LIMITS)

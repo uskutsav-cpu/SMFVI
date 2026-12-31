@@ -62,6 +62,28 @@ assert not check.identifiable
 
 `TransferOperator.blind_direction` returns a numerical witness if one exists. `resolution_frontier` processes ordered requests and reports the worst per-band bound over every prefix. A failed band stays in every finer prefix.
 
+### Check a new panel without a training run
+
+The count-level interface builds the same sparse graphs and A-only projection used below. The demo runs on the included simulator without an atlas, trained model, or external baseline environment.
+
+```bash
+python scripts/m5_certificate.py --demo
+python scripts/m5_certificate.py --input visible.npz --radius 1 --noise 0.05 --drift 0 --tolerance 0.25 --out certificate.json
+```
+
+The input is a NumPy archive with one field per row of this table. Use raw counts and release just the overlap columns before calculating any statistics. The loader rejects other fields, including B labels or library sizes. Both count matrices must already follow the specified gene order. The caller is responsible for the physical calibration and column identities.
+
+| Key | Contents |
+|---|---|
+| `overlap`, `hidden` | Disjoint one-dimensional Unicode arrays of distinct gene names |
+| `a_x`, `b_x` | Source and target raw count arrays, one row per site and one column per overlap gene |
+| `a_xy`, `b_xy` | Corresponding physical coordinates with two columns in µm |
+| `a_pitch`, `b_pitch` | Positive scalars giving center spacing in µm |
+| `a_y` | Optional source counts in hidden-gene order |
+| `a_sections` | Optional numeric section ID per source row, for separately normalized graphs |
+
+`certified` and `fine_certified` are **conditional operator tests**. With `a_y` supplied, inspect `source_check` before using either. A gene with `feasible=false` contradicts the assumed source noise or coefficient radius. A gene with `operator_and_source=true` also needs a defensible target drift assumption for the whole-field bound. The demo defaults illustrate the calculation and do not establish these assumptions for a biological assay.
+
 ## 2. Synthetic studies
 
 ### Linear block experiment
@@ -98,7 +120,7 @@ The [pair list](src/smfvi_ft/m5/cohorts.py) has 15 fine assay outputs, nine dist
 3. Compute overlap-only log CP10K and within-section z-scores with a 0.1 standard deviation floor. The denominator is at least one. Zero-depth positions stay in the evaluation. Fit up to 32 PCA axes on A, divide by source component scales floored at 0.5, and project B using these same axes.
 4. Apply the M4a [symmetric sparse coupled graph](src/smfvi_ft/sparse_diffusion.py) separately per section. The Gaussian uses 12 neighbors, a spatial scale of 1.6 times pitch and a feature scale from median squared edge distance. Heat times are 1.25 and 4, with Chebyshev order 16. The sparse recurrence takes $O(p N k d)$ work for degree $p$, neighborhood $k$ and width $d$. Tree search, feature-space SVDs and neural training are separate costs.
 5. Compute the preflight on $A=[1,Z_A,H_A Z_A]/\sqrt{n_A}$ and $T=[1,Z_B,H_B Z_B]/\sqrt{n_B}$, where $H$ is the local heat filter. Also test the high-pass request on the coupled B graph. The 2.5% truncated SVD uses the illustrative unit-radius scenario $\epsilon=0.05$, $\eta=0$ and tolerance 0.25. The support diagnostic reports how often B's first eight scores have an A neighbor within the 95th percentile of A leave-one-out distances. This is a diagnostic, not proof of shared biological support.
-6. Train only on A labels. Freeze all predictions before opening B target columns in the scorer. The [canary](tests/test_m5_transferability.py) overwrites even structural zeros using nonfinite values and extreme counts before slicing, then repeats the release, PCA, sparse graphs, certificate, training and inference. It checks hashes of graph buffers, parameters and predictions as well as exact zero maximum difference. The external adapter has a separate byte-for-byte masked-payload test.
+6. Train only on A labels. Freeze all predictions before opening B target columns in the scorer. The [canary](tests/test_m5_transferability.py) overwrites even structural zeros using nonfinite values and extreme counts before slicing, then repeats the release, PCA, sparse graphs, certificate, training and inference. It checks hashes of graph buffers, parameters and predictions as well as exact zero maximum difference. The external adapter has a separate byte-for-byte masked-payload test and repeats all 15 official fits at seed 101 with poisoned inputs. The program check repeats all four ranks and all five widths at seed 101 on all 15 assays.
 
 The per-slide certificate concerns **the specified linear readout and explicitly supplied error budgets**. Zero drift and bounded source residuals cannot be established from B overlap alone. The certificate makes no accuracy guarantee for the neural field, for the official comparator or for a new biological target outside the class.
 
@@ -111,6 +133,14 @@ $$
 $$
 
 Use the entire numerical column space, including directions the regularized predictor discards. The unrestricted residual is the norm of the projection onto the orthogonal complement. If the least-squares solution lies outside the ball, the constrained coefficients in right-singular coordinates are $s_j (U^\top y)_j/(s_j^2+\lambda)$. The multiplier is found by bisection to put the solution on the radius. A residual above $\epsilon$ rules out the scenario for this gene, even if the operator passes. A smaller residual cannot establish the assumed target drift. This validation uses no B labels and never changes a panel, a predictor or an evaluation set. The whole-section check reuses the identical source panels from the regional run.
+
+### Independent program check on the real panels
+
+A second, exploratory model varies the *assumed* latent dimension on the same 75 assay–seed pairs. Order the A genes as 256 overlap names followed by 48 hidden names. Compute the leading $r\in\{8,16,32,64\}$ loading vectors $W$ from standardized log1p A counts for all 304 genes. Fix these vectors across widths. For each prefix use $A_m=W_{1:m}/\sqrt{m}$ and $T=W_{257:304}/\sqrt{48}$. This operator is determined before reading B counts. Each position has its own unrestricted vector of latent program activities. Missing directions persist through a fixed spatial filter with a nonzero column, by the Lean theorem `spatial_band_iff`. A spatial prior that constrains those activities would define a different class.
+
+Check every width from 1 through 256. Score the minimum-norm inverse at the five benchmark widths. It receives only the released B genes, standardized one gene at a time without a library denominator. Divide the transposed matrix by $\sqrt{m n_B}$ for the inverse, then multiply the predicted field by $\sqrt{48 n_B}$. This is a separate sensitivity analysis. We never select the best rank or tune the neural field with it.
+
+The illustrative Frobenius radius is $\sqrt{304}$, the RMS upper scale of the complete standardized A matrix. It need not hold on B. The noise, drift and tolerance values remain 0.05, 0 and 0.25. The constrained minimum residual is computed now on **observed B overlap alone**, using one multiplier for the whole matrix. A positive result on both tests still leaves the drift assumption open. The exact kernel criterion is monotone on nested prefixes. RMS noise scaling and the tolerance test need not be. This model uses all 304 A genes at every width, while the primary readout uses just the selected overlap and A labels.
 
 ## 4. Controls and estimators
 
@@ -149,7 +179,9 @@ python scripts/m5_phase_diagram.py
 python scripts/m5_physical_sweep.py
 python scripts/m5_benchmark.py --atlas "$ATLAS" --study coarsen cross donor whole
 python scripts/m5_spamosaic.py --atlas "$ATLAS"
+python scripts/m5_spamosaic.py --atlas "$ATLAS" --poison-replay --seeds 101
 python scripts/m5_benchmark.py --atlas "$ATLAS" --study official
+python scripts/m5_programs.py --atlas "$ATLAS"
 python scripts/m5_source_audit.py --atlas "$ATLAS"
 python scripts/m5_report.py
 python scripts/m5_figure8.py
@@ -157,4 +189,4 @@ python scripts/phase5_build_html_explorer.py
 python -m pytest -q -W error
 ```
 
-The default local checkpoint directory is `archives/m5/`. Use a fresh cache for changed model code. The official worker checks upstream and installed file hashes, verifies Annoy neighbor retrieval, and receives only serialized permitted inputs. Local model scripts fix the numerical thread counts before importing the numerical stack. The experiment requires no GPU.
+The default local checkpoint directory is `archives/m5/`. Use a fresh cache for changed model code. For changes to the visible input or the sparse engine, `--verify` on the physical and benchmark scripts rebuilds preprocessing and checks every cached design. The `--refresh` flag reruns stale designs. The official worker checks upstream and installed file hashes, verifies Annoy neighbor retrieval, and receives only serialized permitted inputs. Local model scripts fix the numerical thread counts before importing the numerical stack. The experiment requires no GPU.

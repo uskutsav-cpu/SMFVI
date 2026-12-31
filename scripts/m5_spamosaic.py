@@ -122,6 +122,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=ROOT / "archives/m5/spamosaic")
     parser.add_argument("--atlas", type=Path, required=True)
+    parser.add_argument("--poison-replay", action="store_true",
+                        help="Refit from poisoned B counts and check against cached clean predictions")
     parser.add_argument("--slides", nargs="+", choices=PAIRS)
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS, choices=SEEDS)
     args = parser.parse_args()
@@ -141,9 +143,15 @@ def main():
                 for seed in args.seeds:
                     start = time.monotonic()
                     panel = case.plan(seed)
-                    x = publish(case.a, case.b, panel, case.pitch_a, case.pitch_b)
+                    b = case.b.poisoned(panel.hidden) if args.poison_replay else case.b
+                    x = publish(case.a, b, panel, case.pitch_a, case.pitch_b)
                     payload = missing_view(x, inspect_design(x))
-                    dest = cache_path(args.cache, slide, seed)
+                    clean = cache_path(args.cache, slide, seed)
+                    dest = clean
+                    if args.poison_replay:
+                        reference, prior = checked_prediction(clean, payload, seed)
+                        dest = cache_path(args.cache / "poison", slide, seed)
+                        dest.parent.mkdir(exist_ok=True)
                     if not dest.exists():
                         file = Path(tmp) / "input.npz"
                         np.savez(file, **payload.pack())
@@ -151,7 +159,12 @@ def main():
                         job = dict(data=str(file), digest=key, destination=str(dest), seed=seed)
                         print(json.dumps(job), file=child.stdin, flush=True)
                         require(child.stdout.readline().strip() == key, "SpaMosaic worker failed")
-                    checked_prediction(dest, payload, seed)
+                    pred, record = checked_prediction(dest, payload, seed)
+                    if args.poison_replay:
+                        diff = float(np.max(np.abs(pred - reference)))
+                        require(diff == 0. and all(record[k] == prior[k] for k in (
+                            "input_sha256", "state_sha256", "prediction_sha256")),
+                            f"Poisoned official replay disagrees for {slide}, seed {seed}")
                     print(slide, seed, round(time.monotonic() - start, 2), flush=True)
                 del case
         finally:
