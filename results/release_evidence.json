@@ -1,0 +1,271 @@
+{
+  "input_sha256": {
+    "m3/m3_official_provenance_table.csv": "8bf82aeba1000e6f6e2250a4b7c1454a2d4e8072014b5730c179f311e51b2642",
+    "m3/m3_blackbox_delta_id_all_runs.csv": "3e7098ebf535e7b3668e77bc6d46522ad323522043d4599881b0b8d128479ddf",
+    "m3/m3_cohort4_groundtruth_gauge_all_runs.csv": "78fed5a65f21e6ec874c4bd54bdbb3de033477b0aa28661aa4d2c6786f9090a1",
+    "m5b_registered_superres_stats.json": "7746e9495fb0c4312bd1bd69aa201eb33e010570d744cf766e5bb0b14a10bc02",
+    "m5b_registered_vs_unregistered_certificate.csv": "b9fc84d1a93f99f709c1359ac98e41d628e6655ecc1ae0a09fb18c5ea4474fe5",
+    "m6/site_tests.csv": "870b63c19f15a5725daacd5f9199761733ea0ab03874e7043af683af52b6da1c",
+    "m6/graph_sensitivity.csv": "6196ada4679712361c9e806bdd97640475f1fe37041b68af0b0ce8bc369cb91e",
+    "m6/cox.csv": "9bcfd0bd5936d445c427bc604c2fe4e0e59c625981dc2bd012fb7b3c7220fd58",
+    "m6/metastasis.csv": "df80169dbb7e4782e6ce9b2d3892885bde3908c63a16737600329403acbeb2b1"
+  },
+  "m3": {
+    "budget": 0.015,
+    "all_rows": 354,
+    "original_pool": {
+      "rows": 276,
+      "raw_mean": 0.12016652543367679,
+      "projected_mean": 0.012593138635671393,
+      "projected_max": 0.0149753550067543,
+      "projected_larger": 9,
+      "within_budget": 276
+    },
+    "official": {
+      "rows": 258,
+      "raw_mean": 0.11931562799122902,
+      "projected_mean": 0.012698670697593362,
+      "projected_max": 0.0149753550067543,
+      "projected_larger": 9,
+      "within_budget": 258
+    },
+    "local_nuisance": {
+      "rows": 18,
+      "raw_mean": 0.13236272210876143,
+      "projected_mean": 0.011080512414789828,
+      "projected_max": 0.0147099010646343,
+      "projected_larger": 0,
+      "within_budget": 18
+    },
+    "by_model": {
+      "MEFISTO": {
+        "rows": 39,
+        "raw_mean": 0.12974861101844368,
+        "projected_mean": 0.01275626806398992,
+        "projected_max": 0.0148650277405977,
+        "projected_larger": 4,
+        "within_budget": 39
+      },
+      "MISO": {
+        "rows": 39,
+        "raw_mean": 0.10712517630786464,
+        "projected_mean": 0.013383027142248038,
+        "projected_max": 0.0148760117590427,
+        "projected_larger": 1,
+        "within_budget": 39
+      },
+      "MultiVI": {
+        "rows": 9,
+        "raw_mean": 0.032669251577721645,
+        "projected_mean": 0.012664481480088433,
+        "projected_max": 0.0149266142398118,
+        "projected_larger": 0,
+        "within_budget": 9
+      },
+      "Nicheformer": {
+        "rows": 39,
+        "raw_mean": 0.1718328237199248,
+        "projected_mean": 0.01215129388639555,
+        "projected_max": 0.0148662747815251,
+        "projected_larger": 0,
+        "within_budget": 39
+      },
+      "SpaMosaic": {
+        "rows": 39,
+        "raw_mean": 0.13514926317983708,
+        "projected_mean": 0.01250888877667673,
+        "projected_max": 0.0149753550067543,
+        "projected_larger": 0,
+        "within_budget": 39
+      },
+      "SpatialGlue": {
+        "rows": 36,
+        "raw_mean": 0.11330077522951691,
+        "projected_mean": 0.012539364940797236,
+        "projected_max": 0.014973715879023,
+        "projected_larger": 1,
+        "within_budget": 36
+      },
+      "SpatialGlue_3M": {
+        "rows": 3,
+        "raw_mean": 0.04676067456603046,
+        "projected_mean": 0.013091561694939866,
+        "projected_max": 0.0149509729817509,
+        "projected_larger": 0,
+        "within_budget": 3
+      },
+      "scVI": {
+        "rows": 39,
+        "raw_mean": 0.11692341677366919,
+        "projected_mean": 0.012966018767119938,
+        "projected_max": 0.014893296174705,
+        "projected_larger": 3,
+        "within_budget": 39
+      },
+      "totalVI": {
+        "rows": 15,
+        "raw_mean": 0.03332709843913711,
+        "projected_mean": 0.012315367658932961,
+        "projected_max": 0.0146170798689126,
+        "projected_larger": 0,
+        "within_budget": 15
+      }
+    },
+    "synthetic_official": {
+      "RegimeA_Linear": {
+        "n": 54,
+        "bio_before": 0.7239616923683362,
+        "bio_after": 0.7517308999560122
+      },
+      "RegimeB_Nonlinear": {
+        "n": 54,
+        "bio_before": 1.032481537070094,
+        "bio_after": 0.9778784310052574
+      }
+    }
+  },
+  "m5b": {
+    "pooled_rows": [
+      {
+        "tissue": "GSE263333_E13",
+        "factor": 2,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.43673262034950316,
+          "Panel_Ridge": 0.6374544421780026,
+          "Original_SMFVI": 0.7388104977003402,
+          "SMFVI_GF_SuperRes": 0.7211571117345658
+        },
+        "gf_minus_original": -0.017653385965774482,
+        "gf_minus_ridge": 0.08370266955656314
+      },
+      {
+        "tissue": "GSE263333_E13",
+        "factor": 3,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.39099542410336857,
+          "Panel_Ridge": 0.5761976149171176,
+          "Original_SMFVI": 0.7328004072503084,
+          "SMFVI_GF_SuperRes": 0.7126821291229377
+        },
+        "gf_minus_original": -0.02011827812737066,
+        "gf_minus_ridge": 0.13648451420582008
+      },
+      {
+        "tissue": "humantonsil",
+        "factor": 2,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.06003640816856723,
+          "Panel_Ridge": 0.3413016613184785,
+          "Original_SMFVI": 0.4820473464599086,
+          "SMFVI_GF_SuperRes": 0.40681978253440726
+        },
+        "gf_minus_original": -0.07522756392550134,
+        "gf_minus_ridge": 0.06551812121592876
+      },
+      {
+        "tissue": "humantonsil",
+        "factor": 3,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.033729044413523375,
+          "Panel_Ridge": 0.1628345474577125,
+          "Original_SMFVI": 0.4789656700876852,
+          "SMFVI_GF_SuperRes": 0.37590327748459657
+        },
+        "gf_minus_original": -0.10306239260308864,
+        "gf_minus_ridge": 0.21306873002688406
+      },
+      {
+        "tissue": "humanspleen",
+        "factor": 2,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.03347207949706596,
+          "Panel_Ridge": 0.13008829835128127,
+          "Original_SMFVI": 0.18216749448196928,
+          "SMFVI_GF_SuperRes": 0.10986655144715568
+        },
+        "gf_minus_original": -0.0723009430348136,
+        "gf_minus_ridge": -0.020221746904125593
+      },
+      {
+        "tissue": "humanspleen",
+        "factor": 3,
+        "scores": {
+          "Coarse_Only_Nyquist_Baseline": 0.034350706385990734,
+          "Panel_Ridge": 0.10035604623893138,
+          "Original_SMFVI": 0.16106667550233447,
+          "SMFVI_GF_SuperRes": 0.09261343612664606
+        },
+        "gf_minus_original": -0.06845323937568841,
+        "gf_minus_ridge": -0.007742610112285317
+      }
+    ],
+    "contrasts": 18,
+    "holm_family_size": 3,
+    "raw_p": [
+      0.0625
+    ],
+    "adjusted_p": [
+      0.1875
+    ],
+    "designs": 180,
+    "operator_pass": 50,
+    "gene_designs": 25200,
+    "source_feasible": 0,
+    "certified": 0
+  },
+  "m6": {
+    "discovery": {
+      "n_patients": 14.0,
+      "site_units": 18.0,
+      "lopo_auc": 0.9375,
+      "lopo_holm": 0.017857142857142856,
+      "maxT_p": 0.32648809523809524
+    },
+    "sensitivity": {
+      "tiny_degree": 34.0,
+      "different_sections": 11.0,
+      "state_ari": 0.3489495355804737,
+      "shared_same_sign": 11.0,
+      "prior_lopo_auc": 0.8125,
+      "prior_lopo_p": 0.07202380952380952
+    },
+    "survival": {
+      "GSE21257": {
+        "n": 53.0,
+        "deaths": 23.0,
+        "hr": 0.963700255807177,
+        "lower": 0.618457760684735,
+        "upper": 1.50166792638283,
+        "p": 0.870215377375751
+      },
+      "TARGET-OS": {
+        "n": 86.0,
+        "deaths": 29.0,
+        "hr": 1.1715225985918,
+        "lower": 0.813360977778821,
+        "upper": 1.68739985874328,
+        "p": 0.395144073613679
+      }
+    },
+    "metastasis": {
+      "SMFVI_GF": {
+        "cases": 34.0,
+        "controls": 19.0,
+        "auc": 0.43343653250773995,
+        "lower": 0.2725414648457597,
+        "upper": 0.5943316001697202,
+        "p": 0.43054790347262917,
+        "holm_p": 1.0
+      },
+      "Proliferation": {
+        "cases": 34.0,
+        "controls": 19.0,
+        "auc": 0.7043343653250774,
+        "lower": 0.5583216985871937,
+        "upper": 0.8503470320629611,
+        "p": 0.014729928388659075,
+        "holm_p": 0.1178394271092726
+      }
+    }
+  }
+}

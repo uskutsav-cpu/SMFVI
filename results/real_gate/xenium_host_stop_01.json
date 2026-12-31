@@ -1,0 +1,22 @@
+{
+  "wall_clock_sec": 194.37060437499895,
+  "process_wall_clock_sec": 194.52134800000204,
+  "pressure_peak": 2,
+  "swap_growth_5s_gib": 0.25750732421875,
+  "peak_rss_gib": 0.692047119140625,
+  "psutil_peak_gib": 0.6920166015625,
+  "group_sampled_peak_gib": 0.6920166015625,
+  "ru_maxrss_wait4": 743079936,
+  "exit_code": -9,
+  "loadavg_1m": 6.93603515625,
+  "loadavg_end_1m": 5.2568359375,
+  "active_python_procs": 4,
+  "parallel_contention_detected": true,
+  "status": "oom_guard",
+  "guard": "host_pressure",
+  "reason": "macOS pressure 2, recent host swap growth 263.7 MiB",
+  "watchdog_stop_sec": 194.37060437499895,
+  "launched_utc": "2026-12-31T22:13:39.840404+00:00",
+  "script_sha256": "a83e8675f4a3baf1fa3083fe9dd45dbd20da21313e7d14301b6c7492b7f6b36f",
+  "protocol_sha256": "93e6be0f62726ca568743ffa280f285ded3f21562e0bbdbd7229b18cb0904ef2"
+}
