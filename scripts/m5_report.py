@@ -27,6 +27,7 @@ from smfvi_ft.m5.analysis import BOOT_SEED, BOOTSTRAPS, METRICS
 from smfvi_ft.m5.design import BAND_ORDER, HEAT_ORDER, K, PCS, REGULARIZE, SCENARIO
 from smfvi_ft.m5.evidence import assemble, require, write_json, write_table
 from smfvi_ft.m5.fit import EPOCHS, METHODS
+from smfvi_ft.m5.publication import material
 
 
 def program_summary(output, designs):
@@ -80,6 +81,7 @@ def main():
                               "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS")},
                     torch_threads=[torch.get_num_threads(), torch.get_num_interop_threads()])
     write_json(args.out / "protocol.json", metadata)
+    (args.out / "REPORT.md").write_text(material(args.out))
     print(f"{len(designs)} designs, {len(scores)} method scores, {len(summary)} aggregate rows")
 
 

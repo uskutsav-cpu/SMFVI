@@ -1,0 +1,177 @@
+<article id="m5" aria-labelledby="m5-title">
+  <div class="m5-banner">
+    <div>
+      <div class="m5-kicker">M5 &nbsp; / &nbsp; Identifiability and resolution</div>
+      <h2 id="m5-title">Can a shared panel resolve an unmeasured gene?</h2>
+      <p>Start with 55 µm capture spots. Use shared genes and position to predict hidden expression on 16 µm Visium HD or 12 µm Xenium grids.</p>
+    </div>
+    <button class="m5-primary" type="button" data-file="pdf">Figure 8 &nbsp; ↓ PDF</button>
+  </div>
+  <div class="m5-switch" role="group" aria-label="Milestone 5 sections">
+    <button type="button" aria-controls="m5-maps" aria-pressed="true">Spatial maps</button>
+    <button type="button" aria-controls="m5-real" aria-pressed="false">Real assays</button>
+    <button type="button" aria-controls="m5-phase" aria-pressed="false">Phase diagram</button>
+    <button type="button" aria-controls="m5-certificate" aria-pressed="false">Certificate</button>
+    <button type="button" aria-controls="m5-evidence" aria-pressed="false">Proofs &amp; data</button>
+  </div>
+
+  <section id="m5-maps" class="m5-view" aria-label="Measured and predicted expression">
+    <div class="m5-tools">
+      <label>Target gene and assay<select id="m5-marker"></select></label>
+      <label>Field of view<select id="m5-crop"></select></label>
+      <label>Comparison<select id="m5-reference"></select></label>
+      <button type="button" id="m5-export-map">Map values ↓ CSV</button>
+    </div>
+    <div class="m5-sectionhead">
+      <h3 id="m5-map-title"></h3>
+      <div id="m5-map-note"></div>
+    </div>
+    <div id="m5-triptych"></div>
+    <div class="m5-scale">
+      <span>−1.5</span><span class="m5-ramp"></span><span>+1.5</span>
+      <strong>Expression in standard deviations</strong>
+      <span class="m5-flex"></span><span class="m5-blank"></span> No position
+    </div>
+    <div class="m5-probe">
+      <label for="m5-position">Inspect position</label>
+      <input type="range" id="m5-position" min="1" max="1024" value="1">
+      <output id="m5-location" for="m5-position"></output>
+    </div>
+    <p id="m5-map-caption" class="m5-hint"></p>
+    <p class="m5-subtle">Select a mapped position or use the slider to compare the same location across methods. Gray space contains no selected position. All scales are fixed, with colors clipped at ±1.5. Download the unclipped values for the current view.</p>
+  </section>
+
+  <section id="m5-real" class="m5-view" aria-label="Real-data benchmarks" hidden>
+    <div class="m5-tools">
+      <label>Experiment<select id="m5-study">
+        <option value="cross">Cross-assay regions</option>
+        <option value="whole">Whole fine sections</option>
+        <option value="coarsen">Guarded coarsening</option>
+        <option value="donor">Leave one donor out</option>
+      </select></label>
+      <label><span id="m5-width-label">Shared genes</span><select id="m5-width"></select></label>
+      <label>Experimental unit<select id="m5-unit"></select></label>
+      <label>Score<select id="m5-metric"></select></label>
+    </div>
+    <div class="m5-sectionhead"><h3 id="m5-result-title"></h3><span id="m5-count"></span></div>
+    <div id="m5-rates"></div>
+    <p id="m5-reading" class="m5-hint" aria-live="polite"></p>
+    <div class="m5-pair">
+      <div><h4>What was measured?</h4><p id="m5-study-note"></p></div>
+      <div><h4>How to read the scores</h4><p id="m5-score-note"></p></div>
+    </div>
+    <details>
+      <summary>Primary comparisons at 256 shared genes</summary>
+      <p>Each row reports SMFVI-GF minus the comparison method. We average the paired differences across six specimens. Intervals use 20,000 paired bootstrap resamples. Each exact two-sided test enumerates 64 sign patterns. Holm adjustment covers all eight contrasts.</p>
+      <div class="m5-scroll" id="m5-tests"></div>
+      <div class="m5-downloads"><button type="button" data-file="paired_tests.csv">Paired tests ↓ CSV</button></div>
+    </details>
+  </section>
+
+  <section id="m5-phase" class="m5-view" aria-label="Controlled phase diagram" hidden>
+    <div class="m5-tools">
+      <label>Measurement pattern<select id="m5-family">
+        <option value="independent">Independent contrasts</option>
+        <option value="duplicated">Duplicated contrasts</option>
+        <option value="attenuated">Attenuated contrasts</option>
+        <option value="blind">Last contrast missing</option>
+      </select></label>
+      <label>Noise norm<select id="m5-noise">
+        <option>0</option><option>0.01</option><option selected>0.05</option><option>0.15</option>
+      </select></label>
+      <label>Block side q<select id="m5-q"></select></label>
+      <label class="m5-grow">Extra measurements <output id="m5-m-val"></output>
+        <input id="m5-m" type="range" min="0" max="64" value="15">
+      </label>
+    </div>
+    <div class="m5-sectionhead"><h3>Which blocks can be recovered?</h3>
+      <button type="button" id="m5-jump">Jump to boundary</button></div>
+    <div class="m5-phase-layout">
+      <div>
+        <div id="m5-grid"></div>
+        <div class="m5-legend"><span><i class="m5-miss"></i>Unresolved</span>
+          <span><i class="m5-exact"></i>Identifiable only</span>
+          <span><i class="m5-stable"></i>Bound ≤ 0.25</span></div>
+      </div>
+      <div class="m5-detail">
+        <strong id="m5-state" aria-live="polite"></strong>
+        <dl id="m5-facts"></dl>
+        <p id="m5-boundary"></p>
+      </div>
+    </div>
+    <p id="m5-family-note" class="m5-hint"></p>
+    <button type="button" id="m5-export-grid">Current 520 cells ↓ CSV</button>
+    <p>Each cell combines five seeds and 160 unit-norm fields. Select a cell or use the controls. Exact identification assumes no noise. The inverse bound includes noise amplification. The minimax error is the smallest worst-case error for <em>any</em> decoder on the unit ball. Two opposite fields on the weakest direction can produce the same observation. A missing direction makes the minimax error one.</p>
+    <details>
+      <summary>Physical simulation with sparse diffusion and count noise</summary>
+      <div class="m5-tools">
+        <label>Target bin<select id="m5-pitch"><option>12</option><option selected>16</option><option>25</option><option>55</option></select></label>
+        <label>Exposure<select id="m5-exposure"><option>2</option><option selected>20</option></select></label>
+      </div>
+      <p>Sixteen genes are hidden in the target. Shared panels can measure all eight spatial programs. Blind panels measure only the first four. Both settings have identical target count draws. The table shows mean SMFVI-GF scores over five seeds.</p>
+      <div class="m5-scroll" id="m5-physical"></div>
+    </details>
+  </section>
+
+  <section id="m5-certificate" class="m5-view" aria-label="Transferability certificate" hidden>
+    <h3>Check an error budget before training</h3>
+    <p>Choose an archived overlap design. The certificate applies to the truncated linear inverse for one gene. It assumes a coefficient norm of at most 1 and measures error in RMS units. The neural field has no such guarantee.</p>
+    <div class="m5-tools">
+      <label>Fine assay<select id="m5-assay"></select></label>
+      <label>Shared genes<select id="m5-genes"></select></label>
+      <label>Seed<select id="m5-seed"></select></label>
+      <button type="button" id="m5-reset">Reset assumptions</button>
+    </div>
+    <div class="m5-pair m5-budget">
+      <div>
+        <label>Source noise <output id="m5-eps-val"></output><input type="range" id="m5-eps" min="0" max="1.2" step="0.01" value="0.05"></label>
+        <label>Target drift <output id="m5-drift-val"></output><input type="range" id="m5-drift" min="0" max="1" step="0.01" value="0"></label>
+        <label>Error tolerance <output id="m5-tolerance-val"></output><input type="range" id="m5-tolerance" min="0" max="2" step="0.01" value="0.25"></label>
+      </div>
+      <div class="m5-detail">
+        <strong id="m5-budget-result"></strong>
+        <dl id="m5-design"></dl>
+      </div>
+    </div>
+    <p id="m5-verdict" class="m5-hint" aria-live="polite"></p>
+    <p>Each bound adds the truncation defect, the noise gain times source noise, and the assumed drift in the requested output. An A-only constrained least-squares check can rule out the source noise budget. The lowest compatible bound uses the smallest noise budget that fits any one of the 48 A genes. If it exceeds tolerance, adjusting noise alone cannot make both checks pass. Actual prediction error can still be smaller. Target drift remains unknown.</p>
+    <button type="button" id="m5-export-check">Save this certificate ↓ JSON</button>
+    <details id="m5-gene-detail">
+      <summary>Inspect all 48 genes using the coarse labels alone</summary>
+      <p>Genes are sorted by their smallest source residual. The compatible bound uses that residual as the noise budget for each gene. “Both” uses the noise, drift and tolerance selected above. No hidden B counts enter the table.</p>
+      <div class="m5-scroll" id="m5-gene-checks"></div>
+    </details>
+    <details>
+      <summary>Vary the dimension of the latent gene model</summary>
+      <p>This separate model uses a fixed dictionary of 304 genes from the coarse slide. Each position has its own program activities. The next table counts panel draws across assays and seeds. Draws from the same specimen are correlated. “Data fit” checks the residual using only measured B overlap. Neither gate can establish hidden target drift.</p>
+      <div class="m5-tools"><label>Source programs<select id="m5-rank"><option>8</option><option>16</option><option selected>32</option><option>64</option></select></label></div>
+      <div class="m5-scroll" id="m5-programs"></div>
+    </details>
+  </section>
+
+  <section id="m5-evidence" class="m5-view" aria-label="Proofs and reproducibility" hidden>
+    <h3>What the law proves</h3>
+    <p>Two states with identical observations must agree on every requested feature. For linear observations A and target T, this is exactly ker A ⊆ ker T. In the ordered independent-mode model, c observed modes and m new modes cover a request for r modes precisely when <strong>m ≥ max(0, r − c)</strong>. Counting genes alone cannot establish that condition.</p>
+    <div class="m5-pair">
+      <div><h4>How the target stays hidden</h4>
+        <p>B contributes only selected overlap columns and physical coordinates. We select columns before aggregating cells, normalizing counts, computing principal components or building the graph. Training uses A labels. Only the scorer reads clean B target values.</p>
+      </div>
+      <div><h4>What was replayed</h4>
+        <p>Poisoning changed even structural zeros. All 85 real and 16 simulated pipeline replays, 15 official SpaMosaic refits and 300 program predictions retained their original bytes with a maximum absolute difference of zero.</p>
+      </div>
+    </div>
+    <div class="m5-downloads">
+      <button type="button" data-file="pdf">Figure 8 ↓ PDF</button>
+      <button type="button" data-file="summary.csv">Scores ↓ CSV</button>
+      <button type="button" data-file="paired_tests.csv">Paired tests ↓ CSV</button>
+      <button type="button" data-file="program_summary.csv">Programs ↓ CSV</button>
+      <button type="button" data-file="baseline_provenance_audit.json">SpaMosaic audit ↓ JSON</button>
+      <button type="button" data-file="IdentifiabilityResolution.lean">Proofs ↓ Lean</button>
+      <button type="button" data-file="M5_PROTOCOL.md">Protocol ↓ Markdown</button>
+    </div>
+    <details><summary>Read 21 Lean 4.15 theorems and the axiom audit</summary><pre id="m5-proof"></pre></details>
+    <details><summary>View the complete Figure 8</summary>
+      <img id="m5-figure" alt="Figure 8 compares conditional phase boundaries, real panel performance, guarded controls and measured versus predicted marker maps.">
+    </details>
+  </section>
+</article>
