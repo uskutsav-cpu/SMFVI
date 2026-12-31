@@ -1,0 +1,88 @@
+<article id="m5b" aria-labelledby="m5b-title">
+  <div class="rb-hero">
+    <div>
+      <div class="rb-kicker">M5b &nbsp; / &nbsp; Registered coarsening</div>
+      <h2 id="m5b-title">Can shared genes reveal fine spatial detail?</h2>
+      <p>The bridge improved fine-scale correlation over coarse interpolation in all six tissue and bin comparisons. Original SMFVI had the highest spatial correlation in all six.</p>
+    </div>
+    <button type="button" class="rb-primary" data-rb-file="pdf">Figure 8b &nbsp; ↓ PDF</button>
+  </div>
+  <div class="rb-menu" role="group" aria-label="Registered study views">
+    <button type="button" aria-controls="m5b-maps" aria-pressed="true">Marker maps</button>
+    <button type="button" aria-controls="m5b-results" aria-pressed="false">Paired results</button>
+    <button type="button" aria-controls="m5b-check" aria-pressed="false">M5 vs M5b</button>
+    <button type="button" aria-controls="m5b-downloads" aria-pressed="false">Figure &amp; data</button>
+  </div>
+  <div class="rb-body">
+    <div class="rb-controls" id="m5b-controls">
+      <label>Tissue<select id="m5b-tissue"></select></label>
+      <label>Coarse bin<select id="m5b-factor"><option value="2">2 × 2</option><option value="3">3 × 3</option></select></label>
+      <label>Overlap<select id="m5b-width"><option value="40">20% · 40 genes</option><option value="80" selected>40% · 80 genes</option></select></label>
+      <label id="m5b-gene-control">Hidden marker<select id="m5b-gene"></select></label>
+    </div>
+    <section id="m5b-maps" aria-label="Matched native-pitch expression maps">
+      <div class="rb-line">
+        <h3 id="m5b-map-title"></h3>
+        <span id="m5b-map-meta"></span>
+      </div>
+      <div class="rb-fields" id="m5b-fields"></div>
+      <div class="rb-key">
+        <strong>Expression z</strong> −1.5 <div id="m5b-ramp"></div> +1.5
+        <span class="rb-gray"></span> No spot
+      </div>
+      <div class="rb-inspect">
+        <label for="m5b-position">Inspect a spot</label>
+        <input type="range" min="0" max="1" id="m5b-position">
+        <output id="m5b-coordinate" for="m5b-position"></output>
+      </div>
+      <p class="rb-note">Choose a spot on any map or move the slider. The circle marks the same native position in each field. Values below the maps are unclipped. Color limits are shared across methods.</p>
+      <div class="rb-line">
+        <span>Correlations average the five folds for seed 101. Paired results use all three seeds.</span>
+        <button type="button" id="m5b-map-csv">Current map ↓ CSV</button>
+      </div>
+      <details class="rb-method">
+        <summary>How the hidden markers were tested</summary>
+        <p>Each spot appears in one of five test folds. Only training regions contributed to the coarse counts. The study simulated changes in capture depth and gene efficiency after summing the counts. Bins that touched a test spot were excluded.</p>
+        <p>The fine panel revealed 40 or 80 of 200 genes. Every displayed marker stayed hidden. Replacing all hidden counts with one million and refitting left the predictions identical across 180 designs. The maps compare expression on the native grid. They do not establish anatomical boundaries.</p>
+      </details>
+    </section>
+    <section id="m5b-results" aria-label="Paired benchmark scores" hidden>
+      <div class="rb-line">
+        <h3 id="m5b-scores-title"></h3>
+        <label class="rb-combine"><input type="checkbox" id="m5b-pool"> Average both overlap widths</label>
+      </div>
+      <div class="rb-scroll" tabindex="0" id="m5b-scores"></div>
+      <p>Lower RMSE and W₁ indicate smaller errors. A fine energy ratio (ρ) of 1 means equal energy above the coarse cutoff. Fine r measures whether that variation is in the right places.</p>
+      <div class="rb-line">
+        <h3>SuperRes minus each baseline</h3>
+        <label>Measure<select id="m5b-endpoint"></select></label>
+      </div>
+      <div class="rb-scroll" tabindex="0" id="m5b-pairs"></div>
+      <p id="m5b-pair-note" class="rb-note"></p>
+      <p>Each comparison averages seeds within five spatial folds. Intervals resample those folds 20,000 times. The two-sided signed-rank test has a minimum p of 0.0625. Holm correction covers the three comparisons per measure. Training regions overlap between folds.</p>
+    </section>
+    <section id="m5b-check" aria-label="Registered and unregistered certificate comparison" hidden>
+      <h3>Accuracy and the pre-training certificate</h3>
+      <p id="m5b-conclusion"></p>
+      <div class="rb-scroll" tabindex="0" id="m5b-contrast"></div>
+      <p>M5 reports spatial r at 256 shared genes across six specimens, with official SpaMosaic at 0.250. Certificate counts include all five widths. M5b averages both widths and three tissues equally. Tissues, panels and models differ between studies.</p>
+      <h3>How large is the bound?</h3>
+      <div class="rb-scroll" tabindex="0" id="m5b-bounds"></div>
+      <p>For a fixed linear inverse, the operator passes when its bound is at most 0.25. The measured source labels must also fit within noise 0.05 at coefficient radius 1. The compatible bound replaces that budget with the smallest feasible noise for each gene. Target drift is assumed zero.</p>
+      <p>The observed inverse error is descriptive when the source assumption fails. This calculation gives no guarantee for the neural network.</p>
+      <button type="button" id="m5b-historical">Open the original M5 audit</button>
+    </section>
+    <section id="m5b-downloads" aria-label="Companion figure and data" hidden>
+      <h3>Figure 8b and reproducible results</h3>
+      <p>All data and downloads are embedded. The runs include 720 model evaluations. The statistical file includes paired intervals, signed-rank tests, adjusted p-values and input checksums.</p>
+      <div class="rb-files">
+        <button type="button" data-rb-file="pdf">Vector PDF</button>
+        <button type="button" data-rb-file="png">300 dpi PNG</button>
+        <button type="button" data-rb-file="m5b_registered_superres_runs.csv">Runs CSV</button>
+        <button type="button" data-rb-file="m5b_registered_superres_stats.json">Statistics JSON</button>
+        <button type="button" data-rb-file="m5b_registered_vs_unregistered_certificate.csv">Certificate CSV</button>
+      </div>
+      <img id="m5b-figure" width="2400" height="3150" alt="Figure 8b compares M5 and M5b certificates, four models across all six tissue and bin combinations, and native IGKC and Myh3 maps.">
+    </section>
+  </div>
+</article>

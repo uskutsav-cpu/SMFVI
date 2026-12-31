@@ -25,6 +25,8 @@ In the 12 sections excluded from model development, SMFVI-GF had a mean RMSE of 
 
 **M5 update.** We derive a sharp threshold for resolving independent spatial modes and a pre-training bound for a specified linear transfer. On 15 fine assays from six specimens, we predicted 48 genes omitted before preprocessing. At 256 shared genes, spatial correlations were 0.252 for SMFVI-GF, 0.330 for panel ridge and 0.250 for SpaMosaic. Within 55 µm squares the corresponding correlations were 0.161, 0.244 and 0.158. This comparison measures cross-assay prediction on unregistered sections.
 
+**M5b update.** On three registered sections, the multiscale bridge exceeded panel ridge in spatial correlation on embryo and tonsil while trailing it on spleen. Original SMFVI led on spatial correlation in all six tissue and bin comparisons. None of 25,200 registered gene–design pairs passed both certificate checks.
+
 ---
 
 ## 1. Introduction: Why Reconstruction, Biological Preservation, and Multi-Platform Scaling Conflict
@@ -410,6 +412,40 @@ Panel ridge had higher raw r than the full field in all six specimens. Replacing
 
 **Blinding.** All 85 real and 16 simulated local pipeline replays, 15 official SpaMosaic refits and 300 program predictions were invariant to replacing hidden B entries, including structural zeros. The maximum absolute prediction difference was 0.0. See the [M5 results](results/m5/REPORT.md), [provenance](results/m5/baseline_provenance_audit.json) and [protocol](M5_PROTOCOL.md).
 
+### Benchmark 6b · M5b registered coarsening on native RNA grids
+
+**What can a partial fine panel recover on an exactly aligned grid?** We used 2,133 E13 mouse embryo positions from GSE263333 at 50 µm and 2,492 human tonsil and 2,494 human spleen positions from Spatial-CITE-seq at 25 µm. Each section supplied five disjoint spatial test folds. We excluded a one-position guard and any source bin touching a test position. Platform A observed all 200 selected genes after summing counts over the remaining 2×2 or 3×3 bins and simulating gene efficiency and capture depth. Platform B revealed 40 or 80 genes at native pitch. All named markers stayed hidden. This tests prediction in other regions of the same registered section. The training data contain no coarse sum of the query itself.
+
+**Four paired predictors.** We compared Gaussian interpolation, M5-style panel ridge, the unanchored original SMFVI field and the canonical GF field with `MultiScaleCrossPanelBridge`. The bridge fits local means and deviations on a second coarsening of A. On B it transfers departures of a sparse overlap-only diffusion from block means. A C1 support weight controls the residual and the nonlinear nuisance term. Opposite reference exposures cancel the latter exactly at fixed biology and support. We trained with three seeds, yielding 180 designs and 720 evaluations. Replacing every hidden B entry with $10^6$ before release and refitting changed no prediction. The maximum absolute difference was 0.0.
+
+Each row averages both overlap fractions, all three seeds and the five folds. The last three columns give GF results. RMSE uses standardized log counts. The energy ratio $\rho_{\mathrm{fine}}$ compares predicted and measured energy above the coarse cutoff. A ratio of one can coexist with poor localization. H₁ Wasserstein distance uses the same 160 spatially stratified landmarks for all methods in a comparison.
+
+| Tissue | Bin | Coarse r | Ridge r | Original r | GF r | GF RMSE | GF ρ fine | GF H₁ W₁ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| E13 embryo | 2×2 | 0.437 | 0.637 | 0.739 | 0.721 | 0.688 | 0.399 | 3.677 |
+| E13 embryo | 3×3 | 0.391 | 0.576 | 0.733 | 0.713 | 0.700 | 0.472 | 3.564 |
+| Human tonsil | 2×2 | 0.060 | 0.341 | 0.482 | 0.407 | 0.938 | 0.276 | 4.311 |
+| Human tonsil | 3×3 | 0.034 | 0.163 | 0.479 | 0.376 | 0.987 | 0.429 | 3.810 |
+| Human spleen | 2×2 | 0.033 | 0.130 | 0.182 | 0.110 | 1.093 | 0.241 | 4.178 |
+| Human spleen | 3×3 | 0.034 | 0.100 | 0.161 | 0.093 | 1.134 | 0.343 | 3.794 |
+
+**Local agreement and topology diverged.** Original SMFVI had higher spatial and high-pass r and lower RMSE than GF in every row. GF had lower H₁ distance than Original in every row and led all methods in five. Ridge had the lowest H₁ distance on E13 at 3×3 (3.476 vs 3.564). The GF marker correlations ranged from 0.918 for tonsil IGKC to 0.042 for spleen MS4A1 at 2×2. H₁ measures loops in a joint spatial and expression metric. The analysis has no independent anatomical annotations for germinal centers or splenic boundaries.
+
+**Paired uncertainty.** Entries below give GF minus each comparator for spatial r, with 95% paired bootstrap intervals over folds. We averaged seeds and widths within each fold. All 18 exact two-sided Wilcoxon tests gave p = 0.0625 and Holm p = 0.1875 across the three baselines per row. The test has only five paired units. Overlapping training regions and a single section per tissue limit inference beyond these sections.
+
+| Tissue | Bin | Δr vs coarse | Δr vs ridge | Δr vs Original |
+|---|---|---:|---:|---:|
+| E13 embryo | 2×2 | +0.284 [+0.227, +0.340] | +0.084 [+0.075, +0.089] | -0.018 [-0.024, -0.012] |
+| E13 embryo | 3×3 | +0.322 [+0.260, +0.383] | +0.136 [+0.120, +0.157] | -0.020 [-0.028, -0.013] |
+| Human tonsil | 2×2 | +0.347 [+0.299, +0.409] | +0.066 [+0.058, +0.075] | -0.075 [-0.080, -0.071] |
+| Human tonsil | 3×3 | +0.342 [+0.277, +0.407] | +0.213 [+0.202, +0.224] | -0.103 [-0.104, -0.102] |
+| Human spleen | 2×2 | +0.076 [+0.061, +0.100] | -0.020 [-0.025, -0.016] | -0.072 [-0.082, -0.063] |
+| Human spleen | 3×3 | +0.058 [+0.050, +0.072] | -0.008 [-0.012, -0.003] | -0.068 [-0.078, -0.059] |
+
+**M5 and M5b side by side.** With equal tissue weights, GF minus ridge shifted from −0.078 in unregistered M5 to +0.043 and +0.114 under 2×2 and 3×3 coarsening. Across three tissues the registered 95% paired intervals were [−0.020, +0.084] and [−0.008, +0.213], with Holm p = 0.750 for each. The weakest result was spleen, where ridge led GF at both scales and GF had higher 3×3 RMSE than interpolation. The tissue mix, mask, acquisition and neural head also changed between studies.
+
+Before fitting we applied the unchanged M5 certificate. The conditional operator passed 361/375 unregistered designs, 50/90 registered 2×2 designs and 0/90 registered 3×3 designs. The respective minimum source residuals were 0.167, 0.366 and 0.294, all above 0.05. Consequently **0/18,000**, **0/12,600** and **0/12,600** gene–design pairs passed both checks. The data support conditional empirical gains over ridge in two tissues. They provide no evidence of a transition to certified transfer at the stated budgets. See the [M5b protocol](M5B_PROTOCOL.md), [per-run results](results/m5b_registered_superres_runs.csv), [intervals and tests](results/m5b_registered_superres_stats.json) and [certificate diagnostics](results/m5b_registered_vs_unregistered_certificate.csv).
+
 ---
 
 ## 7. Publication-Grade Figure Captions (Vector SVG/PDF + 300-DPI PNG)
@@ -426,6 +462,8 @@ Panel ridge had higher raw r than the full field in all six specimens. Replacing
 
 **[Figure 8 (M5)](results/figures/fig8_m5_identifiability_resolution.pdf) · Resolution limits and hidden-gene prediction.** (A) Exact recovery with independent and repeated contrasts. (B) Identification, conditional error bounds and visible-data checks for 32 fixed source programs. (C) High-pass recovery with all programs visible or four hidden. Shading gives one standard error over five seeds. (D) Shared-panel sweep across six specimens, including GF without graph context. (E) Raw, depth-adjusted, local and high-pass correlations with 95% specimen bootstrap intervals. (F) Guarded coarsening of three RNA tissues. (G–H) Measured and predicted expression for 1,024 sites near the lower coordinate quartiles at seed 101 and 256 shared genes. (I) Held-out Myh3 across all five E13 folds. Colors use a common range of ±1.5 standard deviations. Clipping affects display only.
 
+**[Figure 8b](results/figures/fig8b_m5b_registered_superres.pdf) · Hidden genes on a registered tissue grid.** (A) Spatial correlation and pre-training checks for unregistered M5 and registered M5b. Operator counts use designs and joint counts use hidden gene–design pairs. (B) Standardized RMSE, spatial correlation, fine energy ratio and coupled H₁ distance for four estimators. Symbols average five spatial folds, three seeds and both overlap widths. Numbers identify GF estimates. (C) Held-out tonsil IGKC and E13 Myh3 at 2×2 coarsening, 40% overlap and seed 101. The same native positions and color limits appear in all four columns. Gray marks unoccupied sites. Scale bars show 250 µm. The [offline explorer](results/SMFVI_GF_Explorer.html#tabM5b) adds Original SMFVI and the remaining genes and settings.
+
 <!-- M2 figures -->
 **[Figure M2A](results/figures/m2_reconstruction.svg) · RNA reconstruction in the 12 untouched sections.** Rows show matched section averages. Positive differences favor GF. The RMSE axis uses an inverse hyperbolic sine scale to show small and large differences together. Filled dots pass Holm correction across 20 tests.
 
@@ -441,7 +479,7 @@ Panel ridge had higher raw r than the full field in all six specimens. Replacing
 ## 8. Reproducibility & Verification Checklist
 - **Formal Machine-Checked Proofs:** `lean formal/GaugeIdentifiability.lean` (Lean 4.15.0: **22 theorems** spanning affine, nonlinear, universal black-box readout, foundation context-token, canonical C2-NL rescue, and orthogonal low-pass spectral collapse certificates; 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms).
 - **Automated Integrity, M1 & M3 Exit-Gate Suite:** `pytest -v tests/test_smfvi_ft_integrity.py` verifies Lean 4.15 compilation (22/22 theorems), zero-leakage splits across all cohorts, continuous/nonlinear/black-box gauge invariance + Lipschitz $\epsilon$-stability, official zero-proxy M3 external provenance (exact git SHAs, `scvi-tools==1.5.3`, `mofapy2==0.7.5`, `theislab/Nicheformer` `model.safetensors` SHA-256 `65fff02a...`), 276/276 retraining-free C2-NL Lipschitz rescue, 7-cohort Nicheformer token-swap gauge orbits, cross-paradigm Cohort 4 Spearman validation, 6/6 real-tissue multiscale topology census wins, M1 untouched 12-tissue & decomposed scIB guardrails, bit-level seed reproducibility, and completeness/finiteness of all deliverables (`fig1`–`fig7`).
-- **Interactive Dashboard:** Self-contained single-file explorer with vector figures (`fig1`–`fig8`), Phase 0–5 tables, M1, M2, M3, M4a and M5 results, official provenance & checksum registry, and all 43 embedded Lean 4.15 proofs at `results/SMFVI_GF_Explorer.html`.
+- **Interactive Dashboard:** Self-contained single-file explorer with vector figures (`fig1`–`fig8b`), Phase 0–5 tables, M1, M2, M3, M4a, M5 and M5b results, official provenance & checksum registry, and all 43 embedded Lean 4.15 proofs at `results/SMFVI_GF_Explorer.html`.
 
 <!-- M2 checks -->
 For Milestone 2, follow the [reproduction commands](M2_PROTOCOL.md#commands). The [artifact ledger](results/m2/artifact_index.csv) covers all 2,085 fits. The [replay ledger](results/m2/checkpoint_replay.csv) covers all 1,470 neural states. Use `M2_REQUIRE_CACHE=1 python -m pytest -q` for the full local verification.
@@ -450,3 +488,5 @@ For Milestone 2, follow the [reproduction commands](M2_PROTOCOL.md#commands). Th
 For M4a, see the [protocol](M4A_PROTOCOL.md) and [per-run results](results/m4a/REPORT.md). Run `lean -DwarningAsError=true formal/GaugeIdentifiability.lean` and `PYTHONPATH=src M2_REQUIRE_CACHE=1 python -m pytest -q -W error` with the complete local cache.
 
 For M5, run `lean -DwarningAsError=true formal/IdentifiabilityResolution.lean` for 21 additional theorems. The [protocol](M5_PROTOCOL.md#6-reproduction) gives the input audit, masked benchmark, numerical checks and publication commands. Verify the [release hashes](results/m5/SHA256SUMS) with `shasum -a 256 -c results/m5/SHA256SUMS`. The [offline explorer](results/SMFVI_GF_Explorer.html#tabM5) links measured and predicted positions and lets readers vary the noise and drift assumptions.
+
+The [M5b reproduction instructions](M5B_PROTOCOL.md#6-reproduction) cover registered coarsening, the pre-training barrier, poison tests, paired inference and the offline desktop and mobile checks. The [M5b release hashes](results/m5b/SHA256SUMS) are independent of the earlier manifests.
