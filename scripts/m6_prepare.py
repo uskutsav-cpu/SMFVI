@@ -11,17 +11,18 @@ torch.set_num_threads(1)
 if torch.get_num_interop_threads() != 1:
     torch.set_num_interop_threads(1)
 
+import argparse
 from collections import Counter
+from pathlib import Path
 import csv
 import gzip
-import json
 import re
 import urllib.request
 
 import numpy as np
 
 from smfvi_ft.m2.protocol import digest
-from smfvi_ft.m6.common import (CACHE, CLINICAL, COMPACT, RESULT, ROOT, PRIMARY, LUNG, OFFICIAL,
+from smfvi_ft.m6.common import (CACHE, CLINICAL, COMPACT, LOCK, RESULT, ROOT, PRIMARY, LUNG, OFFICIAL,
                                 check, dump, records, sha, table, threads)
 from smfvi_ft.m6.spatial_data import assay, manifest, panel_names, prepare
 
@@ -99,13 +100,40 @@ def inventory():
     return summary
 
 
+QC_HASH = "ac0e5d4702cc0eefb03debf8367f4f393b774bab61b7cd78945eaf8db1b6a630"
+CROSSWALK_HASH = "acb49488d30c63e6924fbcff8e654b6c782c92ba5253632d17b953f498eab019"
+
+
+def verify_workspace(reports):
+    """Verify the distributable QC extract against the two original workspace CSVs."""
+    qc = reports / "GSE293065_CONFIRMATORY_QC.csv"
+    source = reports / "GSE293065_GEO_METADATA_CROSSWALK.csv"
+    check(sha(qc) == QC_HASH and sha(source) == CROSSWALK_HASH, "updated source metadata")
+    x = {r["sample_accession"]: r for r in records(source)}
+    rows = records(RESULT / "workspace_qc.csv")
+    check(len(x) == len(rows) == 26, "missing workspace records")
+    for r, q in zip(rows, records(qc), strict=True):
+        check(r == {k: q[k] for k in r}, "changed QC record")
+        s = x[r["sample_accession"]]
+        check(all(r[k] == s[k] for k in ("sample_title", "donor_group")), "crosswalk disagreement")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reports", type=Path, help="Original large_data_scaling reports directory")
+    args = parser.parse_args()
+    if args.reports:
+        verify_workspace(args.reports)
+    if LOCK.exists():
+        from smfvi_ft.m6.lock import read_lock
+        read_lock()
+    dest = CACHE / "replay" if LOCK.exists() else RESULT
     meta = metadata()
     directory = CACHE / "inputs"
     directory.mkdir(exist_ok=True, parents=True)
-    table(RESULT / "sections.csv", meta)
+    table(dest / "sections.csv", meta)
     panels = panel_names()
-    dump(RESULT / "gene_panels.json", dict(view_A=panels[0].tolist(), view_B=panels[1].tolist(),
+    dump(dest / "gene_panels.json", dict(view_A=panels[0].tolist(), view_B=panels[1].tolist(),
                                          withheld=panels[2].tolist()))
     inputs = []
     for row in meta:
@@ -115,22 +143,26 @@ def main():
         c, lib, mm = assay(gsm)
         check(len(c) == row["spots"], "spots changed")
         packed = prepare(c, lib, mm).pack()
-        np.savez_compressed(directory / f"{gsm}.npz", **packed)
+        tmp = directory / f"{gsm}.tmp.npz"
+        np.savez_compressed(tmp, **packed)
+        tmp.replace(directory / f"{gsm}.npz")
         inputs.append(dict(gsm=gsm, n=len(packed["train"]), zero_library=len(c)-len(packed["train"]),
                            compact_sha256=sha(COMPACT / f"{gsm}.npz"),
                            input_sha256=digest(packed)))
-    table(RESULT / "input_manifest.csv", inputs)
+    table(dest / "input_manifest.csv", inputs)
+    for filename in ("sections.csv", "gene_panels.json", "input_manifest.csv"):
+        check(sha(dest/filename) == sha(RESULT/filename), f"replay differs for {filename}")
     summary = dict(accession="GSE293065", url=GEO_URL, sha256=GEO_SHA,
                    manifest_sha256=sha(COMPACT / "manifest.json"),
                    workspace_extract_sha256=sha(RESULT / "workspace_qc.csv"),
-                   source_workspace_qc_sha256="ac0e5d4702cc0eefb03debf8367f4f393b774bab61b7cd78945eaf8db1b6a630",
+                   source_workspace_qc_sha256=QC_HASH, source_crosswalk_sha256=CROSSWALK_HASH,
                    study="https://doi.org/10.1038/s41467-026-74603-x",
                    compact_spots=sum(r["spots"] for r in meta if r["included"]), spots=sum(i["n"] for i in inputs), eligible_sections=len(inputs),
                    patients=len({r["patient_id"] for r in meta if r["included"]}), threads=threads(),
                    M2_inventory=inventory(),
                    reuse="Joint osteo covers 14 x 150 spots. Patient files are query-only. "
                    "No previous fit matches the M6 full-spot, held-gene design.")
-    dump(RESULT / "discovery_provenance.json", summary)
+    dump(dest / "discovery_provenance.json", summary)
     print(summary)
 
 
