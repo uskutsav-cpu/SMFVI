@@ -255,6 +255,10 @@ def maps(fig, data):
     bar = fig.add_axes([.04, .070, .184, .011])
     cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=bar,
                       orientation="horizontal", ticks=[-1.5, 0, 1.5])
+    # Matplotlib rasterizes long color bars by default, even in vector output.
+    cb.solids.set_rasterized(False)
+    cb.solids.set_edgecolor("face")
+    cb.solids.set_linewidth(.20)
     cb.outline.set_visible(False)
     cb.ax.tick_params(length=0, pad=3, labelsize=8.4)
     fig.text(.04, .091, "Standardized expression", weight="bold", size=8.9)
@@ -298,6 +302,11 @@ def main():
         for ext in ("pdf", "svg", "png"):
             path = args.out / f"{STEM}.{ext}"
             fig.savefig(path, dpi=300)
+            if ext == "svg":
+                # Keep a single line break between SVG path segments.
+                data = path.read_text(encoding="utf-8")
+                path.write_text("\n".join(s.rstrip() for s in data.splitlines()) + "\n",
+                                encoding="utf-8")
             print(path.name, path.stat().st_size)
         plt.close(fig)
 

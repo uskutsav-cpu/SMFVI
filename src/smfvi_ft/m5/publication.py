@@ -193,14 +193,16 @@ The fraction with no overlap counts includes all five seeds at width 256. These 
 
 
 def controls(read, summary, assays, designs):
-    whole = designs[designs.study == "whole"].drop_duplicates("slide").set_index("slide")
+    full = designs[designs.study == "whole"]
+    whole = full.drop_duplicates("slide").set_index("slide")
+    entries = full.groupby("slide").b_edges.max()
     rows = []
     for slide in HELD_OUT_FINE:
         d = assays[(assays.slide == slide) & (assays.width == 256) & (assays.method == GF)].set_index("study")
         w = whole.loc[slide]
-        rows.append([slide, f"{w.native_b:,}", f"{w.n_b:,}",
+        rows.append([slide, f"{w.native_b:,}", f"{w.n_b:,}", f"{entries.at[slide]:,}",
                      *(fmt(d.at[k, m]) for m in ("r", "fine_r") for k in ("cross", "whole"))])
-    ext = table(["Assay", "Native rows", "Occupied sites", "Region r", "Whole r",
+    ext = table(["Assay", "Native rows", "Occupied sites", "B graph entries", "Region r", "Whole r",
                  "Region fine", "Whole fine"], rows)
     rows = []
     for q in (2, 3, 4):
@@ -232,7 +234,7 @@ The three fine MultiPlat holdouts reuse the width-256 source panels and fitted n
 
 {ext}
 
-The full sections contain **{int(whole.n_b.sum()):,} occupied target sites** before seed repetition. For HD the native rows are square bins. For Xenium they are cells, aggregated by centroid after the column mask.
+The full sections contain **{int(whole.n_b.sum()):,} occupied target sites** before seed repetition. For HD the native rows are square bins. For Xenium they are cells, aggregated by centroid after the column mask. The entry count is the largest number of stored coefficients in the symmetric B graph across the five seeds. For 12 neighbors per site the construction stores at most 25 entries per site on average, including isolated rows. The official comparator runs only on the regional subsets.
 
 ### Exact coarsening with a spatial guard
 
