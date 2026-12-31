@@ -1,0 +1,89 @@
+{
+  "anndata": {
+    "csc": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    },
+    "csr": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    },
+    "dense_float32": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    }
+  },
+  "bundled_engine_matches": true,
+  "cli": {
+    "audit_exit_code": 0,
+    "benchmark_exit_code": 0,
+    "info": {
+      "sparse_ops": [
+        "CSR kNN",
+        "Chebyshev heat",
+        "RFF-HSIC"
+      ],
+      "thread_config": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "torch_interop_threads": 1,
+      "torch_threads": 1,
+      "version": "1.0.0"
+    },
+    "info_exit_code": 0
+  },
+  "cwd": "/tmp",
+  "dependencies": {
+    "anndata": "0.14.0",
+    "numpy": "2.6.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.16.0"
+  },
+  "h5ad_roundtrip": true,
+  "imports_from_venv": true,
+  "isolated_venv": true,
+  "license": "MIT",
+  "outside_repo": true,
+  "passed": true,
+  "pip_check": true,
+  "python": "3.13.13",
+  "pythonpath_unset": true,
+  "sha256": "93e697378af4e9214fd34ea32f42ea93359ab9fe012423918b3441f189395be1",
+  "spatialdata_duck": true,
+  "spatialdata_official": {
+    "c2nl_max_abs_error": 7.947286206899662e-08,
+    "passed": true,
+    "version": "0.9.1"
+  },
+  "temporary_venv_and_build_removed": true,
+  "tutorials_executed": {
+    "01_quickstart_anndata.ipynb": "8ee372fb45dec00fbdfa29e7a06a8314cf21da685a11d1b07022699ce7955eb6",
+    "02_gauge_audit_and_superres.ipynb": "9d8c8979fec3334f927fe28c13e14f99e05b442b020ef504af19596468bd8466"
+  },
+  "version": "1.0.0",
+  "wheel": "smfvi_gf-1.0.0-py3-none-any.whl"
+}

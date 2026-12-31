@@ -117,7 +117,14 @@ def run(*cmd, cwd=OUTSIDE, capture=False, **overrides):
         PYTHONDONTWRITEBYTECODE="1",
         PIP_DISABLE_PIP_VERSION_CHECK="1",
     )
-    for key in ("PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV", "PIP_TARGET", "PIP_PREFIX", "PIP_USER"):
+    for key in (
+        "PYTHONPATH",
+        "PYTHONHOME",
+        "VIRTUAL_ENV",
+        "PIP_TARGET",
+        "PIP_PREFIX",
+        "PIP_USER",
+    ):
         env.pop(key, None)
     env.update(overrides)
     result = subprocess.run(
@@ -136,7 +143,9 @@ def verify(args):
     dist = ROOT / "dist"
     generated = [dist, ROOT / "build", ROOT / "src/smfvi_gf.egg-info"]
     if any(p.exists() for p in generated):
-        raise FileExistsError("Build from a clean tree to avoid overwriting existing artifacts")
+        raise FileExistsError(
+            "Build from a clean tree to avoid overwriting existing artifacts"
+        )
     try:
         run(
             sys.executable,
@@ -154,7 +163,19 @@ def verify(args):
         )
         (wheel,) = dist.glob("smfvi_gf-*.whl")
         with zipfile.ZipFile(wheel) as z:
+            assert (
+                z.read("smfvi_gf-1.0.0.dist-info/licenses/LICENSE")
+                == (ROOT / "LICENSE").read_bytes()
+            )
+            assert b"License-Expression: MIT" in z.read(
+                "smfvi_gf-1.0.0.dist-info/METADATA"
+            )
             for name in (
+                "smfvi_fast_ops",
+                "m5/__init__",
+                "m5/design",
+                "m5/panels",
+                "m5/certificate",
                 "model_smfvi_gf",
                 "c1",
                 "gauge_theory",
@@ -163,13 +184,17 @@ def verify(args):
             ):
                 path = f"smfvi_ft/{name}.py"
                 assert z.read(path) == (ROOT / "src" / path).read_bytes()
-        with tempfile.TemporaryDirectory(prefix="smfvi-m4b-install-", dir=OUTSIDE) as temp:
+        with tempfile.TemporaryDirectory(
+            prefix="smfvi-m4b-install-", dir=OUTSIDE
+        ) as temp:
             home = Path(temp)
             run(sys.executable, "-I", "-m", "venv", home)
             py, cli = home / "bin/python", home / "bin/smfvi-gf"
             install = [py, "-I", "-m", "pip", "install", "--no-compile"]
             if args.wheelhouse:
-                install.extend(["--no-index", "--find-links", args.wheelhouse.resolve()])
+                install.extend(
+                    ["--no-index", "--find-links", args.wheelhouse.resolve()]
+                )
             run(*install, wheel)
             run(py, "-I", "-m", "pip", "check")
             saved = home / "quickstart.h5ad"
@@ -196,27 +221,60 @@ def verify(args):
                     "benchmark_exit_code": 0,
                 },
             )
+            # Execute every tutorial cell in a new process outside the checkout,
+            # using only the installed wheel and its primary dependencies.
+            examples = {}
+            for notebook in sorted((ROOT / "tutorials").glob("*.ipynb")):
+                cells = json.loads(notebook.read_text())["cells"]
+                program = "\n\n".join(
+                    "".join(c["source"]) for c in cells if c["cell_type"] == "code"
+                )
+                run(py, "-I", "-Werror", "-c", program)
+                examples[notebook.name] = hashlib.sha256(
+                    notebook.read_bytes()
+                ).hexdigest()
+            assert len(examples) >= 2
+            receipt["tutorials_executed"] = examples
+            receipt["license"] = "MIT"
             if args.spatialdata:
                 run(*install, f"{wheel}[spatialdata]")
                 run(py, "-I", "-m", "pip", "check")
-                receipt["spatialdata_official"] = run(py, "-I", "-c", OFFICIAL, capture=True)
+                receipt["spatialdata_official"] = run(
+                    py, "-I", "-c", OFFICIAL, capture=True
+                )
+        if args.export_dir:
+            args.export_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(wheel, args.export_dir / wheel.name)
     finally:
         for path in generated:
             if path.exists():
                 shutil.rmtree(path)
     assert not home.exists() and not any(p.exists() for p in generated)
     receipt["temporary_venv_and_build_removed"] = True
-    dest = ROOT / "results/m4b_install_verification.json"
-    dest.write_text(json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    dest = args.receipt
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(
+        json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    )
     print(dest.read_text())
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--spatialdata", action="store_true", help="Also install and verify the official extra"
+        "--spatialdata",
+        action="store_true",
+        help="Also install and verify the official extra",
     )
     parser.add_argument(
         "--wheelhouse", type=Path, help="Install entirely from a local wheel directory"
+    )
+    parser.add_argument(
+        "--receipt",
+        type=Path,
+        default=ROOT / "results/release_install_verification.json",
+    )
+    parser.add_argument(
+        "--export-dir", type=Path, help="Keep a copy of the tested wheel"
     )
     verify(parser.parse_args())
