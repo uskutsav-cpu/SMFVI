@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a self-contained, interactive HTML Results Explorer (`results/SMFVI_GF_Explorer.html`)
-unifying publication figures, the M2 and M4a experiments, filterable tables, Lean 4 verified
+unifying publication figures, the M2, M4a and M5 experiments, filterable tables, Lean 4 verified
 identifiability proofs, and Phase 0-4 diagnostic findings.
 """
 
@@ -60,8 +60,10 @@ def df_to_html_table(df: pd.DataFrame, table_id: str, float_fmt: str = "{:.4f}")
 def build_explorer():
     from m2_explorer import fragment
     from m4a_explorer import fragment as m4a_fragment
+    from m5_explorer import fragment as m5_fragment
     official_m2 = fragment()
     sparse_m4a = m4a_fragment()
+    transfer_m5 = m5_fragment()
     # Load verified summary tables
     p0_3w = pd.read_csv(RES_DIR / "phase0" / "gse293065_three_way_mse_decomposition.csv")
     p2a = pd.read_csv(RES_DIR / "phase2" / "exp2a_nontriviality_controls.csv")
@@ -202,13 +204,14 @@ def build_explorer():
   input.filter {{ background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 280px; margin-bottom: 8px; font-size: 13px; }}
   pre {{ background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; color: #a7f3d0; max-height: 520px; }}
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
-  body:has(#tab9.active, #tabM4a.active) .kpis {{ display:none; }}
-  #tab9, #tabM4a {{ border-radius:10px;overflow:hidden; }}
+  body:has(#tab9.active, #tabM4a.active, #tabM5.active) .kpis {{ display:none; }}
+  #tab9, #tabM4a, #tabM5 {{ border-radius:10px;overflow:hidden; }}
+  #tabM5 {{ scroll-margin-top:160px; }}
   nav button:focus-visible {{ outline:3px solid #facc15;outline-offset:2px; }}
   @media(max-width:760px) {{
     header {{ padding:14px 16px; }}
     header h1 {{ font-size:17px; }}
-    body:has(#tabM4a.active) header p {{ display:none; }}
+    body:has(#tabM4a.active, #tabM5.active) header p {{ display:none; }}
     nav {{ position:static;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px; }}
     nav button {{ white-space:nowrap;padding:8px 10px; }}
     main {{ padding:12px 6px 30px; }}
@@ -219,7 +222,7 @@ def build_explorer():
 <body>
 <header>
   <h1>SMFVI × Feature Topology</h1>
-  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. Earlier figures retain their original model IDs and comparators.</p>
+  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. M5 tests hidden-gene transfer across spatial scales. Earlier figures retain their original model IDs and comparators.</p>
 </header>
 
 <div class="kpis">
@@ -233,6 +236,7 @@ def build_explorer():
 
 <nav aria-label="Milestones and figures">
   <button class="active" onclick="showTab('tabM4a', this)">Fig 8 · M4a sparse diffusion</button>
+  <button id="navM5" onclick="showTab('tabM5', this)">Fig 8 · M5 gene transfer</button>
   <button onclick="showTab('tab9', this)">M2 · Official benchmarks</button>
   <button onclick="showTab('tab1', this)">Fig 1 · Unified Framework</button>
   <button onclick="showTab('tab2', this)">Fig 2 · Gauge Identifiability</button>
@@ -241,12 +245,15 @@ def build_explorer():
   <button onclick="showTab('tab5', this)">Fig 5 · Real Tissues &amp; scIB</button>
   <button onclick="showTab('tab7', this)">Fig 6 · M1 Forensic Hardening</button>
   <button onclick="showTab('tab8', this)">Fig 7 · M3 Field Blind-Spot Audit</button>
-  <button onclick="showTab('tab6', this)">Lean 4 Proofs (22) &amp; Phase 0</button>
+  <button onclick="showTab('tab6', this)">Lean 4 Proofs (43) &amp; Phase 0</button>
 </nav>
 
 <main>
   <section id="tabM4a" class="tab active">
     {sparse_m4a}
+  </section>
+  <section id="tabM5" class="tab">
+    {transfer_m5}
   </section>
   <section id="tab9" class="tab">
     {official_m2}
@@ -349,6 +356,11 @@ def build_explorer():
       <pre>{lean_code}</pre>
     </div>
     <div class="card">
+      <h2>Identifiability and resolution · 21 M5 theorems <span class="badge">Lean 4.15</span></h2>
+      <p>The first resolving budget, linear dimension obstruction, sharp noisy block limit and conditional transfer bound are checked separately from the gauge results.</p>
+      <pre id="lean-resolution"></pre>
+    </div>
+    <div class="card">
       <h2>Phase 0 · Exact Three-Way Orthogonal MSE Decomposition (GSE293065 Frozen Curated Checkpoints)</h2>
       {df_to_html_table(p0_3w, 'tbl_p0')}
     </div>
@@ -356,6 +368,7 @@ def build_explorer():
 </main>
 
 <script>
+document.getElementById('lean-resolution').textContent = document.getElementById('m5-proof').textContent;
 function showTab(id, btn) {{
   document.querySelectorAll('section.tab').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('body > nav > button').forEach(b => {{
@@ -367,6 +380,11 @@ function showTab(id, btn) {{
 }}
 document.querySelectorAll('body > nav > button').forEach(b =>
   b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
+function openTransferFromLink() {{
+  if (location.hash === '#tabM5') showTab('tabM5', document.getElementById('navM5'));
+}}
+window.addEventListener('hashchange', openTransferFromLink);
+openTransferFromLink();
 function filterTable(tid, q) {{
   const qq = q.toLowerCase();
   document.querySelectorAll('#' + tid + ' tbody tr').forEach(tr => {{
