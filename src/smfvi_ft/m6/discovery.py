@@ -15,7 +15,7 @@ import json
 import numpy as np
 
 from ..m2.protocol import digest
-from .common import (CACHE, CONTROL, METHODS, RESULT, SEEDS, check, dump, records, sha, table)
+from .common import CACHE, CONTROL, METHODS, RESULT, SEEDS, check, dump, records, sha, table
 from .spatial_data import panel_names
 from .states import Discovery, holm
 
@@ -90,6 +90,8 @@ def readout_comparison(stats, sections):
 
 
 def assemble():
+    from .field import PARAMETERS, source_hashes
+    sources = source_hashes()
     sections = [s for s in records(RESULT / "sections.csv") if int(s["included"])]
     genes = np.concatenate(panel_names()[:2])
     runs, stats, receipts, contrasts, tests, fractions, held, centers = ([] for _ in range(8))
@@ -97,6 +99,10 @@ def assemble():
     for method in METHODS:
         meta, data = load_patches(sections, method)
         for s in meta:
+            check(s["sparse_sha256"] == sources["sparse"], "sparse operator changed")
+            if method == "SMFVI_GF":
+                check(all(r["sources"] == sources and r["parameters"] == PARAMETERS for r in s["fits"]),
+                      "inconsistent field implementation")
             stats.append(s["stats"])
             runs.extend(s["seeds"])
             receipts.extend(s["fits"])

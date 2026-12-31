@@ -30,10 +30,14 @@ RULES = dict(primary=PRIMARY_TEST, risk="positive = lung-associated, never rever
 
 def evidence():
     sources = [ROOT / "M6_PROTOCOL.md", ROOT / "data/gse293065_compact/manifest.json"]
+    sources += sorted((ROOT / "data/gse293065_compact").glob("GSM*.npz"))
+    sources += [ROOT / "results/m2/smoke_receipts.json"]
+    sources += [ROOT / "src/smfvi_ft/m2" / (s+".py") for s in
+                ("cache", "embedding", "native", "neighbors", "protocol", "variational")]
     sources += [ROOT / "scripts" / f"m6_{s}" for s in
                 ("prepare.py", "field.py", "official.py", "official.sh", "domains.py", "freeze.py", "cox.R")]
     sources += [ROOT / "src/smfvi_ft/m6" / (s+".py") for s in
-                ("common", "field", "spatial_data", "smfvi_fast_ops", "spatial_eval", "states", "discovery",
+                ("common", "lock", "field", "spatial_data", "smfvi_fast_ops", "spatial_eval", "states", "discovery",
                  "survival", "validation", "scoring")]
     sources += [RESULT / f for f in ("workspace_qc.csv", "pilot_diagnostics.csv", "discovery_provenance.json", "sections.csv",
                                      "gene_panels.json", "input_manifest.csv", "fit_receipts.json",

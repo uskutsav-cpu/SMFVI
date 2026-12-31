@@ -4,7 +4,7 @@
 
 This is a retrospective study of public expression measurements. The unit for clinical inference is a patient. The first stage uses only [GSE293065](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293065). The second stage starts only after the full signed vectors, this plan and the discovery inputs have been hashed in `results/m6_locked_signatures.json` and committed on the feature branch. This is a repository time stamp for a pre-specified analysis of already public data. There is no prospective trial registration.
 
-A higher score always means a more lung-associated spatial program. A negative log hazard ratio or an AUC below 0.5 stays in that direction. All statistical tests are two-sided unless specified otherwise. There is one primary test, the unadjusted continuous SMFVI-GF score for overall survival in TARGET-OS. Use 0.05 for that test. Report all estimates, including discordant results, missing measures and baseline ties. Control separate secondary families using Holm's method. No selection by validation performance is allowed.
+A higher signed score means a more lung-associated program. For the separate unsigned proliferation control, a higher score means higher expression of its eight genes. A negative log hazard ratio or an AUC below 0.5 stays in that direction. All statistical tests are two-sided unless specified otherwise. There is one primary test, the unadjusted continuous SMFVI-GF score for overall survival in TARGET-OS. Use 0.05 for that test. Report all estimates, including discordant results, missing measures and baseline ties. Control separate secondary families using Holm's method. No selection by validation performance is allowed.
 
 ## Spatial cohort
 
@@ -42,6 +42,10 @@ Within each cohort uppercase and trim symbols, exclude ambiguous and missing map
 * Plot Kaplan–Meier curves with censoring and numbers at risk. Split once at the cohort median (high strictly above it). Use quantiles 1/3 and 2/3, assigning equality to the lower category. Report two-group log-rank, three-group omnibus and one-degree-of-freedom ordered log-rank trend. Use no outcome-based cutpoint. Report AUC for the fixed high-score direction in the GSE21257 five-year comparison and the two-sided Mann–Whitney p with tie correction.
 * For each eligible score and cohort, draw 1,000 random sets without replacement within a draw. Match the mean expression decile of each represented gene among varying genes of the 401-gene discovery panel, retain its signed coefficient and exclude the score's own genes. Use the nearest nonempty decile if exhausted. Fix independent seeds from cohort and score names. Report match quality, null distribution and empirical p = (1 + number at least as extreme)/1,001 for absolute univariate Wald z and absolute AUC distance from 0.5. Compare with the proliferation score directly. A smaller p than another method does not prove superiority.
 * For each cohort and endpoint, adjust across all secondary scores using Holm, excluding only the single primary hypothesis from its family. Report raw and adjusted values. Interpret the many corroborating endpoints as exploratory. Results are cohort-level associations and cannot guide individual treatment.
+
+### Comparing discrimination
+
+Report uncertainty for the pre-specified fixed-direction Harrell C and five-year AUC using 2,000 paired patient bootstrap draws. Use the exact same draw for all scores. For C, sample patients with replacement (seeds 6011 for TARGET-OS and 6012 for GSE21257). For AUC, resample within the published binary groups (seed 6013). Report the estimate and 95% percentile interval, along with paired differences from the proliferation control and between GF and each comparator. These are descriptive intervals conditional on the cohort scores, without additional hypothesis tests. No re-fitting, thresholding or direction changes enter this comparison.
 
 ## Pre-lock implementation notes
 

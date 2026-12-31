@@ -229,3 +229,29 @@ def test_m6_fixed_cuts_km_and_auc_direction():
     tied = np.array([0., 1., 1., 2.])
     np.testing.assert_allclose(auc_batch(case, [tied, -tied]), [.125, .875])
     assert metastasis(case, tied)["auc"] == .125
+
+
+def test_m6_paired_discrimination_against_resampled_patients():
+    from smfvi_ft.m6.survival import paired_discrimination
+    seed = 6012
+    rng = np.random.default_rng(544)
+    n = 20
+    t = rng.integers(0, 10, n)
+    e = np.array([1, 1, 0, 1, 0] * 4)
+    a, b = rng.integers(0, 12, size=(2, n))
+    scores = dict(SMFVI_GF=a, Proliferation=b, Same=a.copy())
+    c = paired_discrimination(scores, time=t, event=e, seed=seed)
+    assert c["SMFVI_GF"]["fixed"] == pytest.approx(c_index(t, e, a))
+    assert c["Same"]["gf_minus_score"] == c["Same"]["gf_minus_score_hi"] == 0
+    assert c["SMFVI_GF"]["minus_proliferation_lo"] == c["Proliferation"]["gf_minus_score_lo"]
+    rng = np.random.default_rng(seed)
+    delta = []
+    for counts in rng.multinomial(n, np.full(n, 1/n), size=2000):
+        k = np.repeat(np.arange(n), counts)
+        delta.append(c_index(t[k], e[k], a[k])-c_index(t[k], e[k], b[k]))
+    np.testing.assert_allclose([c["Proliferation"][k] for k in ("gf_minus_score_lo", "gf_minus_score_hi")],
+                               np.quantile(delta, [.025, .975]))
+    roc = paired_discrimination(scores, case=e, seed=seed)
+    assert roc["SMFVI_GF"]["fixed"] == pytest.approx(roc_auc_score(e, a))
+    assert roc["SMFVI_GF"]["minus_proliferation"] == pytest.approx(roc_auc_score(e, a)-roc_auc_score(e, b))
+    assert roc["Proliferation"]["minus_proliferation_hi"] == 0 and roc["Same"]["informative"] == 2000

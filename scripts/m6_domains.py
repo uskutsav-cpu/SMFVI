@@ -20,6 +20,7 @@ from threadpoolctl import threadpool_limits
 
 from smfvi_ft.m2.protocol import digest
 from smfvi_ft.m6.common import (CACHE, METHODS, RESULT, SEEDS, check, fingerprint, records, sha, threads)
+from smfvi_ft import sparse_diffusion
 from smfvi_ft.m6 import smfvi_fast_ops, spatial_eval, spatial_data
 
 
@@ -29,7 +30,7 @@ def main():
     parser.add_argument("--gsm", action="append")
     args = parser.parse_args()
     threads()
-    modules = [smfvi_fast_ops, spatial_eval, spatial_data]
+    modules = [smfvi_fast_ops, spatial_eval, spatial_data, sparse_diffusion]
     version = fingerprint({m.__name__: sha(Path(m.__file__)) for m in modules})
     for method in (args.method or METHODS):
         path = CACHE / "patches" / method
@@ -50,7 +51,8 @@ def main():
                     check(record["sha256"] == digest(d), "stale patches")
                     continue
             data, stats, seeds, receipts = spatial_eval.evaluate(row, method)
-            record = dict(stats=stats, seeds=seeds, fits=receipts, key=key, sha256=digest(data))
+            record = dict(stats=stats, seeds=seeds, fits=receipts, key=key, sha256=digest(data),
+                          sparse_sha256=sha(Path(sparse_diffusion.__file__)))
             temp = file.with_suffix(".tmp.npz")
             np.savez_compressed(temp, metadata=json.dumps(record, sort_keys=True, allow_nan=False), **data)
             temp.replace(file)

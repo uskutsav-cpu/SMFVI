@@ -23,7 +23,8 @@ from .common import CACHE, ROOT, RESULT, check, dump, table, records
 from .lock import NAMES
 from .scoring import coverage, panel_matrix, score, empirical
 from .states import holm
-from .survival import auc_batch, c_index, cox_batch, km_curve, logrank, metastasis, strata
+from .survival import (auc_batch, c_index, cox_batch, km_curve, logrank, metastasis,
+                       paired_discrimination, strata)
 
 COX_COLUMNS = ("beta", "se", "hr", "lower", "upper", "wald_z", "p", "c_index", "fixed_c",
                "ph_score_p", "ph_global_p")
@@ -91,7 +92,7 @@ def evaluate_clinical(doc, cohorts, *, directory=None, staging=None):
     panel = json.loads((RESULT / "gene_panels.json").read_text())
     allowed = panel["view_A"] + panel["view_B"]
     models, km, curves, metastases, roc, controls, matches, missing = ([] for _ in range(8))
-    arrays, crosschecks = {}, {}
+    arrays, crosschecks, comparisons = {}, {}, []
     check([c.name for c in cohorts] == ["TARGET-OS", "GSE21257"], "cohort order")
     for cohort in cohorts:
         name = cohort.name
@@ -114,6 +115,14 @@ def evaluate_clinical(doc, cohorts, *, directory=None, staging=None):
             matches.append(dict(cohort=name, signature=signature, universe=len(x["genes"]), **info))
             arrays[key + "__draws"] = draws.astype(np.uint16)
         check("Proliferation" in scores, "proliferation control unavailable")
+        paired = paired_discrimination({k: v[use] for k, v in scores.items()}, time=time, event=event,
+                                       seed=6011 if name == "TARGET-OS" else 6012)
+        comparisons.extend(dict(cohort=name, endpoint="Harrell_C", signature=k, **row)
+                           for k, row in paired.items())
+        if cohort.case is not None:
+            paired = paired_discrimination(scores, seed=6013, case=cohort.case)
+            comparisons.extend(dict(cohort=name, endpoint="metastasis_AUC", signature=k, **row)
+                               for k, row in paired.items())
         for signature, full in scores.items():
             ident = dict(cohort=name, signature=signature)
             key = name + "__" + signature
@@ -182,7 +191,7 @@ def evaluate_clinical(doc, cohorts, *, directory=None, staging=None):
     adjust(controls, lambda r: (r["cohort"], r["endpoint"]), "empirical_p")
     for label, rows in (("cox", fits), ("logrank", km), ("km_curves", curves),
                         ("metastasis", metastases), ("roc", roc), ("matched_null", controls),
-                        ("coverage", matches)):
+                        ("coverage", matches), ("paired_discrimination", comparisons)):
         table(output/(label+".csv"), rows)
     dump(output/"validation_checks.json", dict(lock_sha256=doc["sha256"], software=version,
          univariate_crosschecks=len(crosschecks), comparisons=len(discrepancies),

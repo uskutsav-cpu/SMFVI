@@ -161,3 +161,58 @@ def metastasis(case, scores):
     lo, hi = np.clip(auc + norm.ppf(.975)*np.array([-se, se]), 0., 1.)
     return dict(cases=len(pos), controls=len(neg), auc=auc, lower=float(lo), upper=float(hi),
                 mann_whitney_u=float(u.statistic), p=float(u.pvalue))
+
+
+def paired_discrimination(scores, *, seed, time=None, event=None, case=None):
+    """Paired patient bootstrap of fixed-direction C or AUC. No marker or Cox refit.
+
+    A multinomial draw counts how often each patient appears in a resample.
+    The product of two counts gives the multiplicity of that pair. AUC draws
+    preserve the original numbers of cases and controls in an outcome-selected
+    study. Intervals are descriptive, conditional on each scored cohort.
+    """
+    rng = np.random.default_rng(seed)
+    reps = 2000
+    if case is None:
+        t, e = outcome(time, event)
+        n = len(t)
+        pairs = e[:, None] & ((t[:, None] < t[None, :]) |
+                             ((t[:, None] == t[None, :]) & ~e[None, :]))
+        groups = [np.arange(n)]
+    else:
+        y = np.asarray(case)
+        check(set(y) == {0, 1} and time is None and event is None, "binary outcome required")
+        n = len(y)
+        pairs = (y[:, None] == 1) & (y[None, :] == 0)
+        groups = [np.flatnonzero(y == i) for i in (0, 1)]
+    check(pairs.any(), "no comparable pairs")
+    freq = np.ones((reps+1, n), float)
+    for idx in groups:
+        freq[1:, idx] = rng.multinomial(len(idx), np.full(len(idx), 1./len(idx)), size=reps)
+
+    def aggregate(matrix):
+        return np.sum((freq @ matrix) * freq, axis=1)
+
+    denom = aggregate(pairs)
+    valid = denom > 0
+    check(valid[0] and valid.sum() > .99*reps, "too few informative resamples")
+    values = {}
+    for name, raw in scores.items():
+        v = np.asarray(raw, float)
+        check(v.shape == (n,) and np.isfinite(v).all(), "pairing axis")
+        credit = (1+np.sign(v[:, None]-v[None, :])) * .5
+        values[name] = aggregate(pairs * credit)[valid] / denom[valid]
+        point = c_index(time, event, v) if case is None else auc_batch(case, v)[0]
+        check(np.isclose(values[name][0], point), "paired estimator disagrees")
+    out = {}
+    for name, v in values.items():
+        row = dict(n=n, seed=seed, resamples=reps, informative=len(v)-1)
+        for key, data in (("fixed", v), ("minus_proliferation", v-values["Proliferation"]),
+                          ("gf_minus_score", values.get("SMFVI_GF", np.full_like(v, np.nan))-v)):
+            if np.isfinite(data).all():
+                low, high = np.quantile(data[1:], [.025, .975])
+                row.update({key: data[0], key+"_lo": low, key+"_hi": high})
+            else:
+                row.update({key: None, key+"_lo": None, key+"_hi": None})
+        out[name] = row
+    return out
