@@ -255,3 +255,16 @@ def test_m6_paired_discrimination_against_resampled_patients():
     assert roc["SMFVI_GF"]["fixed"] == pytest.approx(roc_auc_score(e, a))
     assert roc["SMFVI_GF"]["minus_proliferation"] == pytest.approx(roc_auc_score(e, a)-roc_auc_score(e, b))
     assert roc["Proliferation"]["minus_proliferation_hi"] == 0 and roc["Same"]["informative"] == 2000
+
+
+def test_m6_symbol_join_keeps_locked_spelling():
+    genes = np.concatenate(panel_names()[:2]).tolist()
+    assert "C5orf46" in genes
+    values = np.random.default_rng(694).normal(size=(len(genes), 5))
+    same = panel_matrix(genes, values, genes)
+    upper = panel_matrix([" " + s.upper() + " " for s in genes], values, genes)
+    for key in ("genes", "expr", "average", "bins"):
+        np.testing.assert_array_equal(same[key], upper[key])
+    assert coverage({"C5orf46": 1.}, upper)["mass"] == 1.
+    with pytest.raises(ValueError, match="duplicate"):
+        panel_matrix(genes+["C5ORF46"], np.vstack([values, values[0]]), genes)

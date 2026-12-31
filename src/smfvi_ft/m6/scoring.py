@@ -25,12 +25,17 @@ def standard(x):
     return (x - x.mean(axis=-1, keepdims=True)) / scale
 
 
+def symbol_key(symbol):
+    return str(symbol).strip().upper()
+
+
 def panel_matrix(symbols, expression, panel):
-    """Uppercase exact symbols, no alias guessing. Input has one row per symbol."""
-    symbols = list(symbols)
+    """Join on uppercase keys, retaining the discovery spelling and the locked slot order."""
+    symbols = [symbol_key(x) for x in symbols]
     check(len(set(symbols)) == len(symbols) == len(expression), "resolve duplicate symbols first")
-    check(len(panel) == len(set(panel)) == RULES["null_universe"], "wrong model universe")
-    rows = dict(zip(symbols, expression, strict=True))
+    official = {symbol_key(g): g for g in panel}
+    check(len(panel) == len(official) == RULES["null_universe"], "wrong model universe")
+    rows = {official[s]: a for s, a in zip(symbols, expression, strict=True) if s in official}
     genes = sorted(g for g in panel if g in rows and np.isfinite(rows[g]).all()
                    and np.std(rows[g], ddof=1) > 1e-12)
     check(len(genes) >= 50, "insufficient assay mapping")
