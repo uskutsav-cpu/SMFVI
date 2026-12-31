@@ -353,3 +353,27 @@ def test_m6_archive_checks_the_released_hash_even_when_the_local_index_is_edited
     receipt["sha256"] = sha(path)
     with pytest.raises(ValueError, match="release archive mismatch"):
         arch.verify()
+
+
+def test_m6_reproduction_detects_numeric_categorical_and_draw_changes(tmp_path, monkeypatch):
+    from smfvi_ft.m6.common import ROOT
+    monkeypatch.syspath_prepend(str(ROOT/"scripts"))
+    from m6_validate import compare_csv, compare_controls
+    a, b = tmp_path/"a.csv", tmp_path/"b.csv"
+    a.write_text("score,status\n0.338,ok\n")
+    b.write_text("score,status\n0.3380000001,ok\n")
+    assert compare_csv(a, b)["max_absolute_error"] < 2e-10
+    b.write_text("score,status\n0.38,ok\n")
+    with pytest.raises(ValueError, match="estimate changed"):
+        compare_csv(a, b)
+    b.write_text("score,status\n0.338,failed\n")
+    with pytest.raises(ValueError, match="non-numeric discrepancy"):
+        compare_csv(a, b)
+    x, y = tmp_path/"x.npz", tmp_path/"y.npz"
+    common = dict(names=np.array(["a", "b", "c"]), z=np.array([.16, np.nan]))
+    np.savez(x, **common, draws=np.array([[1, 2], [0, 2]]))
+    np.savez(y, **common, draws=np.array([[1, 2], [0, 2]]))
+    assert compare_controls(x, y) == dict(arrays=3, max_absolute_error=0.)
+    np.savez(y, **common, draws=np.array([[1, 2], [2, 0]]))
+    with pytest.raises(ValueError, match="control draws changed"):
+        compare_controls(x, y)

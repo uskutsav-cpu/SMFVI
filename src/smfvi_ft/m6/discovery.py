@@ -17,7 +17,7 @@ import platform
 import numpy as np
 
 from ..m2.protocol import digest
-from .common import (CACHE, CONTROL, LOCK, LUNG, METHODS, PRIMARY, RESULT, SEEDS, check, dump, records,
+from .common import (CACHE, CONTROL, LOCK, LUNG, METHODS, PRIMARY, RESULT, ROOT, SEEDS, check, dump, records,
                      sha, table, threads)
 from .spatial_data import panel_names
 from .states import Discovery, holm
@@ -120,11 +120,15 @@ def assemble():
     from .field import PARAMETERS, source_hashes
     check(not LOCK.exists(), "locked release cannot be overwritten, use scripts/m6_replay.py")
     sources = source_hashes()
+    canonical = {p: sha(ROOT/p) for p in ("src/smfvi_ft/c1.py", "src/smfvi_ft/gauge_theory.py",
+                                          "src/smfvi_ft/model_smfvi_gf.py", "src/smfvi_ft/sparse_diffusion.py")}
+    for key, module in (("c1", "c1"), ("model", "model_smfvi_gf"), ("sparse", "sparse_diffusion")):
+        check(sources[key] == canonical[f"src/smfvi_ft/{module}.py"], "different canonical implementation")
     sections = [s for s in records(RESULT / "sections.csv") if int(s["included"])]
     packages = ("torch", "numpy", "scipy", "scikit-learn", "ripser", "gudhi", "threadpoolctl")
     dump(RESULT/"engine.json", dict(python=platform.python_version(), architecture=platform.machine(),
          platform=platform.system(), versions={name: version(name) for name in packages},
-         field_sources=sources, field_parameters=PARAMETERS, threads=threads()))
+         field_sources=sources, canonical_sha256=canonical, field_parameters=PARAMETERS, threads=threads()))
     genes = np.concatenate(panel_names()[:2])
     runs, stats, receipts, contrasts, tests, fractions, held, centers = ([] for _ in range(8))
     atlas, nulls, paths, weights, markers = {}, {}, {}, {}, []

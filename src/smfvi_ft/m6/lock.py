@@ -11,6 +11,7 @@ if torch.get_num_interop_threads() != 1:
     torch.set_num_interop_threads(1)
 
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import subprocess
 
@@ -125,6 +126,12 @@ def require_commit(commit):
     inventory = set(git("ls-tree", "-r", "--name-only", "-z", commit).decode().split("\0"))
     check(set(doc["files"]) <= inventory, "uncommitted evidence")
     git("diff", "--quiet", commit, "--", *doc["files"])
+    # The engine is shared with subsequent milestones. Pin its discovery
+    # revision in Git without requiring future releases to stop evolving.
+    engine = json.loads((RESULT/"engine.json").read_text())
+    for rel, digest in engine["canonical_sha256"].items():
+        check(rel in inventory and sha256(git("show", commit + ":" + rel)).hexdigest() == digest,
+              f"canonical source mismatch in the lock commit {rel}")
     stored = git("show", commit + ":" + path)
     check(stored == LOCK.read_bytes(), "lock differs from recorded Git object")
     return doc
