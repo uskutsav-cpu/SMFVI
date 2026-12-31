@@ -1,0 +1,10 @@
+model_id,paradigm,provenance_tier,repository_or_package,git_sha_or_version,implementation,source_or_weights_sha256_16,verified_runtime_artifacts
+SpaMosaic,Mosaic GNN,official_external_package,https://github.com/JinmiaoChenLab/SpaMosaic.git,cc1336755de8d1ddd1337b3cd67c9d41a61c2cb4,spamosaic.framework.SpaMosaic,454f7c2be9083791,8
+SpatialGlue,Dual-Attn GNN,official_external_package,https://github.com/JinmiaoChenLab/SpatialGlue.git,7c976d811d27ace51ce47ae0ad94a068a7d222fa,SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue,ecfffa9d6698a11a,7
+SpatialGlue_3M,Tri-Modal Attn GNN,official_external_package,https://github.com/JinmiaoChenLab/SpatialGlue_3M.git,10d2f41f56902c80f5d038e9f75e123929f2db3b,SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue,3bb09d38e9215596,1
+MISO,MLP-Spectral,official_external_package,https://github.com/kpcoleman/miso.git,1252c6f4b280a0fd303c2a3e131e68b379acb3a6,miso.model.Miso,098e5c0a948e2245,8
+scVI,VAE (scvi-tools),official_external_package,pypi:scvi-tools,scvi-tools==1.5.3,scvi.model._scvi.SCVI,b9c27545170b1598,8
+totalVI,VAE (scvi-tools),official_external_package,pypi:scvi-tools,scvi-tools==1.5.3,scvi.model._totalvi.TOTALVI,1455dc7efa83ee22,5
+MultiVI,VAE (scvi-tools),official_external_package,pypi:scvi-tools,scvi-tools==1.5.3,scvi.model._multivi.MULTIVI,aaa483b468817d1c,3
+MEFISTO,Spatial GP (mofapy2),official_external_package,pypi:mofapy2,mofapy2==0.7.5,mofapy2.run.entry_point.entry_point,b8f4de43c7ea6454,8
+Nicheformer,Foundation Model,official_pretrained_foundation_model,huggingface:theislab/Nicheformer,0ba4ba162f9ad3d6c8b713761954c31be2fa69ed,theislab/Nicheformer:modeling_nicheformer.NicheformerForMaskedLM,65fff02ac9bdd978,1

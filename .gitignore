@@ -6,3 +6,4 @@ archives/
 repos/
 *.egg-info/
 .venv/
+results/m3/nicheformer_cache/

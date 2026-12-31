@@ -1,0 +1,52 @@
+{
+  "scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 10.872,
+    "seed": 29
+  },
+  "MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 25.368,
+    "seed": 29
+  },
+  "SpatialGlue": {
+    "model": "SpatialGlue",
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "package": "SpatialGlue",
+    "version": "git:7c976d811d27",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/glue/lib/python3.13/site-packages/SpatialGlue/SpatialGlue_pyG.py",
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "elapsed_s": 31.328,
+    "seed": 29
+  },
+  "SpaMosaic": {
+    "model": "SpaMosaic",
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "package": "spamosaic",
+    "version": "git:cc1336755de8",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/spamosaic/lib/python3.13/site-packages/spamosaic/framework.py",
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "elapsed_s": 5.825,
+    "seed": 29
+  },
+  "MISO": {
+    "model": "MISO",
+    "implementation": "miso.model.Miso",
+    "package": "miso",
+    "version": "git:1252c6f4b280",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/miso/lib/python3.13/site-packages/miso/model.py",
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "elapsed_s": 46.44,
+    "seed": 29
+  }
+}
