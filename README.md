@@ -35,6 +35,22 @@ Run `python scripts/m5_certificate.py --demo` to try the certificate without an 
 
 [![M5 Figure 8. Identifiability, synthetic and real transfer scores, and held-out expression maps](results/figures/fig8_m5_identifiability_resolution.png)](results/figures/fig8_m5_identifiability_resolution.svg)
 
+## M5b · Registered coarsening at 2×2 and 3×3
+
+[Protocol and full results](M5B_PROTOCOL.md) · [Figure 8b](results/figures/fig8b_m5b_registered_superres.pdf) · [Offline marker maps](results/SMFVI_GF_Explorer.html#tabM5b) · [Runs](results/m5b_registered_superres_runs.csv) · [Paired tests](results/m5b_registered_superres_stats.json) · [Certificate comparison](results/m5b_registered_vs_unregistered_certificate.csv)
+
+**Shared genes helped recover detail beyond coarse interpolation.** We hid 160 or 120 of 200 genes on native E13 embryo, tonsil and spleen grids. Only the training regions contributed to coarse counts. Each of 180 designs had an independent refit with all hidden entries set to one million. Every prediction stayed identical.
+
+| Study | Coarse r | Ridge r | Original SMFVI r | GF r | Operator pass | Certified gene–design pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| M5 unregistered | — | 0.330 | — | 0.252 | 361/375 | 0/18,000 |
+| M5b registered 2×2 | 0.177 | 0.370 | 0.468 | 0.413 | 50/90 | 0/12,600 |
+| M5b registered 3×3 | 0.153 | 0.280 | 0.458 | 0.394 | 0/90 | 0/12,600 |
+
+M5 reports r at 256 shared genes and certificates over five widths. M5b averages 20% and 40% overlap and uses the [multiscale bridge](src/smfvi_ft/model_smfvi_gf.py) via `SMFVI_GF.registered_superres(overlap_dim, out_dim)`. Its spatial r exceeded ridge in E13 and tonsil, and fell below ridge in spleen. Original SMFVI led on spatial r in all six comparisons. The bridge had the lowest H₁ distance in five. No paired difference cleared the Holm threshold. Source residuals ruled out the assumed noise budget in both studies. The cohorts, models and panels differ, so the change in ranking cannot be attributed to registration alone.
+
+[![Figure 8b. Transfer checks, paired tissue scores and held-out IGKC and Myh3 maps](results/figures/fig8b_m5b_registered_superres.png)](results/figures/fig8b_m5b_registered_superres.svg)
+
 ## M4a · Sparse diffusion and C1 preservation
 
 [Measurements and trade-offs](results/m4a/REPORT.md) · [Method and commands](M4A_PROTOCOL.md) · [Figure 8](results/figures/fig8_m4a_sparse_scaling.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html)
@@ -57,7 +73,7 @@ Five official method families cover 14 paired sections, three fully observed int
 
 ## Repository Structure
 
-- `PAPER_BLUEPRINT.md` — Complete manuscript blueprint with affine, nonlinear, and universal black-box counterfactual theorems, two-regime confounding, untouched 12-tissue confirmatory tables, decomposed scIB guardrails, Milestone 3 Field-Wide Blind-Spot Audit across 6 published paradigms, official provenance/checksum disclosures, and figure captions (`fig1`–`fig8`).
+- `PAPER_BLUEPRINT.md` — Complete manuscript blueprint with affine, nonlinear, and universal black-box counterfactual theorems, two-regime confounding, untouched 12-tissue confirmatory tables, decomposed scIB guardrails, Milestone 3 Field-Wide Blind-Spot Audit across 6 published paradigms, official provenance/checksum disclosures, and figure captions (`fig1`–`fig9`, including `fig8b`).
 - `audit_patient_collapse.md` — Phase 0 forensic audit of the 20,000× spatial variance collapse on GSE293065 (18 patients / 25 sections).
 - `formal/GaugeIdentifiability.lean` — Lean 4.15 machine-checked proofs (**22 theorems: 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms**) covering Continuous Affine Gauge Non-Identifiability ($\mathcal{G} = \mathcal{G}_{\text{tech}} \ltimes \mathcal{G}_{\text{shift}} \ltimes \mathcal{G}_{\text{mix}}$), Nonlinear Counterfactual Gauge Theory ($\mathcal{G}_{\text{nl}}$, fiberwise latent diffeomorphisms $\mathcal{G}_{\text{diff}}$, pointwise weighted C2-NL, rank-$R$ separable interaction certification, marginal vs. pointwise separation, injective link lifting, canonical orbit projection, exact Lipschitz $\epsilon$-stability), and **Milestone 3 Universal Black-Box, Foundation Context-Token & Low-Pass Collapse Certificates** (`blackbox_readout_gauge_invariance_and_shift`, `foundation_context_token_gauge_ambiguity`, `blackbox_canonical_c2nl_rescue_certificate`, `lowpass_collapse_preserves_coarse_destroys_fine`).
 - `formal/IdentifiabilityResolution.lean` and `src/smfvi_ft/transferability.py` implement the M5 resolution law, finite-noise limit and conditional transfer certificate.
@@ -68,10 +84,12 @@ Five official method families cover 14 paired sections, three fully observed int
 - `results/m3/` — Milestone 3 Field-Wide Blind-Spot Audit outputs: master blind-spot matrix across all 7 paradigms, universal black-box $\Delta_{\text{ID}}$ & 276/276 retraining-free Canonical C2-NL rescue tables, pretrained `theislab/Nicheformer` 7-cohort assay/modality context-token gauge orbits (`SHA-256: 65fff02a...`), Cohort 4 cross-paradigm ground-truth validation (`n = 162`), multi-scale physical-micron topological collapse census across 6 real tissues, paired statistical tests, and official git-SHA / PyPI / weight-checksum provenance manifest.
 - `results/m4a/` — Coupled graph timings, dense references, C1 controls, paired replay, Laplacian ablation and the frozen file manifest.
 - `results/m5/` — Phase grids, 560 real designs, 3,995 method evaluations, per-gene scores, canaries, [official SpaMosaic provenance](results/m5/baseline_provenance_audit.json) and marker maps.
+- `results/m5b/` — Registered pre-training checks, poisoned refits, gene scores, native marker maps and the [M5b release hashes](results/m5b/SHA256SUMS).
 - `results/m6/` — GSE293065 spatial atlas, full-section benchmark, validation tables, matched controls and [clinical source notes](results/m6/CLINICAL_SOURCES.md). The corresponding analyses are in `src/smfvi_ft/m6/` and `scripts/m6_*`.
 - `results/figures/` — Figures 1–9 in SVG, PDF and PNG. Figure 9 has a 400 dpi raster export.
-- `results/SMFVI_GF_Explorer.html` — Self-contained interactive results dashboard with embedded vector figures (`fig1`–`fig9`), sortable Phase 0–5, M1, M2, M3 Field-Wide Blind-Spot Audit and M4a measurement tables, official provenance checksums, M5 spatial maps and interactive certificates, M6 tissue maps and clinical comparisons, and all 43 Lean 4.15 proofs.
+- `results/SMFVI_GF_Explorer.html` — Self-contained interactive results dashboard with embedded vector figures (`fig1`–`fig9`), sortable Phase 0–5, M1, M2, M3 Field-Wide Blind-Spot Audit and M4a measurement tables, official provenance checksums, M5 spatial maps and interactive certificates, M5b registered marker maps and paired results, M6 tissue maps and clinical comparisons, and all 43 Lean 4.15 proofs.
 - `tests/test_m6_*.py` — Locked discovery inputs, patient separation, clinical readers, numerical agreement, matched gene sets, figures and both offline Explorers.
+- `tests/m5b/test_smfvi_ft_integrity.py` — Masking, sparse bridge, paired results, certificate and offline figure checks alongside the frozen top-level suite.
 - `tests/test_m5_*.py` — Resolution proofs, spectral bounds, poisoned targets, physical grids, paired inference and offline result files.
 - `tests/test_m4a_*.py` — Sparse and dense equivalence, autograd, a live 100,000-spot test, C1 controls, matched statistics, single-thread settings and offline assets.
 - `tests/test_smfvi_ft_integrity.py` — Automated exit-gate suite verifying Lean 4.15 machine-checking (22/22 theorems), zero-leakage splits, affine/nonlinear/black-box gauge invariance, pointwise C2-NL, topology non-triviality, M1 provenance & scIB guardrails, M3 zero-proxy official provenance & Nicheformer checksum, 276/276 C2-NL Lipschitz rescue, 6/6 real-tissue fine-scale wins, and bit-level seed reproducibility.
@@ -86,6 +104,7 @@ export ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0
 lean -DwarningAsError=true formal/GaugeIdentifiability.lean
 lean -DwarningAsError=true formal/IdentifiabilityResolution.lean
 shasum -a 256 -c results/m5/SHA256SUMS
+shasum -a 256 -c results/m5b/SHA256SUMS
 
 # Check M6 from the tracked evidence in a full clone
 PYTHONPATH=src python -W error scripts/m6_replay.py --refit-states

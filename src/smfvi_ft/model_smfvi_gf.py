@@ -618,6 +618,143 @@ class SMFVIGF_Paired(nn.Module):
             "kl": kl,
         }
 
+    @classmethod
+    def registered_superres(cls, overlap_dim: int, out_dim: int, *, latent_dim: int = 16):
+        """Opt into the M5b head. Legacy modules, initializers and state keys are unchanged."""
+        # One extra visible channel is the log depth of the overlap itself.
+        field = cls(mod_dim=overlap_dim + 1, tech_dim=0, out_dim=out_dim,
+                    latent_dim=latent_dim, spatial_dim=7, c1_guardrail=True,
+                    diffusion="chebyshev")
+        return MultiScaleCrossPanelBridge(field)
+
+
+@dataclass(frozen=True)
+class RegisteredSignals:
+    """Inputs to the pointwise decoders after one sparse pass per platform."""
+    spatial: torch.Tensor
+    focal: torch.Tensor
+    walked: torch.Tensor
+    macro: torch.Tensor
+    context: torch.Tensor
+    w_c1: torch.Tensor
+    exposure: torch.Tensor
+    graph_sha256: str
+
+    @property
+    def detail(self):
+        return self.walked - self.macro
+
+
+@dataclass(frozen=True)
+class RegisteredPair:
+    source: RegisteredSignals
+    target: RegisteredSignals
+    labels: torch.Tensor
+    macro_labels: torch.Tensor
+
+
+class MultiScaleCrossPanelBridge(nn.Module):
+    """Registered, multiscale readout for the canonical paired SMFVI-GF.
+
+    The paired field infers macro structure from position, physical aperture
+    and local overlap means. A zero-intercept branch transfers deviations
+    from those means. An odd two-exposure adapter centers the nuisance term
+    pointwise, including in evaluation mode. The only labels are coarse.
+    """
+
+    def __init__(self, field: SMFVIGF_Paired):
+        super().__init__()
+        if (not field.c1_guardrail or field.tech_dim or field.spatial_dim != 7
+                or field.mod_dim < 2 or field.out_dim < 1):
+            raise ValueError("Use SMFVI_GF.registered_superres(overlap_dim, out_dim)")
+        self.field = field
+        self.coarse_skip = nn.Linear(field.mod_dim, field.out_dim, bias=False)
+        self.fine_skip = nn.Linear(field.mod_dim, field.out_dim, bias=False)
+        self.fine_net = nn.Sequential(nn.Linear(field.mod_dim, 32, bias=False), nn.Tanh(),
+                                      nn.Linear(32, field.out_dim, bias=False))
+        self.platform = nn.Sequential(nn.Linear(field.dec[0].in_features, 32), nn.Tanh(),
+                                      nn.Linear(32, field.out_dim))
+
+    @staticmethod
+    def prepare(*, coords_coarse_um, coords_fine_um, sigma_coarse_um, sigma_fine_um,
+                x_coarse_ov, x_coarse_unmeas, x_fine_ov, seed: int) -> RegisteredPair:
+        """Make paired scale examples on A and one transductive B query.
+
+        A trains as the finer member of a further q-by-q averaging problem.
+        The two exposure views share the same A-only response. B supplies no
+        labels, aggregated hidden values, full-library sizes or nuisance fit.
+        """
+        from . import smfvi_fast_ops as ops
+        from .m5.panels import digest
+
+        a, b, y = map(ops.as_float, (x_coarse_ov, x_fine_ov, x_coarse_unmeas))
+        sa, sb = float(sigma_coarse_um), float(sigma_fine_um)
+        if (not np.isfinite([sa, sb]).all() or min(sa, sb) <= 0 or sa / sb not in (2., 3.)
+                or a.ndim != 2 or b.ndim != 2 or a.shape[1] != b.shape[1]
+                or len(a) != len(coords_coarse_um) or len(b) != len(coords_fine_um)
+                or y.ndim != 2 or len(y) != len(a) or y.shape[1] < 1
+                or not np.isfinite(y).all() or y.min() < 0):
+            raise ValueError("Expected aligned count panels and a 2x or 3x scale ratio")
+        q = int(sa / sb)
+        if not np.isfinite(a).all() or a.min() < 0 or not np.equal(a, np.floor(a)).all():
+            raise ValueError("A must contain unnormalized counts")
+        low = np.random.default_rng(seed).binomial(a.astype(np.int64), .70)
+        high_m, low_m, fine_m = map(ops.overlap_features, (a, low, b))
+
+        def signals(coords_um, sigma_um, m, reference, exposure):
+            # No reference data enter P. C1 is computed only after coupling.
+            p = ops.coupled_walk(coords_um, m, sigma_um)
+            walked = p @ m
+            macro = ops.project_blocks(coords_um, q * sigma_um, m)
+            context = ops.project_blocks(coords_um, q * sigma_um, walked)
+            weight = ops.c1_weight(m, reference)
+            xy = ops.as_float(coords_um) / 1000.
+            # A 1 mm Fourier wave averaged over the specified square aperture.
+            atten = np.float32(np.sinc(sigma_um / 1000.))
+            ang = 2 * np.pi * xy
+            spatial = np.column_stack((xy, atten * np.sin(ang), atten * np.cos(ang),
+                                       np.full(len(m), sigma_um / 100., np.float32)))
+            c = np.full((len(m), 1), exposure, np.float32)
+            return (spatial, m, walked, macro, context, weight, c), ops.sparse_hash(p)
+
+        def pack(*parts):
+            streams, graphs = zip(*parts, strict=True)
+            tensors = (torch.from_numpy(ops.as_float(np.vstack(v)))
+                       for v in zip(*streams, strict=True))
+            return RegisteredSignals(*tensors, digest(*graphs))
+
+        source = pack(signals(coords_coarse_um, sa, high_m, low_m, 1.),
+                      signals(coords_coarse_um, sa, low_m, high_m, -1.))
+        target = pack(signals(coords_fine_um, sb, fine_m, high_m, 1.))
+        z = ops.standardize(np.log1p(y))
+        macro = ops.project_blocks(coords_coarse_um, q * sa, z)
+        return RegisteredPair(source, target, torch.from_numpy(np.vstack((z, z))),
+                              torch.from_numpy(np.vstack((macro, macro))))
+
+    @torch.no_grad()
+    def initialize_readouts(self, paired: RegisteredPair):
+        """Regularized linear starts on A macro means and within-parent contrasts."""
+        from .smfvi_fast_ops import ridge_weights
+
+        x = paired.source
+        d = paired.labels - paired.macro_labels
+        for layer, design, y in ((self.coarse_skip, x.macro, paired.macro_labels),
+                                 (self.fine_skip, x.detail, d)):
+            weights = ridge_weights(design.numpy(), y.numpy(), .15)
+            layer.weight.copy_(torch.from_numpy(weights.T))
+
+    def tau_c2nl(self, z_bio, exposure, w_c1):
+        """For each fixed (z, support), tau(z,+1) + tau(z,-1) is exactly zero."""
+        return exposure * (w_c1 * self.platform(z_bio))
+
+    def forward(self, x: RegisteredSignals, *, sample: bool = True):
+        out = self.field(x.spatial, x.macro, x.context, neutral_tech=True, sample=sample)
+        coarse = self.coarse_skip(x.macro) + out["bio_mean"]
+        fine = x.w_c1 * (self.fine_skip(x.detail) + self.fine_net(x.detail))
+        tau = self.tau_c2nl(out["z_bio"], x.exposure, x.w_c1)
+        return dict(mean=coarse + fine + tau, b_coarse=coarse, h_fine=fine,
+                    tau_c2nl=tau, w_c1=x.w_c1, kl=out["kl"], z_bio=out["z_bio"])
+
 
 # ---------------------------------------------------------------------------
 SMFVI_GF = SMFVI_GF_C1_Guardrailed = SMFVIGF_Paired
