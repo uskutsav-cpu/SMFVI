@@ -25,7 +25,7 @@ import numpy as np
 from smfvi_ft.m2.protocol import digest
 from smfvi_ft.m6 import replay
 from smfvi_ft.m6.acquisition import Archive, utc
-from smfvi_ft.m6.common import CACHE, PROVENANCE, RESULT, check, dump, records, sha, threads
+from smfvi_ft.m6.common import CACHE, PROVENANCE, RESULT, ROOT, check, dump, records, sha, threads
 from smfvi_ft.m6.validation import evaluate_clinical
 
 PUBLIC = ("coverage.csv", "cox.csv", "logrank.csv", "km_curves.csv", "metastasis.csv",
@@ -140,7 +140,10 @@ def main(commit):
         evaluate_clinical(archive.doc, cohorts, directory=directory)
         checked = check_outputs(archive.doc, directory)
         print("Checked", checked, flush=True)
+        readers = ("scripts/m6_fetch.py", "scripts/m6_validate.py", "src/smfvi_ft/m6/acquisition.py",
+                   "src/smfvi_ft/m6/cohorts.py", "results/m6/CLINICAL_SOURCES.md")
         provenance = dict(**archive.verify(), analysis_started_utc=start, analysis_finished_utc=utc(),
+                          source_decoder_sha256={name: sha(ROOT/name) for name in readers},
                           cohort_counts=counts, cohorts=methods, checked=checked,
                           discovery=json.loads((RESULT/"discovery_provenance.json").read_text()),
                           analysis_sha256={file: sha(directory/file) for file in PUBLIC},

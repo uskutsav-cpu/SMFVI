@@ -12,9 +12,13 @@ if torch.get_num_interop_threads() != 1:
     torch.set_num_interop_threads(1)
 
 import argparse
+import json
+from urllib.parse import quote, urlencode
 
 from smfvi_ft.m6.acquisition import Archive
-from smfvi_ft.m6.common import threads
+from smfvi_ft.m6.common import check, threads
+from smfvi_ft.m6.cohorts import (DICTIONARY, DISCOVERY, VALIDATION, api_rows,
+                                 gdc_inventory, verified_file)
 
 XENA = "https://gdc-hub.s3.us-east-1.amazonaws.com/download/"
 GEO = "https://ftp.ncbi.nlm.nih.gov/geo/"
@@ -30,6 +34,57 @@ PLATFORM = ("platforms/GPL10nnn/GPL10295/annot/GPL10295.annot.gz",
             "platforms/GPL10nnn/GPL10295/soft/GPL10295_family.soft.gz")
 
 
+API = "https://api.gdc.cancer.gov/"
+FIELDS = ("file_id,file_name,md5sum,file_size,data_type,access,analysis.workflow_type,"
+          "associated_entities.entity_submitter_id,cases.submitter_id,cases.samples.submitter_id,"
+          "cases.samples.sample_type,cases.samples.tissue_type")
+
+
+def search(archive, endpoint, terms, name, **extra):
+    filters = [{"op": "in", "content": {"field": key, "value": [value]}}
+               for key, value in terms.items()]
+    params = dict(filters=json.dumps({"op": "and", "content": filters}, separators=(",", ":")),
+                  format="JSON", size=1000, **extra)
+    url = API + endpoint + "?" + urlencode(params, quote_via=quote)
+    archive.get(name, url)
+    return api_rows(name)
+
+
+def gdc_file(archive, record, name):
+    check(record["access"] == "open", "only open GDC files")
+    url = API+"data/"+record["file_id"]
+    old = archive.book["downloads"].get(name)
+    if old:
+        path = archive.get(name, old["url"])
+    else:
+        path = archive.get(name, url, optional=True, minimum=record["file_size"])
+        if path is None:
+            path = archive.get(name, url+"?related_files=false", minimum=record["file_size"])
+    return verified_file(record, path)
+
+
+def gdc_fallback(archive):
+    """Official harmonized records. Use the exact filters recorded in the release."""
+    project = {"project.project_id": "TARGET-OS"}
+    cases = search(archive, "cases", project, "TARGET-OS.cases.json", expand="demographic,diagnoses,samples")
+
+    def files(data_type, name):
+        return search(archive, "files", {"cases.project.project_id": "TARGET-OS", "data_type": data_type},
+                      name, fields=FIELDS)
+
+    star = files("Gene Expression Quantification", "TARGET-OS.expression_files.json")
+    clinical = files("Clinical Supplement", "TARGET-OS.clinical_files.json")
+    search(archive, "cases", project, "TARGET-OS.follow_ups.json", fields="submitter_id,follow_ups.days_to_follow_up")
+    selected, _ = gdc_inventory({s["submitter_id"]: s for s in cases}, star)
+    check(len(selected) >= 80, "insufficient primary tumors with STAR counts")
+    for name in (DICTIONARY, DISCOVERY, VALIDATION):
+        record, = [r for r in clinical if r["file_name"] == name]
+        gdc_file(archive, record, name)
+    for rec in sorted(star, key=lambda row: row["file_id"]):
+        gdc_file(archive, rec, rec["file_id"]+".star.tsv")
+    print("Verified GDC primary tumors", len(selected), flush=True)
+
+
 def get_sources(archive):
     if archive.expected:
         # Exact replay. Do not replace a failed endpoint from the original run
@@ -39,16 +94,21 @@ def get_sources(archive):
             archive.get(name, item["url"])
         return archive.verify()
 
+    missing = []
     for category, names in XENA_FILES.items():
         print("Checking", category, flush=True)
         path = archive.first([(s, XENA+s) for s in names],
                              minimum=100000 if category in {"mapping", "expression"} else 100)
+        if not path:
+            missing.append(category)
         print(path.name if path else "Fallback required", flush=True)
 
     print("Checking GEO", flush=True)
     archive.get(ARRAY.split("/")[-1], GEO+ARRAY, minimum=100000)
     gpl = archive.first([(s.split("/")[-1], GEO+s) for s in PLATFORM], minimum=100000)
     print(gpl.name if gpl else "Platform fallback required", flush=True)
+    if missing:
+        gdc_fallback(archive)
     return archive.verify()
 
 

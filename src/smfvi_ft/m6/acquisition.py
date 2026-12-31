@@ -73,12 +73,22 @@ class Archive:
         started = utc()
         check(datetime.fromisoformat(started) > self.boundary, "invalid lock timestamp")
         try:
-            req = ["curl", "-q", "-fLsS", "--proto", "=https", "--proto-redir", "=https",
+            req = ["curl", "-q", "--http1.1", "-fLsS", "--proto", "=https", "--proto-redir", "=https",
                    "--connect-timeout", "25", "--max-time", "600", "--retry", "2",
                    "--user-agent", "SMFVI-M6/1.0", "--output", str(temp),
                    "--write-out", "%{http_code}\\n%{url_effective}", url]
-            run = subprocess.run(req, capture_output=True, text=True)
-            code, _, effective = run.stdout.partition("\n")
+            # GDC occasionally resets a transfer. Log every failed attempt and
+            # retry the exact same public URL. Never accept a partial table.
+            for attempt in range(6):
+                run = subprocess.run(req, capture_output=True, text=True)
+                code, _, effective = run.stdout.partition("\n")
+                if run.returncode not in (18, 28, 35, 52, 55, 56, 92) or attempt == 5:
+                    break
+                self.book["unsuccessful_requests"].append(dict(url=url, started_utc=started,
+                                                              http_code=code, reason=f"curl exit {run.returncode}"))
+                dump(self.index, self.book)
+                temp.unlink(missing_ok=True)
+                started = utc()
             problem = ""
             if run.returncode:
                 problem = f"curl exit {run.returncode}"
