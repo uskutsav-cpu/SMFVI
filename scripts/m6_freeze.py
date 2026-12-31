@@ -12,7 +12,7 @@ if torch.get_num_interop_threads() != 1:
     torch.set_num_interop_threads(1)
 
 from smfvi_ft.m6.common import LOCK
-from smfvi_ft.m6.lock import create_lock, read_lock
+from smfvi_ft.m6.lock import create_lock, envelope, read_lock, verify_document
 
 
 if __name__ == "__main__":
@@ -21,5 +21,13 @@ if __name__ == "__main__":
         print("Verified existing lock", doc["sha256"])
     else:
         from smfvi_ft.m6.discovery import assemble
-        doc = create_lock(assemble())
+        from smfvi_ft.m6 import replay
+        weights = assemble()
+        candidate = envelope(weights)
+        verify_document(candidate)
+        print("Verified full cached fits", replay.receipts(caches=True), flush=True)
+        print("Verified donor readouts", replay.readout(), flush=True)
+        print("Verified state tests", replay.signatures(candidate), flush=True)
+        print("Rebuilt states from compact spots", replay.atlas(candidate, refit=True), flush=True)
+        doc = create_lock(weights)
         print("Wrote discovery-only lock", doc["sha256"])

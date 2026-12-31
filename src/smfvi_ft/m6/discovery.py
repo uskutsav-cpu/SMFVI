@@ -11,11 +11,14 @@ if torch.get_num_interop_threads() != 1:
     torch.set_num_interop_threads(1)
 
 import json
+from importlib.metadata import version
+import platform
 
 import numpy as np
 
 from ..m2.protocol import digest
-from .common import CACHE, CONTROL, METHODS, RESULT, SEEDS, check, dump, records, sha, table
+from .common import (CACHE, CONTROL, LOCK, LUNG, METHODS, PRIMARY, RESULT, SEEDS, check, dump, records,
+                     sha, table, threads)
 from .spatial_data import panel_names
 from .states import Discovery, holm
 
@@ -89,10 +92,39 @@ def readout_comparison(stats, sections):
     table(RESULT / "readout_summary.csv", summary)
 
 
+def state_support(patients):
+    """Descriptive support among distinct patients, including each within-pair change."""
+    output = []
+    for m in METHODS:
+        rows = {(r["patient_id"], r["lesion_site"]): r for r in patients if r["method"] == m}
+        ids = {p for p, _ in rows}
+        pairs = sorted(p for p in ids if (p, PRIMARY) in rows and (p, LUNG) in rows)
+        check(len(pairs) == 4, "unexpected pair count")
+        for j in range(1, 7):
+            k = f"state{j}"
+            selected = dict(method=m, state=j)
+            for site, label in ((PRIMARY, "primary"), (LUNG, "lung")):
+                values = np.array([r[k] for (_, group), r in rows.items() if group == site])
+                selected[label+"_present"] = int((values > 0).sum())
+                selected[label+"_n"] = len(values)
+                selected[label+"_median"] = float(np.median(values))
+                selected[label+"_max"] = float(values.max())
+            changes = {p: rows[p, LUNG][k]-rows[p, PRIMARY][k] for p in pairs}
+            selected.update({"change_patient_"+p.rsplit("_", 1)[1]: v for p, v in changes.items()})
+            selected["paired_mean_change"] = float(np.mean(list(changes.values())))
+            output.append(selected)
+    return output
+
+
 def assemble():
     from .field import PARAMETERS, source_hashes
+    check(not LOCK.exists(), "locked release cannot be overwritten, use scripts/m6_replay.py")
     sources = source_hashes()
     sections = [s for s in records(RESULT / "sections.csv") if int(s["included"])]
+    packages = ("torch", "numpy", "scipy", "scikit-learn", "ripser", "gudhi", "threadpoolctl")
+    dump(RESULT/"engine.json", dict(python=platform.python_version(), architecture=platform.machine(),
+         platform=platform.system(), versions={name: version(name) for name in packages},
+         field_sources=sources, field_parameters=PARAMETERS, threads=threads()))
     genes = np.concatenate(panel_names()[:2])
     runs, stats, receipts, contrasts, tests, fractions, held, centers = ([] for _ in range(8))
     atlas, nulls, paths, weights, markers = {}, {}, {}, {}, []
@@ -151,6 +183,7 @@ def assemble():
     for file, rows in (("readout_runs", runs), ("spatial_sections", stats),
                        ("site_tests", tests), ("state_contrasts", contrasts),
                        ("section_fractions", fractions), ("patient_site", held),
+                       ("state_support", state_support(held)),
                        ("centers", centers), ("marker_stability", markers)):
         table(RESULT / (file + ".csv"), rows)
     dump(RESULT / "fit_receipts.json", receipts)

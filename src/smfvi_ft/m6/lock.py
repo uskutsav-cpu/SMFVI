@@ -37,9 +37,10 @@ def evidence():
     sources += [ROOT / "scripts" / f"m6_{s}" for s in
                 ("prepare.py", "field.py", "official.py", "official.sh", "domains.py", "freeze.py", "cox.R")]
     sources += [ROOT / "src/smfvi_ft/m6" / (s+".py") for s in
-                ("common", "lock", "field", "spatial_data", "smfvi_fast_ops", "spatial_eval", "states", "discovery",
+                ("__init__", "common", "lock", "field", "spatial_data", "smfvi_fast_ops", "spatial_eval", "states", "discovery",
                  "survival", "validation", "scoring")]
-    sources += [RESULT / f for f in ("workspace_qc.csv", "pilot_diagnostics.csv", "discovery_provenance.json", "sections.csv",
+    sources += [RESULT / f for f in ("engine.json", "runtime_recheck.json", "state_support.csv", "workspace_qc.csv",
+                                     "pilot_diagnostics.csv", "discovery_provenance.json", "sections.csv",
                                      "gene_panels.json", "input_manifest.csv", "fit_receipts.json",
                                      "centers.csv", "marker_stability.csv", "discovery_folds.json",
                                      "spatial_atlas.npz", "site_randomizations.npz", "site_tests.csv",
@@ -115,6 +116,13 @@ def require_commit(commit):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT)
     git("merge-base", "--is-ancestor", commit, "HEAD")
-    stored = git("show", commit + ":" + str(LOCK.relative_to(ROOT)))
+    path = str(LOCK.relative_to(ROOT))
+    added = git("diff-tree", "--root", "--no-commit-id", "--name-only", "--diff-filter=A",
+                "-r", commit, "--", path).decode().splitlines()
+    check(added == [path], "supply the first commit that added the signature lock")
+    inventory = set(git("ls-tree", "-r", "--name-only", "-z", commit).decode().split("\0"))
+    check(set(doc["files"]) <= inventory, "uncommitted evidence")
+    git("diff", "--quiet", commit, "--", *doc["files"])
+    stored = git("show", commit + ":" + path)
     check(stored == LOCK.read_bytes(), "lock differs from recorded Git object")
     return doc

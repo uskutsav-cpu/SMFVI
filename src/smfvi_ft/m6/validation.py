@@ -20,7 +20,7 @@ import numpy as np
 from sklearn.metrics import roc_curve
 
 from .common import CACHE, ROOT, RESULT, check, dump, table, records
-from .lock import NAMES
+from .lock import NAMES, read_lock
 from .scoring import coverage, panel_matrix, score, empirical
 from .states import holm
 from .survival import (auc_batch, c_index, cox_batch, km_curve, logrank, metastasis,
@@ -85,6 +85,7 @@ def r_fits(rows, directory):
 
 def evaluate_clinical(doc, cohorts, *, directory=None, staging=None):
     """Only the entry script loads real inputs, after verifying the committed lock."""
+    check(doc == read_lock(), "evaluation requires the unmodified discovery lock")
     output = Path(directory or RESULT)
     local = Path(staging or CACHE/"clinical")
     local.mkdir(exist_ok=True, parents=True)
