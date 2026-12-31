@@ -1,0 +1,9 @@
+{
+  "comparisons": 128,
+  "lock_sha256": "4ad96baf3ec3ae63400fa148287fae3ca537e3f5b5dd01eb0261ef967da32693",
+  "max_absolute_error": 3.3306690738754696e-15,
+  "nonestimable": [],
+  "skipped": [],
+  "software": "R version 4.6.1 (2026-06-24) survival 3.8.6",
+  "univariate_crosschecks": 16
+}
