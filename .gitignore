@@ -5,6 +5,7 @@ __pycache__/
 archives/
 repos/
 *.egg-info/
+dist/
 .venv/
 results/m3/nicheformer_cache/
 
