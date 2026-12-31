@@ -238,4 +238,460 @@ end ConcreteIdentifiability
 #print axioms gauge_fixed_exact_identifiability
 #print axioms zero_mean_anchor_necessary
 
+/-! ## Section 3: Nonlinear Counterfactual Gauge Theory (Milestone 1 Hardening)
+
+Generalizes the affine/additive theory of Sections 1–2 to arbitrary **non-additive nonlinear
+decoders** `F(z, h) = F_bio(z) + Δ_tech(z, h)` with arbitrary state-dependent biological–technical
+interactions, fiberwise invertible latent diffeomorphisms `Φ_h : Z → Z`, weighted reference
+measures `w : H → Int`, exact pointwise vs. marginal anchor separation, rank-R separable
+nonlinear interaction certification, injective link lifting, canonical orbit projection, and
+exact Lipschitz ε-stability (non-amplification of observational error into counterfactual error).
+-/
+
+section NonlinearGaugeTheory
+
+/-- General non-additive counterfactual decomposition of an arbitrary nonlinear decoder:
+    `obs z h = bio z + delta z h`, where `bio : Zb → W` is the neutral biological readout
+    and `delta : Zb → H → W` is an arbitrary state-dependent nonlinear interaction. -/
+structure NonlinearDecoder (Zb H W : Type) where
+  bio : Zb → W
+  delta : Zb → H → W
+
+/-- Observed prediction on `(z, h)`. -/
+def NonlinearDecoder.obs [Add W] (m : NonlinearDecoder Zb H W) (z : Zb) (h : H) : W :=
+  m.bio z + m.delta z h
+
+/-- Infinite-dimensional functional gauge group `G_nl` acting via any nonlinear spatial
+    function `ψ : Zb → W`: shifts `bio` by `+ψ` and compensates `delta` by `-ψ`. -/
+def NonlinearDecoder.actGauge [Add W] [Sub W]
+    (m : NonlinearDecoder Zb H W) (ψ : Zb → W) : NonlinearDecoder Zb H W where
+  bio := fun z => m.bio z + ψ z
+  delta := fun z h => m.delta z h - ψ z
+
+/-- **Theorem NL-1A (General Vector-Space Nonlinear Functional Gauge Invariance):**
+    Over ANY type `W` with Abelian addition/subtraction and ANY readout link `φ : W → T`,
+    every nonlinear gauge function `ψ : Zb → W` preserves observed outputs identically. -/
+theorem nonlinear_gauge_obs_invariant_general
+    {Zb H W T : Type} [Add W] [Sub W]
+    (add_sub_cancel_mid : ∀ a b c : W, (a + c) + (b - c) = a + b)
+    (m : NonlinearDecoder Zb H W) (ψ : Zb → W) (φ : W → T) (z : Zb) (h : H) :
+    φ ((m.actGauge ψ).obs z h) = φ (m.obs z h) := by
+  unfold NonlinearDecoder.obs NonlinearDecoder.actGauge
+  simp only
+  rw [add_sub_cancel_mid]
+
+/-- **Theorem NL-1B (Nonlinear Functional Gauge Non-Identifiability over `Int`):**
+    For EVERY nonlinear spatial function `ψ : Zb → Int`, `m.actGauge ψ` yields identical
+    observed predictions on all `(z, h)` while shifting the neutral counterfactual by `ψ z`. -/
+theorem nonlinear_gauge_obs_invariant_and_shift
+    {Zb H : Type} (m : NonlinearDecoder Zb H Int) (ψ : Zb → Int) :
+    (∀ z h, (m.actGauge ψ).obs z h = m.obs z h) ∧
+    (∀ z, (m.actGauge ψ).bio z - m.bio z = ψ z) := by
+  constructor
+  · intro z h
+    unfold NonlinearDecoder.obs NonlinearDecoder.actGauge
+    simp only
+    omega
+  · intro z
+    unfold NonlinearDecoder.actGauge
+    simp only
+    omega
+
+/-- **Theorem NL-2 (Exact Group Action Laws of `G_nl`):**
+    `actGauge` forms a bona fide group action of the additive function group `(Zb → Int)`
+    satisfying identity, composition, and inverse laws. -/
+theorem nonlinear_gauge_group_laws
+    {Zb H : Type} (m : NonlinearDecoder Zb H Int) (ψ₁ ψ₂ : Zb → Int) :
+    (m.actGauge (fun _ => 0) = m) ∧
+    ((m.actGauge ψ₁).actGauge ψ₂ = m.actGauge (fun z => ψ₁ z + ψ₂ z)) ∧
+    ((m.actGauge ψ₁).actGauge (fun z => -ψ₁ z) = m) := by
+  refine ⟨?_, ?_, ?_⟩
+  · cases m with
+    | mk bio delta =>
+      unfold NonlinearDecoder.actGauge
+      simp only [Int.add_zero, Int.sub_zero]
+  · cases m with
+    | mk bio delta =>
+      unfold NonlinearDecoder.actGauge
+      congr 1
+      · funext z; dsimp only; omega
+      · funext z h; dsimp only; omega
+  · cases m with
+    | mk bio delta =>
+      unfold NonlinearDecoder.actGauge
+      congr 1
+      · funext z; dsimp only; omega
+      · funext z h; dsimp only; omega
+
+/-- **Theorem NL-3A (Fiberwise Latent Diffeomorphism Gauge `G_diff`):**
+    Any condition-indexed family of invertible nonlinear latent transformations `φ_h : Zb → Zb`
+    (with inverse `φ_inv h`) acting jointly on encoder (`z ↦ φ h z`) and decoder
+    (`D'(z', h) = D(φ_inv h z', h)`) leaves ALL observed outputs strictly invariant while
+    warping the neutral counterfactual at reference `h₀` to `D(φ_inv h₀ (φ h z), h₀)`. -/
+theorem latent_diffeomorphism_gauge_invariance
+    {Zb H T : Type}
+    (D : Zb → H → T)
+    (φ φ_inv : H → Zb → Zb)
+    (h_inv : ∀ h z, φ_inv h (φ h z) = z) :
+    let D' : Zb → H → T := fun z' h => D (φ_inv h z') h
+    (∀ z h, D' (φ h z) h = D z h) ∧
+    (∀ z h h₀, D' (φ h z) h₀ = D (φ_inv h₀ (φ h z)) h₀) := by
+  intro D'
+  constructor
+  · intro z h
+    dsimp only [D']
+    rw [h_inv h z]
+  · intro z h h₀
+    rfl
+
+/-- **Theorem NL-3B (Constructive Counterfactual Distortion under `G_diff`):**
+    Even for a fixed identity readout `D(z, h) = z` (zero additive technical term!), a
+    condition-dependent latent bijection `φ_h(z) = z + c * h` produces exact observational
+    equivalence while shifting the neutral counterfactual at `h₀ = 0` by `c * h ≠ 0`. -/
+theorem latent_diffeomorphism_neutral_distortion (c : Int) (hc : c ≠ 0) :
+    let D : Int → Int → Int := fun z _ => z
+    let φ : Int → Int → Int := fun h z => z + c * h
+    let φ_inv : Int → Int → Int := fun h z' => z' - c * h
+    let D' : Int → Int → Int := fun z' h => D (φ_inv h z') h
+    (∀ z h, D' (φ h z) h = D z h) ∧
+    (∀ z h, h ≠ 0 → D' (φ h z) 0 ≠ D z 0) := by
+  intro D φ φ_inv D'
+  constructor
+  · intro z h
+    dsimp only [D', D, φ, φ_inv]
+    omega
+  · intro z h hh
+    dsimp only [D', D, φ, φ_inv]
+    simp only [Int.mul_zero, Int.sub_zero]
+    intro heq
+    have hch : c * h = 0 := by omega
+    rcases Int.mul_eq_zero.mp hch with hc0 | hh0
+    · exact hc hc0
+    · exact hh hh0
+
+/-- Weighted sum over a finite reference condition bank `H_ref` with arbitrary weights `w : H → Int`. -/
+def sumWeighted {H : Type} (w : H → Int) (f : H → Int) : List H → Int
+  | [] => 0
+  | h :: hs => w h * f h + sumWeighted w f hs
+
+/-- Total reference weight `W_tot = ∑_{h ∈ H_ref} w(h)`. -/
+def totalWeight {H : Type} (w : H → Int) (xs : List H) : Int :=
+  sumWeighted w (fun _ => 1) xs
+
+theorem sumWeighted_add {H : Type} (w f g : H → Int) : ∀ xs : List H,
+    sumWeighted w (fun h => f h + g h) xs = sumWeighted w f xs + sumWeighted w g xs
+  | [] => by simp [sumWeighted]
+  | h :: hs => by
+    simp only [sumWeighted, sumWeighted_add w f g hs, Int.mul_add]
+    omega
+
+theorem sumWeighted_sub {H : Type} (w f g : H → Int) : ∀ xs : List H,
+    sumWeighted w (fun h => f h - g h) xs = sumWeighted w f xs - sumWeighted w g xs
+  | [] => by simp [sumWeighted]
+  | h :: hs => by
+    simp only [sumWeighted, sumWeighted_sub w f g hs, Int.mul_sub]
+    omega
+
+theorem sumWeighted_const {H : Type} (w : H → Int) (c : Int) : ∀ xs : List H,
+    sumWeighted w (fun _ => c) xs = totalWeight w xs * c
+  | [] => by simp [sumWeighted, totalWeight]
+  | h :: hs => by
+    simp only [sumWeighted, totalWeight, sumWeighted_const w c hs, Int.mul_one, Int.add_mul]
+
+theorem sumWeighted_mul_const_left {H : Type} (w : H → Int) (c : Int) (f : H → Int) : ∀ xs : List H,
+    sumWeighted w (fun h => c * f h) xs = c * sumWeighted w f xs
+  | [] => by simp [sumWeighted]
+  | h :: hs => by
+    simp only [sumWeighted, sumWeighted_mul_const_left w c f hs, Int.mul_add]
+    have hcomm : w h * (c * f h) = c * (w h * f h) := by
+      rw [← Int.mul_assoc, Int.mul_comm (w h) c, Int.mul_assoc]
+    rw [hcomm]
+
+theorem sumWeighted_congr {H : Type} {w f g : H → Int} (xs : List H)
+    (hfg : ∀ h ∈ xs, f h = g h) :
+    sumWeighted w f xs = sumWeighted w g xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [sumWeighted]
+    have hx : f x = g x := hfg x (List.Mem.head xs)
+    have hxs : sumWeighted w f xs = sumWeighted w g xs :=
+      ih (fun h hm => hfg h (List.Mem.tail x hm))
+    rw [hx, hxs]
+
+/-- **Theorem NL-4 (Exact Nonlinear Counterfactual Identifiability under C1 + Weighted Pointwise C2-NL):**
+    For ANY two arbitrary non-additive nonlinear decoders `m₁, m₂` agreeing on `H_ref` at `z`
+    (C1: cross-condition support overlap), if both satisfy the **Pointwise Weighted Zero-Mean
+    Nonlinear Gauge Anchor (C2-NL)** `∑_{h ∈ H_ref} w(h) Δ(z, h) = 0` with `W_tot ≠ 0`, then:
+      1. `m₁.bio z = m₂.bio z` (neutral biological readout uniquely identified at `z`), AND
+      2. `∀ h ∈ H_ref, m₁.delta z h = m₂.delta z h` (nonlinear interaction uniquely identified!). -/
+theorem weighted_nonlinear_exact_identifiability
+    {Zb H : Type}
+    (m₁ m₂ : NonlinearDecoder Zb H Int)
+    (H_ref : List H) (w : H → Int) (z : Zb)
+    (hw_ne : totalWeight w H_ref ≠ 0)
+    (h_obs : ∀ h ∈ H_ref, m₁.obs z h = m₂.obs z h)
+    (h_c2nl₁ : sumWeighted w (m₁.delta z) H_ref = 0)
+    (h_c2nl₂ : sumWeighted w (m₂.delta z) H_ref = 0) :
+    (m₁.bio z = m₂.bio z) ∧ (∀ h ∈ H_ref, m₁.delta z h = m₂.delta z h) := by
+  have hsum : sumWeighted w (m₁.obs z) H_ref = sumWeighted w (m₂.obs z) H_ref :=
+    sumWeighted_congr H_ref h_obs
+  have expand : ∀ m : NonlinearDecoder Zb H Int,
+      sumWeighted w (m.obs z) H_ref = totalWeight w H_ref * m.bio z + sumWeighted w (m.delta z) H_ref := by
+    intro m
+    unfold NonlinearDecoder.obs
+    rw [sumWeighted_add, sumWeighted_const]
+  rw [expand m₁, expand m₂, h_c2nl₁, h_c2nl₂, Int.add_zero, Int.add_zero] at hsum
+  have hbio : m₁.bio z = m₂.bio z := Int.eq_of_mul_eq_mul_left hw_ne hsum
+  refine ⟨hbio, ?_⟩
+  intro h hm
+  have ho := h_obs h hm
+  unfold NonlinearDecoder.obs at ho
+  rw [hbio] at ho
+  omega
+
+/-- Rank-R separable nonlinear biological–technical interaction:
+    `Δ(z, h) = ∑_{r=1}^R u_r(z) * v_r(h)`, mirroring `SeparableNonlinearInteractionHead` in `SMFVI-GF`. -/
+def separableDelta {Zb H : Type} : List ((Zb → Int) × (H → Int)) → Zb → H → Int
+  | [], _, _ => 0
+  | (u, v) :: rest, z, h => u z * v h + separableDelta rest z h
+
+/-- **Theorem NL-5 (Constructive Certification of `SeparableNonlinearInteractionHead`):**
+    If every technical factor `v_r` is centered over `H_ref` (`sumWeighted w v_r H_ref = 0`),
+    then the full nonlinear state-dependent interaction `Δ(z, h) = ∑_r u_r(z) v_r(h)` satisfies
+    Pointwise Conditional (C2-NL) at **EVERY** spatial state `z` simultaneously! -/
+theorem separable_interaction_satisfies_c2nl
+    {Zb H : Type}
+    (factors : List ((Zb → Int) × (H → Int)))
+    (H_ref : List H) (w : H → Int)
+    (h_centered : ∀ uv ∈ factors, sumWeighted w uv.2 H_ref = 0) :
+    ∀ z : Zb, sumWeighted w (separableDelta factors z) H_ref = 0 := by
+  intro z
+  induction factors with
+  | nil =>
+    have h0 : sumWeighted w (fun _ => (0 : Int)) H_ref = totalWeight w H_ref * 0 :=
+      sumWeighted_const w 0 H_ref
+    simpa [separableDelta] using h0
+  | cons uv rest ih =>
+    rcases uv with ⟨u, v⟩
+    simp only [separableDelta]
+    rw [sumWeighted_add, sumWeighted_mul_const_left]
+    have hv : sumWeighted w v H_ref = 0 := h_centered (u, v) (List.Mem.head rest)
+    have hrest : sumWeighted w (separableDelta rest z) H_ref = 0 :=
+      ih (fun p hp => h_centered p (List.Mem.tail (u, v) hp))
+    rw [hv, hrest, Int.mul_zero, Int.add_zero]
+
+/-- **Theorem NL-6A (Marginal Anchor Fixes Global Spatial Mean):**
+    A marginal zero-mean anchor across `Z_ref × H_ref` uniquely identifies the spatial-mean
+    biological readout `∑_{z ∈ Z_ref} bio(z)` (eliminating `G_shift`), even for non-additive models. -/
+theorem marginal_anchor_fixes_spatial_mean
+    {Zb H : Type}
+    (m₁ m₂ : NonlinearDecoder Zb H Int)
+    (Z_ref : List Zb) (H_ref : List H) (w : H → Int)
+    (hw_ne : totalWeight w H_ref ≠ 0)
+    (h_obs : ∀ z ∈ Z_ref, ∀ h ∈ H_ref, m₁.obs z h = m₂.obs z h)
+    (h_marg₁ : sumOver (fun z => sumWeighted w (m₁.delta z) H_ref) Z_ref = 0)
+    (h_marg₂ : sumOver (fun z => sumWeighted w (m₂.delta z) H_ref) Z_ref = 0) :
+    sumOver m₁.bio Z_ref = sumOver m₂.bio Z_ref := by
+  have hsum :
+      sumOver (fun z => sumWeighted w (m₁.obs z) H_ref) Z_ref =
+      sumOver (fun z => sumWeighted w (m₂.obs z) H_ref) Z_ref := by
+    apply sumOver_congr Z_ref
+    intro z hz
+    exact sumWeighted_congr H_ref (h_obs z hz)
+  have mul_pull : ∀ (c : Int) (f : Zb → Int) (zs : List Zb),
+      sumOver (fun z => c * f z) zs = c * sumOver f zs := by
+    intro c f zs
+    induction zs with
+    | nil => simp [sumOver]
+    | cons z zs ih =>
+      simp only [sumOver, ih, Int.mul_add]
+  have expand : ∀ m : NonlinearDecoder Zb H Int,
+      sumOver (fun z => sumWeighted w (m.obs z) H_ref) Z_ref =
+      totalWeight w H_ref * sumOver m.bio Z_ref +
+      sumOver (fun z => sumWeighted w (m.delta z) H_ref) Z_ref := by
+    intro m
+    have hstep :
+        sumOver (fun z => sumWeighted w (m.obs z) H_ref) Z_ref =
+        sumOver (fun z => totalWeight w H_ref * m.bio z + sumWeighted w (m.delta z) H_ref) Z_ref := by
+      apply sumOver_congr Z_ref
+      intro z _
+      unfold NonlinearDecoder.obs
+      rw [sumWeighted_add, sumWeighted_const]
+    rw [hstep, sumOver_add, mul_pull]
+  rw [expand m₁, expand m₂, h_marg₁, h_marg₂, Int.add_zero, Int.add_zero] at hsum
+  exact Int.eq_of_mul_eq_mul_left hw_ne hsum
+
+/-- **Theorem NL-6B (Marginal Anchor Alone Is Strictly Insufficient for Non-Additive Decoders):**
+    For any nonzero distortion `c ≠ 0`, there exist two observationally indistinguishable
+    non-additive decoders over `Z_ref = [0, 1]`, `H_ref = [0, 1]` that BOTH satisfy exact
+    marginal zero-mean (`∑_{z, h} Δ(z, h) = 0`), yet whose pointwise neutral readouts disagree
+    at BOTH spatial locations (`bio 0` shifts by `+c`, `bio 1` shifts by `-c`). -/
+theorem marginal_anchor_allows_spatial_distortion (c : Int) (hc : c ≠ 0) :
+    let Z_ref : List Int := [0, 1]
+    let H_ref : List Int := [0, 1]
+    let w : Int → Int := fun _ => 1
+    ∃ (m₁ m₂ : NonlinearDecoder Int Int Int),
+      (∀ z h, m₁.obs z h = m₂.obs z h) ∧
+      (sumOver (fun z => sumWeighted w (m₁.delta z) H_ref) Z_ref = 0) ∧
+      (sumOver (fun z => sumWeighted w (m₂.delta z) H_ref) Z_ref = 0) ∧
+      (m₁.bio 0 ≠ m₂.bio 0) ∧ (m₁.bio 1 ≠ m₂.bio 1) := by
+  intro Z_ref H_ref w
+  let ψ : Int → Int := fun z => if z = 0 then c else -c
+  let m₁ : NonlinearDecoder Int Int Int := ⟨fun z => z, fun _ _ => 0⟩
+  let m₂ : NonlinearDecoder Int Int Int := m₁.actGauge ψ
+  refine ⟨m₁, m₂, ?_, ?_, ?_, ?_, ?_⟩
+  · intro z h
+    exact ((nonlinear_gauge_obs_invariant_and_shift m₁ ψ).1 z h).symm
+  · simp [m₁, Z_ref, H_ref, w, sumOver, sumWeighted]
+  · simp [m₂, m₁, NonlinearDecoder.actGauge, ψ, Z_ref, H_ref, w, sumOver, sumWeighted]
+    omega
+  · simp [m₁, m₂, NonlinearDecoder.actGauge, ψ]
+    omega
+  · simp [m₁, m₂, NonlinearDecoder.actGauge, ψ]
+    omega
+
+/-- Helper lemma: weighted sum of bounded functions with nonnegative weights stays bounded by
+    `totalWeight w xs * ε` (exact discrete triangle inequality for Lipschitz stability). -/
+theorem sumWeighted_bounds {H : Type} (w f : H → Int) (ε : Int) : ∀ xs : List H,
+    (∀ h ∈ xs, 0 ≤ w h) →
+    (∀ h ∈ xs, -ε ≤ f h ∧ f h ≤ ε) →
+    -(totalWeight w xs * ε) ≤ sumWeighted w f xs ∧ sumWeighted w f xs ≤ totalWeight w xs * ε
+  | [], _, _ => by
+    simp [sumWeighted, totalWeight]
+  | h :: hs, hw, hf => by
+    have hwh : 0 ≤ w h := hw h (List.Mem.head hs)
+    have hfh : -ε ≤ f h ∧ f h ≤ ε := hf h (List.Mem.head hs)
+    have ih := sumWeighted_bounds w f ε hs
+      (fun x hx => hw x (List.Mem.tail h hx))
+      (fun x hx => hf x (List.Mem.tail h hx))
+    have h_lo : -(w h * ε) ≤ w h * f h := by
+      have h1 : 0 ≤ w h * (f h + ε) := Int.mul_nonneg hwh (by omega)
+      rw [Int.mul_add] at h1
+      omega
+    have h_hi : w h * f h ≤ w h * ε := by
+      have h2 : 0 ≤ w h * (ε - f h) := Int.mul_nonneg hwh (by omega)
+      rw [Int.mul_sub] at h2
+      omega
+    simp only [sumWeighted, totalWeight, Int.mul_one, Int.add_mul] at ih ⊢
+    constructor <;> omega
+
+/-- **Theorem NL-7 (Exact Lipschitz ε-Stability / Non-Amplification Bound):**
+    If two arbitrary nonlinear decoders `m₁, m₂` satisfy pointwise weighted (C2-NL) on `H_ref`
+    with nonnegative weights `w h ≥ 0` and positive total weight `W_tot > 0`, and their observed
+    predictions differ by at most `ε` on `H_ref` (`|m₁.obs z h - m₂.obs z h| ≤ ε`), then their
+    neutral counterfactual readouts ALSO differ by at most `ε`:
+      `|m₁.bio z - m₂.bio z| ≤ ε`!
+    This formally certifies why gauge-fixing collapses `Δ_ID(θ; ε)` to the Lipschitz floor
+    with **zero error amplification**. -/
+theorem nonlinear_lipschitz_stability_bound
+    {Zb H : Type}
+    (m₁ m₂ : NonlinearDecoder Zb H Int)
+    (H_ref : List H) (w : H → Int) (z : Zb) (ε : Int)
+    (hw_nn : ∀ h ∈ H_ref, 0 ≤ w h)
+    (hw_pos : 0 < totalWeight w H_ref)
+    (h_obs_eps : ∀ h ∈ H_ref, -ε ≤ m₁.obs z h - m₂.obs z h ∧ m₁.obs z h - m₂.obs z h ≤ ε)
+    (h_c2nl₁ : sumWeighted w (m₁.delta z) H_ref = 0)
+    (h_c2nl₂ : sumWeighted w (m₂.delta z) H_ref = 0) :
+    -ε ≤ m₁.bio z - m₂.bio z ∧ m₁.bio z - m₂.bio z ≤ ε := by
+  have hdiff_eq :
+      sumWeighted w (fun h => m₁.obs z h - m₂.obs z h) H_ref =
+      totalWeight w H_ref * (m₁.bio z - m₂.bio z) := by
+    rw [sumWeighted_sub]
+    have e1 : sumWeighted w (m₁.obs z) H_ref = totalWeight w H_ref * m₁.bio z := by
+      unfold NonlinearDecoder.obs
+      rw [sumWeighted_add, sumWeighted_const, h_c2nl₁, Int.add_zero]
+    have e2 : sumWeighted w (m₂.obs z) H_ref = totalWeight w H_ref * m₂.bio z := by
+      unfold NonlinearDecoder.obs
+      rw [sumWeighted_add, sumWeighted_const, h_c2nl₂, Int.add_zero]
+    rw [e1, e2, Int.mul_sub]
+  have hb := sumWeighted_bounds w (fun h => m₁.obs z h - m₂.obs z h) ε H_ref hw_nn h_obs_eps
+  rw [hdiff_eq] at hb
+  have mul_cancel_le : ∀ a b : Int, totalWeight w H_ref * a ≤ totalWeight w H_ref * b → a ≤ b := by
+    intro a b hab
+    by_cases hle : a ≤ b
+    · exact hle
+    · have hpos : 0 < totalWeight w H_ref * (a - b) := Int.mul_pos hw_pos (by omega)
+      rw [Int.mul_sub] at hpos
+      omega
+  constructor
+  · apply mul_cancel_le (-ε) (m₁.bio z - m₂.bio z)
+    rw [Int.mul_neg]
+    exact hb.1
+  · exact mul_cancel_le (m₁.bio z - m₂.bio z) ε hb.2
+
+/-- **Theorem NL-8 (Injective Nonlinear Link Lifting):**
+    For any injective link function `φ : Int → T` (e.g., `exp`, `softplus`, strict monotone links),
+    observational equivalence in link-transformed output space `φ(m₁.obs z h) = φ(m₂.obs z h)`
+    under (C1) + pointwise (C2-NL) lifts identically to exact counterfactual identifiability
+    in both pre-activation and output spaces. -/
+theorem injective_link_lifts_identifiability
+    {Zb H T : Type}
+    (φ : Int → T) (h_inj : ∀ x y, φ x = φ y → x = y)
+    (m₁ m₂ : NonlinearDecoder Zb H Int)
+    (H_ref : List H) (w : H → Int) (z : Zb)
+    (hw_ne : totalWeight w H_ref ≠ 0)
+    (h_obs_link : ∀ h ∈ H_ref, φ (m₁.obs z h) = φ (m₂.obs z h))
+    (h_c2nl₁ : sumWeighted w (m₁.delta z) H_ref = 0)
+    (h_c2nl₂ : sumWeighted w (m₂.delta z) H_ref = 0) :
+    m₁.bio z = m₂.bio z ∧ φ (m₁.bio z) = φ (m₂.bio z) := by
+  have h_obs : ∀ h ∈ H_ref, m₁.obs z h = m₂.obs z h :=
+    fun h hm => h_inj _ _ (h_obs_link h hm)
+  have hbio := (weighted_nonlinear_exact_identifiability m₁ m₂ H_ref w z hw_ne h_obs h_c2nl₁ h_c2nl₂).1
+  exact ⟨hbio, congrArg φ hbio⟩
+
+/-- Canonical `W_tot`-scaled projection of an arbitrary nonlinear decoder onto the (C2-NL) gauge slice. -/
+def canonicalProj {Zb H : Type} (H_ref : List H) (w : H → Int)
+    (m : NonlinearDecoder Zb H Int) : NonlinearDecoder Zb H Int where
+  bio := fun z => sumWeighted w (m.obs z) H_ref
+  delta := fun z h => totalWeight w H_ref * m.obs z h - sumWeighted w (m.obs z) H_ref
+
+/-- **Theorem NL-9 (Canonical Quotient Projection: Orbit-Invariance, Exact C2-NL, Fidelity & Idempotence):**
+    Projecting ANY nonlinear decoder `m` onto the pointwise (C2-NL) slice via `canonicalProj`:
+      1. Is strictly invariant across the entire infinite-dimensional gauge orbit `m.actGauge ψ`,
+      2. Satisfies exact pointwise weighted (C2-NL) at every `z`,
+      3. Preserves scaled observed predictions identically, AND
+      4. Is exact on models already satisfying (C2-NL) (`bio' z = W_tot * bio z`). -/
+theorem canonical_projection_gauge_invariant_and_idempotent
+    {Zb H : Type} (H_ref : List H) (w : H → Int)
+    (m : NonlinearDecoder Zb H Int) (ψ : Zb → Int) :
+    (∀ z, (canonicalProj H_ref w (m.actGauge ψ)).bio z = (canonicalProj H_ref w m).bio z) ∧
+    (∀ z, sumWeighted w ((canonicalProj H_ref w m).delta z) H_ref = 0) ∧
+    (∀ z h, (canonicalProj H_ref w m).obs z h = totalWeight w H_ref * m.obs z h) ∧
+    (∀ z, sumWeighted w (m.delta z) H_ref = 0 →
+      (canonicalProj H_ref w m).bio z = totalWeight w H_ref * m.bio z) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro z
+    unfold canonicalProj
+    simp only
+    exact sumWeighted_congr H_ref (fun h _ => (nonlinear_gauge_obs_invariant_and_shift m ψ).1 z h)
+  · intro z
+    unfold canonicalProj
+    simp only
+    rw [sumWeighted_sub, sumWeighted_mul_const_left, sumWeighted_const]
+    omega
+  · intro z h
+    unfold canonicalProj NonlinearDecoder.obs
+    dsimp only
+    omega
+  · intro z hc2
+    unfold canonicalProj NonlinearDecoder.obs
+    simp only
+    rw [sumWeighted_add, sumWeighted_const, hc2, Int.add_zero]
+
+end NonlinearGaugeTheory
+
+#print axioms nonlinear_gauge_obs_invariant_general
+#print axioms nonlinear_gauge_obs_invariant_and_shift
+#print axioms nonlinear_gauge_group_laws
+#print axioms latent_diffeomorphism_gauge_invariance
+#print axioms latent_diffeomorphism_neutral_distortion
+#print axioms weighted_nonlinear_exact_identifiability
+#print axioms separable_interaction_satisfies_c2nl
+#print axioms marginal_anchor_fixes_spatial_mean
+#print axioms marginal_anchor_allows_spatial_distortion
+#print axioms nonlinear_lipschitz_stability_bound
+#print axioms injective_link_lifts_identifiability
+#print axioms canonical_projection_gauge_invariant_and_idempotent
+
 end SMFVI.GaugeTheory

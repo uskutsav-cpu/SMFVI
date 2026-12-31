@@ -1,12 +1,31 @@
-"""External SOTA Baselines for Phase 4 Rigorous Multi-Seed Benchmarking:
-  1. Spatial Ridge Regression (multi-scale Fourier + RBF knots + modality profiles)
-  2. SpatialGlue-style Dual-Attention Spatial + Feature GNN (Long et al., Nature Methods 2024)
-  3. MEFISTO-style Spatially Smooth GP Multi-Omics Factor Model (Velten et al., Nature Methods 2022)
-  4. MultiVI / totalVI-style Conditional Multimodal VAE (Ashuach / Gayoso et al., Nature Methods 2021/2023)
-  5. Original SMFVI (Monolithic Coordinate + Modality PoE)
+"""Matched Local Implementations & Analytical Baselines for Multi-Seed Benchmarking.
+
+PROVENANCE NOTICE (Audited Programmatically in `smfvi_ft.provenance` / M1 Task 4):
+  1. `fit_predict_spatial_ridge` (`analytical_local_baseline`):
+       Exact closed-form Tikhonov/Ridge solver on Fourier + RBF knots + modality profiles.
+  2. `SpatialGlueDualAttentionGNN` (`matched_local_implementation`):
+       Local PyTorch re-implementation of Long et al. (Nature Methods 2024, Eq. 3-5) dual-graph
+       attention GNN adapted for supervised zero-leakage cross-modality imputation. Does NOT
+       import the external `SpatialGlue` package (deferred to M2/M3).
+  3. `MEFISTOSpatialFactorModel` (`matched_local_implementation`):
+       Local PyTorch inducing-knot RBF-GP multi-omics factor model inspired by Velten et al.
+       (Nature Methods 2022). Does NOT import `mofapy2` (deferred to M2/M3).
+  4. `MultiVIMultimodalVAE` (`matched_local_implementation`):
+       Local PyTorch conditional multimodal VAE inspired by Ashuach/Gayoso et al. (Nature
+       Methods 2021/2023). Does NOT import `scvi-tools` (deferred to M2/M3).
 """
 
 from __future__ import annotations
+
+BASELINE_PROVENANCE: dict[str, str] = {
+    "fit_predict_spatial_ridge": "analytical_local_baseline",
+    "SpatialGlueDualAttentionGNN": "matched_local_implementation",
+    "fit_predict_spatialglue": "matched_local_implementation",
+    "MEFISTOSpatialFactorModel": "matched_local_implementation",
+    "fit_predict_mefisto": "matched_local_implementation",
+    "MultiVIMultimodalVAE": "matched_local_implementation",
+    "fit_predict_multivi": "matched_local_implementation",
+}
 
 import numpy as np
 from scipy.spatial import cKDTree

@@ -71,7 +71,7 @@ def build_fig1():
     # =========================================================================
     axA = fig.add_subplot(gs[0, 0])
     axA.set_xlim(0, 1); axA.set_ylim(0, 1); axA.axis("off")
-    axA.text(0.0, 0.98, "A   Mechanism 1: Continuous Gauge Non-Identifiability (Theorem 1)", fontsize=10.2, fontweight="bold", color="#991b1b", va="top")
+    axA.text(0.0, 0.98, "A   Mechanism 1: Continuous & Nonlinear Gauge Theory (Thms 1, NL-1–9)", fontsize=9.5, fontweight="bold", color="#991b1b", va="top")
 
     add_box(axA, 0.015, 0.50, 0.355, 0.37,
             "Observed Equivalence Fiber",
@@ -81,7 +81,7 @@ def build_fig1():
     # Continuous gauge manifold ellipse
     ell = Ellipse((0.72, 0.68), 0.51, 0.37, angle=0, facecolor="#fef2f2", edgecolor="#dc2626", lw=1.6, ls="--", zorder=2)
     axA.add_patch(ell)
-    axA.text(0.72, 0.90, "Continuous Gauge Orbit   G = G_tech ⋉ G_shift ⋉ G_mix", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#991b1b")
+    axA.text(0.72, 0.90, "Gauge Orbits:  G_tech ⋉ G_shift ⋉ G_mix,  G_nl,  G_diff", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#991b1b")
 
     # Well-separated orbit points using scatter (true circular markers!)
     pts = [
@@ -182,7 +182,7 @@ def build_fig1():
             fc="#d1fae5", ec="#059669", title_color="#065f46", title_fs=8.1, body_fs=6.9, title_y=0.79, body_y=0.35)
     add_box(axC, 0.245, 0.09, 0.225, 0.22,
             "Zero-Mean Gauge Tech Branch",
-            "Zero-bias μ_t(h) (b = 0) +\nlinear-skip ZeroMeanGaugeHead:\nE_c[g_tech(z_tech, c)] ≡ 0  (C2)",
+            "Zero-bias μ_t(h) (b = 0) +\nlinear-skip ZeroMeanGaugeHead:\nE_c[Δ_tech(z, c)] ≡ 0  (C2 / C2-NL)",
             fc="#fef3c7", ec="#d97706", title_color="#92400e", title_fs=8.2, body_fs=7.0, title_y=0.79, body_y=0.35)
 
     # Column 3: Top = Gauge-Fixed Readout, Bottom = Independence Penalty (ZERO arrow collisions!)
@@ -203,8 +203,8 @@ def build_fig1():
             fc="#eff6ff", ec="#2563eb", title_color="#1e3a8a", title_fs=8.2, body_fs=6.9, title_y=0.84, body_y=0.41)
 
     add_box(axC, 0.76, 0.09, 0.215, 0.41,
-            "Proved & Verified Gains",
-            "1. Δ_ID shrunk 89.4% to floor\n   (Lean 4.15 Theorem 2 verified)\n2. Eliminates 9/9 feature-mean\n   penalty & cuts bio RMSE\n3. 18-Patient Scaling Fixed:\n   10–25× spatial r lift (-99.8% drift)\n4. Sweeps 14 real tissues vs Ridge,\n   MEFISTO, SpatialGlue & MultiVI",
+            "Proved & Verified Gains (M1)",
+            "1. Δ_ID shrunk 89–93% to floor\n   (18 Lean 4.15 theorems, 0 sorry)\n2. Regime B Nonlinear Confounding:\n   #1 overall (-24.2% bio vs Ridge)\n3. 18-Patient Drift Eliminated:\n   +0.309 → 0 deg., monotonic gain\n4. #1 on Untouched 12 Real Tissues\n   & C1-Satisfied Replicate scIB",
             fc="#ecfdf5", ec="#047857", title_color="#064e3b", lw=1.7, title_fs=8.3, body_fs=6.8, title_y=0.88, body_y=0.43)
 
     # Clean, collision-free arrows

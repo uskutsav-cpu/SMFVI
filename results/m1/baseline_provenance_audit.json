@@ -1,0 +1,256 @@
+{
+  "audit_version": "M1-v1.0",
+  "summary": {
+    "total_baselines_audited": 11,
+    "tier_counts": {
+      "official_external_package": 0,
+      "upstream_smfvi_reference": 1,
+      "matched_local_implementation": 8,
+      "analytical_local_baseline": 2
+    },
+    "official_external_sota_packages_installed": 0,
+    "uncovered_baselines_py_symbols": [],
+    "misrepresentation_errors": [],
+    "honest_disclosure_statement": "All third-party SOTA comparators in M1 (SpatialGlue-style GNN, MEFISTO-style Spatial GP, MultiVI-style CondVAE, and scIB metric evaluators) are transparently classified as `matched_local_implementation` in src/smfvi_ft/{baselines,metrics}.py. Zero official third-party biology packages (SpatialGlue, mofapy2, scvi-tools, scib) are installed or invoked in M1; official upstream package benchmarking is explicitly scoped to M2/M3."
+  },
+  "external_package_environment": {
+    "SpatialGlue": {
+      "description": "SpatialGlue (Long et al., Nature Methods 2024)",
+      "installed": false
+    },
+    "mofapy2": {
+      "description": "MEFISTO / MOFA+ (Velten et al., Nature Methods 2022)",
+      "installed": false
+    },
+    "scvi": {
+      "description": "scvi-tools / MultiVI / totalVI (Ashuach & Gayoso et al., Nature Methods 2021/2023)",
+      "installed": false
+    },
+    "scib": {
+      "description": "scIB official integration benchmarking package (Luecken et al., Nature Methods 2022)",
+      "installed": false
+    },
+    "spamosaic": {
+      "description": "SpaMosaic (reserved for M2/M3)",
+      "installed": false
+    },
+    "miso": {
+      "description": "MISO (reserved for M2/M3)",
+      "installed": false
+    }
+  },
+  "records": [
+    {
+      "baseline_id": "SpatialGlue_DualAttn_GNN",
+      "display_name": "SpatialGlue-style Dual-Attention GNN (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "SpatialGlueDualAttentionGNN",
+      "reference_paper": "Long et al., Nature Methods 2024 (SpatialGlue Eq. 3-5)",
+      "official_package_name": "SpatialGlue",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "2-layer symmetric normalized GCN encoders on spatial k-NN and feature k-NN graphs with learnable intra-modality attention fusion and supervised RNA imputation decoder trained strictly on train spots.",
+      "known_deviations_from_official": "Local PyTorch re-implementation adapted for supervised zero-leakage cross-modality imputation (MSE + modality reconstruction loss); omits official SpatialGlue unsupervised clustering/PyG wrapper (official repo evaluation deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "995ac3ea0285",
+      "line_number": 113
+    },
+    {
+      "baseline_id": "MEFISTO_SpatialGP",
+      "display_name": "MEFISTO-style Spatial GP Factor Model (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "MEFISTOSpatialFactorModel",
+      "reference_paper": "Velten et al., Nature Methods 2022 (MEFISTO)",
+      "official_package_name": "mofapy2",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Inducing-knot Gaussian Process latent factors with learnable per-factor spatial lengthscales plus linear view loadings (W_rna, W_mod).",
+      "known_deviations_from_official": "Local PyTorch inducing-knot RBF-GP trained with AdamW MSE rather than mofapy2 CAVI/variational EM with ARD sparsity priors (official mofapy2 deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "8ff79795b516",
+      "line_number": 220
+    },
+    {
+      "baseline_id": "Ext_MEFISTO_SpatialGP",
+      "display_name": "MEFISTO-style Spatial GP Confounding Baseline (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "ExtMEFISTO",
+      "reference_paper": "Velten et al., Nature Methods 2022 (MEFISTO)",
+      "official_package_name": "mofapy2",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Spatially smooth RBF-GP factor model with additive technical covariate linear loadings for synthetic confounding benchmarks.",
+      "known_deviations_from_official": "Local PyTorch inducing-knot GP trained with AdamW rather than official mofapy2 package.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "777c88052e9f",
+      "line_number": 99
+    },
+    {
+      "baseline_id": "MultiVI_CondVAE",
+      "display_name": "MultiVI/totalVI-style Conditional Multimodal VAE (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "MultiVIMultimodalVAE",
+      "reference_paper": "Ashuach et al. / Gayoso et al., Nature Methods 2021/2023",
+      "official_package_name": "scvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Non-spatial conditional multimodal VAE encoding complementary modality + technical covariates into shared Gaussian latent and decoding RNA + modality.",
+      "known_deviations_from_official": "Local PyTorch Gaussian-MSE conditional VAE on log1p CP10K + PCA inputs rather than scvi-tools Negative-Binomial/Bernoulli count likelihoods (official scvi-tools deferred to M2/M3).",
+      "benchmarks_used": [
+        "Benchmark 3 (14 real tissues)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "4fea2494be11",
+      "line_number": 289
+    },
+    {
+      "baseline_id": "Ext_CondVAE_MultiVI",
+      "display_name": "MultiVI-style Conditional VAE Confounding Baseline (matched local impl.)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "ExtCondVAE",
+      "reference_paper": "Ashuach et al., Nature Methods 2023 (MultiVI)",
+      "official_package_name": "scvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Conditional VAE conditioned on one-hot categorical + standardized continuous nuisance covariates for synthetic confounding benchmarks.",
+      "known_deviations_from_official": "Local PyTorch conditional VAE rather than scvi-tools MultiVI.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "937e9b242f38",
+      "line_number": 67
+    },
+    {
+      "baseline_id": "Ridge_Spatial_Paired",
+      "display_name": "Spatial Fourier+RBF + Modality Ridge Regression (analytical local)",
+      "provenance_tier": "analytical_local_baseline",
+      "source_file": "src/smfvi_ft/baselines.py",
+      "symbol_name": "fit_predict_spatial_ridge",
+      "reference_paper": "Closed-form Tikhonov/Ridge regression with internal train-split alpha selection",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Exact closed-form linear solver on Fourier + Gaussian RBF knots + focal/neighbor modality features with zero validation leakage.",
+      "known_deviations_from_official": "Exact analytical linear baseline (no external package ambiguity).",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A/B)",
+        "Benchmark 2 (GSE293065)",
+        "Benchmark 3 (14 real tissues)"
+      ],
+      "source_sha256_12": "0995b0e2075e",
+      "line_number": 54
+    },
+    {
+      "baseline_id": "Support_Gene_Mean_and_IDW8",
+      "display_name": "Support Gene Mean & Inverse-Distance-Weighted k=8 (analytical local)",
+      "provenance_tier": "analytical_local_baseline",
+      "source_file": "scripts/phase4_patient_scaling_benchmark.py",
+      "symbol_name": "evaluate_support_baselines",
+      "reference_paper": "Nonparametric spatial interpolation reference baselines",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Legitimate support-only per-gene mean and k=8 inverse-squared-distance spatial kernel baseline.",
+      "known_deviations_from_official": "Exact analytical nonparametric baselines.",
+      "benchmarks_used": [
+        "Benchmark 2 (GSE293065 18-Patient Scaling)"
+      ],
+      "source_sha256_12": "7a465684a051",
+      "line_number": 460
+    },
+    {
+      "baseline_id": "Original_SMFVI_Nuisance",
+      "display_name": "Upstream SMFVI NuisanceAwareSpatialModel (upstream SMFVI reference)",
+      "provenance_tier": "upstream_smfvi_reference",
+      "source_file": "scripts/phase4_synthetic_benchmark.py",
+      "symbol_name": "train_and_eval_smfvi_orig",
+      "reference_paper": "SMFVI upstream repository (smfvi/nuisance.py)",
+      "official_package_name": "smfvi",
+      "official_package_installed": false,
+      "actually_imports_official_package": true,
+      "implementation_notes": "Directly imports `NuisanceAwareSpatialModel` from upstream `smfvi-scaling-atlas/smfvi/nuisance.py` (exact baseline, double-zero, and post-hoc averaging variants).",
+      "known_deviations_from_official": "Exact upstream SMFVI reference implementation.",
+      "benchmarks_used": [
+        "Benchmark 1 (Regime A Linear)",
+        "M1 Two-Regime Confounding (Regime B Nonlinear)"
+      ],
+      "source_sha256_12": "274f64a749b9",
+      "line_number": 163
+    },
+    {
+      "baseline_id": "Original_SMFVI_Paired",
+      "display_name": "Original Monolithic Paired SMFVI PoE (matched local reproduction of upstream paired.py)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_real_multiomics_benchmark.py",
+      "symbol_name": "OriginalSMFVIPaired",
+      "reference_paper": "SMFVI upstream paired multi-omics PoE specification (work/next/paired.py)",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Faithful local reproduction of monolithic coordinate Fourier MLPField + focal/1-ring modality PoE without zero-mean gauge anchor or coupled diffusion.",
+      "known_deviations_from_official": "Reproduces upstream `paired.py` architecture on matched folds/seeds with unified preprocessing.",
+      "benchmarks_used": [
+        "Benchmark 3 (13 CITE/DBiT sections)",
+        "M1 Untouched-12",
+        "M1 Decomposed scIB"
+      ],
+      "source_sha256_12": "b9eb2dc5cf03",
+      "line_number": 84
+    },
+    {
+      "baseline_id": "Original_SMFVI_Mux",
+      "display_name": "Original Monolithic Spatial-Mux-seq SMFVI PoE (matched local reproduction)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "scripts/phase4_gse263333_benchmark.py",
+      "symbol_name": "OriginalSMFVIMux",
+      "reference_paper": "SMFVI upstream tri-modal PoE specification (RNA + H3K4me3 + H3K27me3)",
+      "official_package_name": "none",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Faithful local reproduction of tri-modal PoE MLPField for GSE263333 Spatial-Mux-seq.",
+      "known_deviations_from_official": "Matched fold splits and gene panels against `work/extension/results/rotations/fold0..4`.",
+      "benchmarks_used": [
+        "Benchmark 3B (GSE263333 Spatial-Mux-seq)",
+        "M1 Untouched-12"
+      ],
+      "source_sha256_12": "fc74cd08e494",
+      "line_number": 231
+    },
+    {
+      "baseline_id": "scIB_Metrics_Local",
+      "display_name": "scIB Bio/Batch Metric Formulas (matched local implementation)",
+      "provenance_tier": "matched_local_implementation",
+      "source_file": "src/smfvi_ft/metrics.py",
+      "symbol_name": "scib_bio_batch_metrics",
+      "reference_paper": "Luecken et al., Nature Methods 2022 (scIB)",
+      "official_package_name": "scib",
+      "official_package_installed": false,
+      "actually_imports_official_package": false,
+      "implementation_notes": "Implements ASW_bio, K-means ARI/NMI, k-NN cLISI/iLISI, within-label ASW_batch, and batch PCR using scikit-learn + scipy cKDTree.",
+      "known_deviations_from_official": "Local NumPy/scikit-learn implementation of core scIB metrics (uses K-means clustering & Euclidean cKDTree rather than scanpy Leiden + graph connectivity from official `scib` package; official `scib` package not installed in M1).",
+      "benchmarks_used": [
+        "M1 Decomposed scIB & Cross-Organ Guardrail"
+      ],
+      "source_sha256_12": "c5dd93c17940",
+      "line_number": 90
+    }
+  ]
+}

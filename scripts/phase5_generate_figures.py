@@ -117,8 +117,8 @@ def build_fig2():
     # Panel B: Delta_ID Shrinkage Across Models & Ablations (Phase 4 Benchmark 1)
     ax = axes[0, 1]
     did_order = [
-        ("Ext_CondVAE_MultiVI", "MultiVI\nCondVAE"),
-        ("Ext_MEFISTO_SpatialGP", "MEFISTO\nSpatialGP"),
+        ("Ext_CondVAE_MultiVI", "MultiVI*\nCondVAE"),
+        ("Ext_MEFISTO_SpatialGP", "MEFISTO*\nSpatialGP"),
         ("Nuisance_SMFVI_DoubleZero", "Nuisance\nSMFVI"),
         ("Ablation_GF_NoZeroMeanAnchor", "Ablation:\nNo C2 Anchor"),
         ("Ablation_GF_NoHSIC", "Ablation:\nNo C3 HSIC"),
@@ -154,8 +154,8 @@ def build_fig2():
         ("Original_SMFVI_Baseline", "Orig. SMFVI (Base)"),
         ("Nuisance_SMFVI_DoubleZero", "Nuisance SMFVI (Zero)"),
         ("Nuisance_SMFVI_PostHocAvg", "Nuisance SMFVI + PostAvg"),
-        ("Ext_MEFISTO_SpatialGP", "MEFISTO SpatialGP"),
-        ("Ridge_Spatial_Nuisance", "Ridge Spatial (Linear)"),
+        ("Ext_MEFISTO_SpatialGP", "MEFISTO* SpatialGP"),
+        ("Ridge_Spatial_Nuisance", "Ridge Spatial (Linear Oracle)"),
         ("Ablation_GF_NoZeroMeanAnchor", "Ablation: No C2 Anchor"),
         ("SMFVI_GF_Full", "SMFVI-GF (Proposed)"),
     ]
@@ -175,13 +175,14 @@ def build_fig2():
     ax.text(0.523, 0.650, "Target obs ≤ 0.52", fontsize=7.4, color="#475569", va="top", fontweight="bold")
     mvi_sub = p4_all[p4_all["model"] == "Ext_CondVAE_MultiVI"]
     ax.text(
-        0.98, 0.04, f"Off-scale: MultiVI CondVAE\nobs={mvi_sub['obs_rmse'].mean():.2f}, bio={mvi_sub['bio_rmse'].mean():.2f}",
-        transform=ax.transAxes, ha="right", va="bottom", fontsize=7.1, color="#475569",
+        0.98, 0.04,
+        f"Regime A (Linear DGP); see Fig. 6A for Regime B Nonlinear\n(*matched local impl.; MultiVI* off-scale: {mvi_sub['obs_rmse'].mean():.2f}/{mvi_sub['bio_rmse'].mean():.2f})",
+        transform=ax.transAxes, ha="right", va="bottom", fontsize=6.6, color="#475569",
         bbox=dict(boxstyle="round,pad=0.25", fc="#f8fafc", ec="#cbd5e1"),
     )
     ax.set_xlabel("Test Observed-Expression RMSE  (↓ better)")
     ax.set_ylabel("Test Neutral Biological RMSE  (↓ better)")
-    ax.set_title("C. Resolving the Confounding Paradox (45 Paired Runs/Model, Mean ± 95% CI)", fontweight="bold", loc="left")
+    ax.set_title("C. Regime A Linear Confounding (45 Paired Runs/Model, Mean ± 95% CI)", fontweight="bold", loc="left")
     ax.legend(fontsize=7.0, loc="upper right", frameon=True)
     ax.grid(alpha=0.25)
 
@@ -338,7 +339,7 @@ def build_fig4():
     fig = plt.figure(figsize=(14.4, 9.6), dpi=300)
     gs = fig.add_gridspec(2, 4, height_ratios=[1.05, 1.0], hspace=0.34, wspace=0.32, left=0.055, right=0.975, top=0.90, bottom=0.06)
     fig.suptitle(
-        "Figure 4 | Forensic Diagnosis & Resolution of the 18-Patient / 25-Section Heterogeneous Scaling Paradox (GSE293065 Osteosarcoma)",
+        "Figure 4 | Eliminating Catastrophic Negative Transfer on 18-Patient / 25-Section Osteosarcoma Scaling (GSE293065)",
         fontsize=12.0, fontweight="bold", color="#0f172a", y=0.96,
     )
 
@@ -372,14 +373,14 @@ def build_fig4():
     for b, v, e in zip(bars, vals, errs):
         axA.text(b.get_x() + b.get_width() / 2, v + e + 0.014, f"{v:.4f}" if v < 0.36 else f"{v:.3f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     axA.axhline(c_df[c_df["model"] == "Support_Gene_Mean"]["rmse"].mean(), color="#334155", ls="--", lw=1.1, label=f"Support Mean ({c_df[c_df['model']=='Support_Gene_Mean']['rmse'].mean():.4f})")
-    axA.annotate("Positive Scaling Inversion!\n3 → 11 → 48 (p = 0.0015 vs 3;\nboot 95% CI < 0 vs 11)",
-                 xy=(6.0, vals[6] + 0.055), xytext=(4.55, 0.64),
-                 ha="center", fontsize=7.1, fontweight="bold", color="#065f46",
+    axA.annotate("Catastrophic Drift Eliminated!\n+0.309 → zero degradation\n(monotonic 0.3320→0.3314→0.3309;\nboot 95% CI < 0 vs Curated-11)",
+                 xy=(6.0, vals[6] + 0.055), xytext=(4.45, 0.64),
+                 ha="center", fontsize=6.9, fontweight="bold", color="#065f46",
                  bbox=dict(boxstyle="round,pad=0.25", fc="#ecfdf5", ec="#059669", lw=0.9),
                  arrowprops=dict(arrowstyle="->", color="#059669", lw=1.2))
     axA.set_xticks(x); axA.set_xticklabels([n for n, _, _, _ in arms_a], fontsize=7.1)
     axA.set_ylabel("18-Patient Macro RMSE  (↓ better)")
-    axA.set_title("A. Official Contiguous Split: Inverting +0.309 Degradation Into Positive Scaling (5 Seeds)", fontweight="bold", loc="left")
+    axA.set_title("A. Official Contiguous Split: Eliminating +0.309 Negative Transfer (5 Seeds)", fontweight="bold", loc="left")
     axA.legend(loc="upper right", fontsize=7.3)
     axA.set_ylim(0, max(v + e for v, e in zip(vals, errs)) * 1.15)
     axA.grid(axis="y", alpha=0.25)
@@ -493,109 +494,114 @@ def build_fig5():
     fig = plt.figure(figsize=(14.8, 10.2), dpi=300)
     gs = fig.add_gridspec(2, 4, height_ratios=[1.08, 1.0], hspace=0.36, wspace=0.34, left=0.052, right=0.978, top=0.91, bottom=0.05)
     fig.suptitle(
-        "Figure 5 | Real Spatial Multi-Omics Across 14 Sections (Spatial-CITE-seq, DBiT-seq, Spatial-Mux-seq), scIB Pareto & Anatomy",
-        fontsize=12.0, fontweight="bold", color="#0f172a", y=0.962,
+        "Figure 5 | Real Spatial Multi-Omics (Untouched 12 & Full 14 Sections), Same-Tissue Decomposed scIB & Anatomy (*Matched Local Impl.)",
+        fontsize=11.6, fontweight="bold", color="#0f172a", y=0.962,
     )
 
-    # Panel A: 14-Section Cross-Modality Within-Gene Spatial r & Local Within-Tile r
+    # Panel A: 14-Section & Untouched 12-Section Cross-Modality Within-Gene Spatial r & Local Within-Tile r
     axA = fig.add_subplot(gs[0, 0:2])
     m_order = [
-        ("SpatialGlue_DualAttn_GNN", "SpatialGlue\nGNN"),
+        ("SpatialGlue_DualAttn_GNN", "SpatialGlue*\nGNN"),
         ("Ridge_Spatial_Paired", "Spatial\nRidge"),
-        ("MEFISTO_SpatialGP", "MEFISTO\nSpatialGP"),
-        ("MultiVI_CondVAE", "MultiVI\nCondVAE"),
-        ("Original_SMFVI", "Original\nSMFVI"),
+        ("MEFISTO_SpatialGP", "MEFISTO*\nSpatialGP"),
+        ("MultiVI_CondVAE", "MultiVI*\nCondVAE"),
+        ("Original_SMFVI", "Original*\nSMFVI"),
         ("SMFVI_GF", "SMFVI-GF\n(Proposed)"),
     ]
+    u12 = df14[~df14["tissue"].isin(["humantonsil", "mousespleen"])]
     x = np.arange(len(m_order)); w = 0.36
-    r_means = [df14[df14["model"] == k]["gene_r"].mean() for k, _ in m_order]
-    loc_means = [df14[df14["model"] == k]["local_within_tile_r"].mean() for k, _ in m_order]
-    axA.bar(x - w / 2, r_means, width=w, color=[PAL.get(k, "#64748b") for k, _ in m_order], edgecolor="black", lw=0.7, label="Global Within-Gene Spatial r (14 Sections)")
-    axA.bar(x + w / 2, loc_means, width=w, color=[PAL.get(k, "#64748b") for k, _ in m_order], edgecolor="black", lw=0.7, alpha=0.52, hatch="//", label="Within-Tile Local Fine Detail r (14 Sections)")
+    r_means = [u12[u12["model"] == k]["gene_r"].mean() for k, _ in m_order]
+    loc_means = [u12[u12["model"] == k]["local_within_tile_r"].mean() for k, _ in m_order]
+    axA.bar(x - w / 2, r_means, width=w, color=[PAL.get(k, "#64748b") for k, _ in m_order], edgecolor="black", lw=0.7, label="Untouched 12-Section Within-Gene Spatial r")
+    axA.bar(x + w / 2, loc_means, width=w, color=[PAL.get(k, "#64748b") for k, _ in m_order], edgecolor="black", lw=0.7, alpha=0.52, hatch="//", label="Untouched 12-Section Within-Tile Local Detail r")
     for xi, rm, lm in zip(x, r_means, loc_means):
         axA.text(xi - w / 2, rm + 0.005, f"{rm:.3f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
         axA.text(xi + w / 2, lm + 0.005, f"{lm:.3f}", ha="center", va="bottom", fontsize=6.7)
     axA.set_xticks(x); axA.set_xticklabels([l for _, l in m_order], fontsize=7.5)
     axA.set_ylabel("Mean Within-Gene Spatial Correlation r  (↑ better)")
-    axA.set_title("A. Cross-Modality Imputation Across All 14 Real Sections (5-Fold Tile CV)", fontweight="bold", loc="left")
+    axA.set_title("A. Untouched 12-Tissue Confirmatory Split (Excl. Tonsil/Spleen Dev Tissues)", fontweight="bold", loc="left")
     axA.legend(loc="upper left", fontsize=7.1, frameon=True)
     axA.set_ylim(0, max(r_means) * 1.28)
     axA.grid(axis="y", alpha=0.25)
 
-    # Panel B: 14-Section Macro RMSE vs Fine-Scale High-Pass Correlation fine_gene_r (Pareto Dominance!)
+    # Panel B: Untouched 12-Section Macro RMSE vs Fine-Scale High-Pass Correlation fine_gene_r
     axB = fig.add_subplot(gs[0, 2])
-    piv_rmse = df14.pivot(index="tissue", columns="model", values="rmse")
-    piv_fr = df14.pivot(index="tissue", columns="model", values="fine_gene_r")
+    piv_rmse = u12.pivot(index="tissue", columns="model", values="rmse")
+    piv_fr = u12.pivot(index="tissue", columns="model", values="fine_gene_r")
     for k, lbl in m_order:
         mx = piv_rmse[k].mean(); my = piv_fr[k].mean()
         is_gf = (k == "SMFVI_GF")
         axB.scatter([mx], [my], s=230 if is_gf else 82, marker="*" if is_gf else "o",
                     c=PAL.get(k, "#64748b"), edgecolor="black", lw=0.85, zorder=10 if is_gf else 4, label=lbl.replace("\n", " "))
-    axB.annotate("#1 RMSE & #1 fine r\n(14/14 macro lead)",
+    axB.annotate("#1 RMSE & #1 fine r\n(Untouched 12/12;\n8/8 high-plex vs Ridge)",
                  xy=(piv_rmse["SMFVI_GF"].mean() + 0.0008, piv_fr["SMFVI_GF"].mean() - 0.0004),
-                 xytext=(piv_rmse["SMFVI_GF"].mean() + 0.011, piv_fr["SMFVI_GF"].mean() - 0.0038),
-                 fontsize=6.9, fontweight="bold", color="#065f46",
+                 xytext=(piv_rmse["SMFVI_GF"].mean() + 0.010, piv_fr["SMFVI_GF"].mean() - 0.0046),
+                 fontsize=6.6, fontweight="bold", color="#065f46",
                  bbox=dict(boxstyle="round,pad=0.2", fc="#ecfdf5", ec="#059669", lw=0.8),
                  arrowprops=dict(arrowstyle="->", color="#059669", lw=1.1))
-    axB.set_ylim(0.1145, 0.1388)
-    axB.set_xlabel("14-Section Macro RMSE  (↓ better)")
+    axB.set_ylim(0.118, 0.143)
+    axB.set_xlabel("Untouched 12-Section Macro RMSE  (↓ better)")
     axB.set_ylabel("Fine-Scale High-Pass Gene r  (↑ better)")
-    axB.set_title("B. 14-Section RMSE vs. Fine-Scale r", fontweight="bold", loc="left")
-    axB.legend(fontsize=6.2, loc="lower left", frameon=True, framealpha=0.94, ncol=2)
+    axB.set_title("B. Untouched-12 RMSE vs. Fine-Scale r", fontweight="bold", loc="left")
+    axB.legend(fontsize=6.0, loc="lower left", frameon=True, framealpha=0.94, ncol=2)
     axB.grid(alpha=0.25)
 
-    # Panel C: 4-Tissue Human Spatial-CITE-seq scIB Bio vs Batch Pareto Frontier!
+    # Panel C: Decomposed scIB on True Same-Tissue Osteosarcoma Replicates (14 Sections, C1 Satisfied!)
     axC = fig.add_subplot(gs[0, 3])
-    sc_agg = scib_df.groupby("model")[["bio_score", "batch_score", "scib_total"]].agg(["mean", "std"])
-    # Iso-total score lines (0.6*Bio + 0.4*Batch = c), labels strictly clipped inside top of Panel C!
-    b_grid = np.linspace(0.10, 0.96, 50)
-    for iso in (0.35, 0.42, 0.50):
-        bio_iso = (iso - 0.4 * b_grid) / 0.6
-        axC.plot(b_grid, bio_iso, ls=":", color="#94a3b8", lw=0.9, zorder=1)
-        x_top = (iso - 0.6 * 0.468) / 0.4
-        axC.text(x_top + 0.012, 0.468, f"{iso:.2f}", fontsize=6.3, color="#64748b", ha="left", va="top", clip_on=True)
-
-    # Plot baseline methods
-    base_map = [
-        ("Unintegrated_PCA", "Uninteg. PCA", "#94a3b8"),
-        ("Original_SMFVI", "Orig. SMFVI", PAL["Original_SMFVI"]),
-        ("SpatialGlue_DualAttn_GNN", "SpatialGlue", PAL["SpatialGlue_DualAttn_GNN"]),
-        ("MultiVI_CondVAE", "MultiVI", PAL["MultiVI_CondVAE"]),
-        ("MEFISTO_SpatialGP", "MEFISTO", PAL["MEFISTO_SpatialGP"]),
-    ]
-    for mk, lbl, col in base_map:
-        if mk not in sc_agg.index:
-            continue
-        bx = sc_agg.loc[mk, ("batch_score", "mean")]; bxe = sc_agg.loc[mk, ("batch_score", "std")]
-        by = sc_agg.loc[mk, ("bio_score", "mean")]; bye = sc_agg.loc[mk, ("bio_score", "std")]
-        tot = sc_agg.loc[mk, ("scib_total", "mean")]
-        axC.errorbar(bx, by, xerr=bxe, yerr=bye, fmt="o", markersize=7.0, color=col,
-                     markeredgecolor="black", markeredgewidth=0.7, capsize=2.0, label=f"{lbl} ({tot:.2f})", zorder=5)
-
-    # Plot SMFVI-GF Pareto sweep (lambda_HSIC = 0.02 -> 0.12 -> 0.35)
-    gf_curve = [m for m in ("SMFVI_GF_hsic0.02", "SMFVI_GF_hsic0.12", "SMFVI_GF") if m in sc_agg.index]
-    gxs = [sc_agg.loc[m, ("batch_score", "mean")] for m in gf_curve]
-    gys = [sc_agg.loc[m, ("bio_score", "mean")] for m in gf_curve]
-    axC.plot(gxs, gys, ls="--", color="#059669", lw=1.6, zorder=8)
-    for m, lam_lbl in zip(gf_curve, ("λ=0.02", "λ=0.12", "λ=0.35")):
-        bx = sc_agg.loc[m, ("batch_score", "mean")]; bxe = sc_agg.loc[m, ("batch_score", "std")]
-        by = sc_agg.loc[m, ("bio_score", "mean")]; bye = sc_agg.loc[m, ("bio_score", "std")]
-        tot = sc_agg.loc[m, ("scib_total", "mean")]
-        is_top = (m == "SMFVI_GF")
-        axC.errorbar(bx, by, xerr=bxe, yerr=bye, fmt="*" if is_top else "s",
-                     markersize=13 if is_top else 6.5, color="#059669",
-                     markeredgecolor="black", markeredgewidth=0.8, capsize=2.2,
-                     label=f"SMFVI-GF ({tot:.2f})" if is_top else None, zorder=10)
-        dy_off = 0.020 if lam_lbl != "λ=0.12" else -0.026
-        dx_off = -0.015 if lam_lbl == "λ=0.35" else 0.0
-        axC.text(bx + dx_off, by + dy_off, lam_lbl, fontsize=6.4, fontweight="bold", color="#065f46", ha="center")
-
-    axC.set_xlim(0.12, 0.96); axC.set_ylim(0.16, 0.49)
-    axC.set_xlabel("scIB Batch Correction  (↑ better)")
-    axC.set_ylabel("scIB Bio Conservation  (↑ better)")
-    axC.set_title("C. 4-Organ Human scIB Pareto", fontweight="bold", loc="left")
-    axC.legend(fontsize=6.1, loc="lower left", frameon=True, framealpha=0.94)
-    axC.grid(alpha=0.25)
+    osteo_scib_path = RES_DIR / "m1" / "scib_same_tissue_gse293065_replicates.csv"
+    if osteo_scib_path.exists():
+        os_df = pd.read_csv(osteo_scib_path)
+        sc_agg = os_df.groupby("model")[["bio_score", "batch_score", "scib_total"]].agg(["mean", "std"])
+        base_bio = sc_agg.loc["Unintegrated_PCA", ("bio_score", "mean")]
+        # Shade 90% Bio-Retention Over-Correction Guardrail Zone!
+        axC.axhspan(0.28, 0.90 * base_bio, color="#fee2e2", alpha=0.42, zorder=0)
+        axC.axhline(0.90 * base_bio, color="#dc2626", ls="--", lw=1.1, zorder=2)
+        axC.text(0.735, 0.90 * base_bio - 0.005, "90% Bio Guardrail (Fail ↓)", fontsize=6.2, color="#991b1b", ha="right", va="top", fontweight="bold")
+        base_map = [
+            ("Unintegrated_PCA", "Uninteg. PCA", "#94a3b8"),
+            ("Original_SMFVI", "Orig.* SMFVI", PAL["Original_SMFVI"]),
+            ("SpatialGlue_DualAttn_GNN", "SpatialGlue*", PAL["SpatialGlue_DualAttn_GNN"]),
+            ("MultiVI_CondVAE", "MultiVI*", PAL["MultiVI_CondVAE"]),
+            ("MEFISTO_SpatialGP", "MEFISTO*", PAL["MEFISTO_SpatialGP"]),
+        ]
+        for mk, lbl, col in base_map:
+            if mk not in sc_agg.index:
+                continue
+            bx = sc_agg.loc[mk, ("batch_score", "mean")]; bxe = sc_agg.loc[mk, ("batch_score", "std")]
+            by = sc_agg.loc[mk, ("bio_score", "mean")]; bye = sc_agg.loc[mk, ("bio_score", "std")]
+            axC.errorbar(bx, by, xerr=bxe, yerr=bye, fmt="o", markersize=6.5, color=col,
+                         markeredgecolor="black", markeredgewidth=0.7, capsize=2.0, label=lbl, zorder=5)
+        gf_curve = [
+            ("SMFVI_GF_GlobalHSIC_0", "λ=0"),
+            ("SMFVI_GF_GlobalHSIC_0.015", "λ=0.015"),
+            ("SMFVI_GF_GlobalHSIC_0.04", "λ=0.04"),
+            ("SMFVI_GF_GlobalHSIC_0.12", "λ=0.12"),
+            ("SMFVI_GF_GlobalHSIC_0.35", "λ=0.35"),
+        ]
+        gxs = [sc_agg.loc[m, ("batch_score", "mean")] for m, _ in gf_curve if m in sc_agg.index]
+        gys = [sc_agg.loc[m, ("bio_score", "mean")] for m, _ in gf_curve if m in sc_agg.index]
+        axC.plot(gxs, gys, ls="--", color="#059669", lw=1.4, zorder=7)
+        for m, lam_lbl in gf_curve:
+            if m not in sc_agg.index:
+                continue
+            bx = sc_agg.loc[m, ("batch_score", "mean")]; by = sc_agg.loc[m, ("bio_score", "mean")]
+            is_best = (m in ("SMFVI_GF_GlobalHSIC_0.04", "SMFVI_GF_GlobalHSIC_0.015"))
+            is_fail = (m == "SMFVI_GF_GlobalHSIC_0.35")
+            axC.scatter([bx], [by], marker="*" if m == "SMFVI_GF_GlobalHSIC_0.04" else ("X" if is_fail else "s"),
+                        s=165 if m == "SMFVI_GF_GlobalHSIC_0.04" else 55,
+                        c="#dc2626" if is_fail else "#059669", edgecolor="black", lw=0.8,
+                        label="SMFVI-GF (Pass)" if m == "SMFVI_GF_GlobalHSIC_0.04" else ("SMFVI-GF (Over-Corr)" if is_fail else None), zorder=10)
+            dy_off = 0.009 if lam_lbl not in ("λ=0", "λ=0.35") else (-0.013 if lam_lbl == "λ=0" else 0.005)
+            dx_off = 0.016 if lam_lbl == "λ=0.35" else 0.0
+            axC.text(bx + dx_off, by + dy_off, lam_lbl, fontsize=6.0, fontweight="bold", color="#991b1b" if is_fail else "#065f46", ha="left" if lam_lbl == "λ=0.35" else "center")
+        axC.set_xlim(0.34, 0.75); axC.set_ylim(0.30, 0.475)
+        axC.set_xlabel("Batch Correction Score  (↑ better)")
+        axC.set_ylabel("Bio Conservation Score  (↑ better)")
+        axC.set_title("C. Same-Tissue Replicate scIB (C1 Holds)", fontweight="bold", loc="left")
+        axC.legend(fontsize=5.8, loc="lower left", frameon=True, framealpha=0.94, ncol=2)
+        axC.grid(alpha=0.25)
+    else:
+        axC.text(0.5, 0.5, "Run m1_decomposed_scib_audit.py", ha="center", va="center")
 
     # Bottom Row Panels D-G: Named Anatomical Marker Discovery Across Two Modalities!
     # D-E: Human Tonsil Germinal Center (IGKC, Spatial-CITE-seq RNA+Protein)

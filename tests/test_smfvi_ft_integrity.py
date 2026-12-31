@@ -270,3 +270,182 @@ def test_phase0_to_phase5_deliverables_complete_and_finite():
     shuf = p2a[p2a["perturbation"] == "within_tile_permutation"]
     assert np.allclose(shuf["naive_pointcloud_h0_w1"].values, 0.0, atol=1e-12)
     assert np.all(shuf["coupled_fine_h1_w1"].values > 5.0)
+
+
+# =============================================================================
+# MILESTONE 1 (M1) FORENSIC HARDENING EXIT-GATE TESTS
+# =============================================================================
+
+def test_m1_lean415_nonlinear_gauge_proofs_zero_sorry():
+    """Task 1 Exit Gate: `formal/GaugeIdentifiability.lean` must machine-check in Lean 4.15
+    with 0 errors, 0 warnings, 0 `sorry` / `sorryAx`, and cover all 18 linear + nonlinear theorems."""
+    import subprocess
+
+    lean_bin = Path("/Users/swethasunilkumar/.elan/bin/lean")
+    lean_file = PROJ_ROOT / "formal" / "GaugeIdentifiability.lean"
+    proc = subprocess.run(
+        [str(lean_bin), str(lean_file)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert proc.returncode == 0, f"Lean 4.15 failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+    assert proc.stderr.strip() == "", f"Unexpected Lean warnings/stderr:\n{proc.stderr}"
+    assert "sorryAx" not in proc.stdout, f"Forbidden sorryAx found in Lean output:\n{proc.stdout}"
+    required_theorems = (
+        "SMFVI.GaugeTheory.continuous_tech_gauge_obs_invariant",
+        "SMFVI.GaugeTheory.gauge_fixed_exact_identifiability",
+        "SMFVI.GaugeTheory.nonlinear_gauge_obs_invariant_and_shift",
+        "SMFVI.GaugeTheory.nonlinear_gauge_group_laws",
+        "SMFVI.GaugeTheory.latent_diffeomorphism_gauge_invariance",
+        "SMFVI.GaugeTheory.weighted_nonlinear_exact_identifiability",
+        "SMFVI.GaugeTheory.separable_interaction_satisfies_c2nl",
+        "SMFVI.GaugeTheory.marginal_anchor_fixes_spatial_mean",
+        "SMFVI.GaugeTheory.marginal_anchor_allows_spatial_distortion",
+        "SMFVI.GaugeTheory.nonlinear_lipschitz_stability_bound",
+        "SMFVI.GaugeTheory.injective_link_lifts_identifiability",
+        "SMFVI.GaugeTheory.canonical_projection_gauge_invariant_and_idempotent",
+    )
+    for thm in required_theorems:
+        assert thm in proc.stdout, f"Missing verified theorem in Lean output: {thm}"
+
+
+def test_m1_nonlinear_gauge_numerical_and_pointwise_c2nl():
+    """Task 1 Python Verification: Nonlinear G_nl, G_diff, Lipschitz non-amplification (Theorem NL-7),
+    canonical orbit projection (Theorem NL-9), and exact pointwise C2-NL of SeparableNonlinearInteractionHead (Theorem NL-5)."""
+    from smfvi_ft.gauge_theory import verify_nonlinear_counterfactual_gauge_theory
+    from smfvi_ft.model_smfvi_gf import SeparableNonlinearInteractionHead
+
+    res = verify_nonlinear_counterfactual_gauge_theory(seed=2026)
+    assert res.max_obs_discrepancy_gnl < 1e-12
+    assert res.neutral_shift_rms_gnl > 0.1
+    assert res.max_obs_discrepancy_gdiff < 1e-12
+    assert res.neutral_shift_rms_gdiff > 0.05
+    assert res.pointwise_c2nl_max_violation < 1e-12
+    assert res.lipschitz_bio_diff <= res.lipschitz_obs_eps + 1e-12
+    assert res.canonical_proj_orbit_discrepancy < 1e-12
+
+    # Pointwise C2-NL verification on SeparableNonlinearInteractionHead:
+    # For EVERY fixed biological state z_i, averaging over technical bank H_ref gives EXACT zero!
+    torch.manual_seed(7)
+    head = SeparableNonlinearInteractionHead(bio_in_dim=10, tech_in_dim=12, out_dim=8, rank=6)
+    tech_bank = torch.randn(40, 12)
+    head.eval()
+    head.refresh_running_mean(tech_bank)
+    z_states = torch.randn(15, 10)
+    with torch.no_grad():
+        for i in range(len(z_states)):
+            z_rep = z_states[i : i + 1].expand(len(tech_bank), -1)
+            delta_ih = head(z_rep, tech_bank, neutral=False)
+            assert float(delta_ih.mean(dim=0).abs().max()) < 1e-5, "Pointwise C2-NL violated!"
+        out_neutral = head(z_states, tech_bank[:15], neutral=True)
+        assert float(out_neutral.abs().max()) == 0.0
+
+
+def test_m1_two_regime_confounding_hardening():
+    """Task 2 Exit Gate: Two-regime confounding (Linear Regime A + Nonlinear/Multiplicative Regime B)
+    is complete, finite, zero-leakage, and canonical SMFVI-GF beats linear Ridge & unanchored baselines on Regime B."""
+    import pandas as pd
+    sys.path.insert(0, str(PROJ_ROOT / "scripts"))
+    from m1_two_regime_confounding import make_nonlinear_synthetic_nuisance_data
+
+    # Zero batch leakage in Regime B DGP
+    for reg in ("independent", "partial", "strong"):
+        d = make_nonlinear_synthetic_nuisance_data(confounding=reg, seed=42)
+        b_tr = set(d.batch[d.split == "train"].tolist())
+        b_va = set(d.batch[d.split == "validation"].tolist())
+        b_te = set(d.batch[d.split == "test"].tolist())
+        assert b_tr.isdisjoint(b_va) and b_tr.isdisjoint(b_te) and b_va.isdisjoint(b_te)
+
+    tr_df = pd.read_csv(PROJ_ROOT / "results/m1/two_regime_confounding_all_runs.csv")
+    tr_tests = json.loads((PROJ_ROOT / "results/m1/two_regime_confounding_tests.json").read_text())
+    assert set(tr_df["dgp_regime"].unique()) == {"RegimeA_Linear_Original", "RegimeB_Nonlinear_Multiplicative"}
+    reg_b = tr_df[tr_df["dgp_regime"] == "RegimeB_Nonlinear_Multiplicative"]
+    assert np.all(np.isfinite(reg_b[["obs_rmse", "bio_rmse", "bio_level_mse", "bio_centered_mse", "bio_gene_r"]].values))
+    # Canonical SMFVI-GF must decisively beat Ridge and Nuisance SMFVI on Regime B
+    vs_ridge = tr_tests["RegimeB_Nonlinear_Multiplicative"]["bio_rmse_GF_minus_Ridge_Spatial_Nuisance"]
+    assert vs_ridge["mean"] < -0.15 and vs_ridge["p_value"] < 1e-8 and vs_ridge["boot_ci95_high"] < 0.0
+    vs_nuis = tr_tests["RegimeB_Nonlinear_Multiplicative"]["bio_rmse_GF_minus_Nuisance_SMFVI_DoubleZero"]
+    assert vs_nuis["mean"] < -0.25 and vs_nuis["p_value"] < 1e-10
+    did_red = tr_tests["RegimeB_Nonlinear_Multiplicative"]["delta_id_rel_reduction_vs_Nuisance_SMFVI_DoubleZero"]
+    assert did_red > 0.85
+
+
+def test_m1_untouched_12tissue_confirmation():
+    """Task 3 Exit Gate: Untouched 12-section cohort strictly excludes `{humantonsil, mousespleen}`,
+    contains exact 12 finite sections, and reports Fold 0 vs Folds 1-4 honestly."""
+    import pandas as pd
+
+    u12_sec = pd.read_csv(PROJ_ROOT / "results/m1/untouched_12tissue_per_section.csv")
+    u12_sum = pd.read_csv(PROJ_ROOT / "results/m1/untouched_12tissue_summary.csv")
+    u12_tests = json.loads((PROJ_ROOT / "results/m1/untouched_12tissue_paired_tests.json").read_text())
+    t2_folds = pd.read_csv(PROJ_ROOT / "results/m1/touched_fold0_vs_folds1to4.csv")
+
+    tissues = set(u12_sec["tissue"].unique())
+    assert len(tissues) == 12
+    assert tissues.isdisjoint({"humantonsil", "mousespleen"})
+    assert set(t2_folds["fold_group"].unique()) == {"fold0_touched", "folds1to4_untouched"}
+    # SMFVI_GF ranks #1 on RMSE and gene_r across the untouched 12 sections
+    u12_all = u12_sum[u12_sum["cohort"] == "untouched_12_all"].set_index("model")
+    assert u12_all.loc["SMFVI_GF", "rmse"] == u12_all["rmse"].min()
+    assert u12_all.loc["SMFVI_GF", "gene_r"] == u12_all["gene_r"].max()
+    # Significant improvement over Ridge, SpatialGlue, MEFISTO, MultiVI on untouched 12
+    for comp in ("Ridge_Spatial_Paired", "SpatialGlue_DualAttn_GNN", "MEFISTO_SpatialGP", "MultiVI_CondVAE"):
+        st = u12_tests["untouched_12_all"][f"rmse__GF_minus_{comp}"]
+        assert st["mean"] < 0.0 and st["boot_ci95_high"] < 0.0
+
+
+def test_m1_programmatic_baseline_provenance_audit():
+    """Task 4 Exit Gate: Every baseline in `baselines.py` and benchmark scripts is programmatically
+    audited via AST + importlib with zero misrepresentation of local implementations as external packages."""
+    from smfvi_ft.baselines import BASELINE_PROVENANCE
+    from smfvi_ft.provenance import run_programmatic_provenance_audit
+
+    audit = run_programmatic_provenance_audit(PROJ_ROOT)
+    assert audit["summary"]["misrepresentation_errors"] == []
+    assert audit["summary"]["uncovered_baselines_py_symbols"] == []
+    assert audit["summary"]["tier_counts"]["official_external_package"] == 0
+    assert audit["summary"]["official_external_sota_packages_installed"] == 0
+    for rec in audit["records"]:
+        if rec["provenance_tier"] == "official_external_package":
+            assert rec["official_package_installed"] and rec["actually_imports_official_package"]
+    assert BASELINE_PROVENANCE["SpatialGlueDualAttentionGNN"] == "matched_local_implementation"
+    assert BASELINE_PROVENANCE["MEFISTOSpatialFactorModel"] == "matched_local_implementation"
+    assert BASELINE_PROVENANCE["MultiVIMultimodalVAE"] == "matched_local_implementation"
+    assert (PROJ_ROOT / "results/m1/baseline_provenance_audit.json").exists()
+    assert (PROJ_ROOT / "results/m1/baseline_provenance_table.csv").exists()
+
+
+def test_m1_decomposed_scib_and_cross_organ_guardrail():
+    """Task 5 Exit Gate: Decomposed scIB separately reports Bio Conservation and Batch Correction
+    on true same-tissue replicates AND flags high-HSIC biological erasure on 4-organ cross-organ data."""
+    import pandas as pd
+
+    osteo = pd.read_csv(PROJ_ROOT / "results/m1/scib_same_tissue_gse293065_replicates.csv")
+    dbit = pd.read_csv(PROJ_ROOT / "results/m1/scib_same_tissue_dbit_replicates.csv")
+    cross = pd.read_csv(PROJ_ROOT / "results/m1/scib_cross_organ_guardrail.csv")
+    summ = json.loads((PROJ_ROOT / "results/m1/scib_decomposed_summary.json").read_text())
+
+    for df in (osteo, dbit, cross):
+        for col in ("bio_score", "batch_score", "bio_retention", "guardrail_pass", "asw_bio", "ari", "nmi", "clisi", "asw_batch", "ilisi", "pcr_batch"):
+            assert col in df.columns
+            assert np.all(np.isfinite(df[col].astype(float).values))
+
+    # Unsupervised C1 overlap detector must rank same-tissue osteosarcoma >> cross-organ 4 human organs
+    assert summ["cohorts"]["SameTissue_GSE293065_Osteo_14Rep"]["mean_c1_overlap_est"] > 0.50
+    assert summ["cohorts"]["CrossOrgan_HumanCITE_4Organs"]["mean_c1_overlap_est"] < 0.25
+
+    # On true same-tissue Osteosarcoma replicates (C1 holds), moderate SMFVI_GF passes guardrail AND beats PCA on both bio and batch
+    os_agg = osteo.groupby("model")[["bio_score", "batch_score", "bio_retention", "guardrail_pass"]].mean()
+    assert os_agg.loc["SMFVI_GF_GlobalHSIC_0.04", "guardrail_pass"] == 1.0
+    assert os_agg.loc["SMFVI_GF_GlobalHSIC_0.04", "bio_score"] >= os_agg.loc["Unintegrated_PCA", "bio_score"]
+    assert os_agg.loc["SMFVI_GF_GlobalHSIC_0.04", "batch_score"] > os_agg.loc["Unintegrated_PCA", "batch_score"] + 0.15
+
+    # On 4-organ cross-organ stress test (C1 violated), aggressive global HSIC=0.35 MUST fail guardrail and show organ marker collapse!
+    cr_agg = cross.groupby("model")[["bio_retention", "guardrail_pass", "organ_marker_r2_retention"]].mean()
+    assert cr_agg.loc["SMFVI_GF_GlobalHSIC_0.35", "guardrail_pass"] == 0.0
+    assert cr_agg.loc["SMFVI_GF_GlobalHSIC_0.35", "organ_marker_r2_retention"] < 0.15
+    assert cr_agg.loc["SMFVI_GF_GlobalHSIC_0", "organ_marker_r2_retention"] > 0.85
+
+    # Verify Figure 6 exists in all 3 formats
+    for ext in ("svg", "pdf", "png"):
+        p = PROJ_ROOT / f"results/figures/fig6_m1_forensic_hardening.{ext}"
+        assert p.exists() and p.stat().st_size > 1000
