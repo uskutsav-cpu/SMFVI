@@ -14,6 +14,7 @@ from ..m2.protocol import PARAMS
 from ..m2.protocol import digest as worker_digest
 from .analysis import METRICS, aggregate, primary_tests
 from .benchmark import DISPLAY, key, load
+from .certificate import compatible_bound
 from .cohorts import COARSEN, HELD_OUT_FINE, MARKERS, PAIRS, WIDTHS
 from .fit import EPOCHS, GF, METHODS, MOSAIC, NO_GRAPH
 from .mosaic import cache_path
@@ -103,11 +104,15 @@ def collect_source(cache, run):
     floor = np.asarray(obj["unconstrained"])
     require(np.isfinite(noise).all() and np.all(floor >= 0.) and np.all(noise >= floor - 1e-10), name)
     possible = noise <= check["noise"] + 1e-10
-    values = dict(source_sha256=obj["source_sha256"], min_source_noise=float(noise.min()),
+    least = compatible_bound(check, noise)
+    values = dict(best_compatible_bound=float(least.min()),
+                  n_compatible_at_any_noise=int(np.sum(least <= check["tolerance"])),
+                  source_sha256=obj["source_sha256"], min_source_noise=float(noise.min()),
                   median_source_noise=float(np.median(noise)), n_source_feasible=int(possible.sum()),
                   n_operator_and_source=int(possible.sum()) if check["certified"] else 0)
     frame = pd.DataFrame(dict(run=run["run"], gene=obj["hidden"], unconstrained=floor,
                               minimum_source_noise=noise, source_feasible=possible,
+                              least_compatible_bound=least,
                               operator_and_source=possible & check["certified"]))
     return values, frame
 

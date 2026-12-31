@@ -212,6 +212,50 @@ theorem two_world_lower_bound {R : Type} [LE R] [Add R]
   rw [symm, he] at hx
   exact sep (trans _ _ _ (tri _ (f (observe y)) _) (mono _ _ _ _ hx hy))
 
+/-- Exact worst-case noise threshold for full-field recovery in a ball.
+
+    In Euclidean space let s be the least singular value (zero for a
+    nontrivial kernel), inv a least-squares inverse, and hard a corresponding
+    right singular vector scaled to b. The two saturation clauses express
+    b = min(radius, noise / s), taking b = radius at s = 0. The inequality
+    for inv holds for rectangular operators as well. Here the singular
+    direction and inverse estimate are explicit inputs to the metric proof. -/
+theorem sharp_noisy_block_threshold {R : Type} [LE R] [Add R] [Mul R]
+    [Zero State] [Neg State] [Zero Obs]
+    (dist : State → State → R) (obsDist : Obs → Obs → R)
+    (symm : ∀ x y, dist x y = dist y x)
+    (tri : ∀ x y z, dist x z ≤ dist x y + dist y z)
+    (trans : ∀ u v w : R, u ≤ v → v ≤ w → u ≤ w)
+    (mono : ∀ a b c e : R, a ≤ c → b ≤ e → a + b ≤ c + e)
+    (cancel : ∀ a b : R, a + a ≤ b + b → a ≤ b)
+    (a : State → Obs) (inv : Obs → State)
+    (negDist : ∀ x, dist 0 (-x) = dist 0 x)
+    (negObs : ∀ x, obsDist 0 (a (-x)) = obsDist 0 (a x))
+    (diam : ∀ x, dist x (-x) = dist 0 x + dist 0 x)
+    (s radius noise b tolerance : R)
+    (stable : ∀ x y, s * dist (inv y) x ≤ obsDist y (a x))
+    (hard : State) (size : dist 0 hard = b) (seen : obsDist 0 (a hard) = s * b)
+    (cap : b ≤ radius) (fits : s * b ≤ noise)
+    (sat : b = radius ∨ (noise ≤ s * b ∧ (∀ u v : R, s * u ≤ s * v → u ≤ v))) :
+    (∃ f : Obs → State, ∀ x y, dist 0 x ≤ radius → obsDist y (a x) ≤ noise →
+      dist (f y) x ≤ tolerance) ↔ b ≤ tolerance := by
+  constructor
+  · rintro ⟨f, good⟩
+    have pos := good hard 0 (size.symm ▸ cap) (seen.symm ▸ fits)
+    have neg := good (-hard) 0 (by rw [negDist, size]; exact cap)
+      (by rw [negObs, seen]; exact fits)
+    have h := tri hard (f 0) (-hard)
+    rw [diam, size, symm hard (f 0)] at h
+    exact cancel _ _ (trans _ _ _ h (mono _ _ _ _ pos neg))
+  · intro ok
+    rcases sat with eq | ⟨tight, reflect⟩
+    · rw [eq] at ok
+      exact ⟨fun _ => 0, fun _ _ hx _ => trans _ _ _ hx ok⟩
+    · refine ⟨inv, ?_⟩
+      intro x y _ hy
+      have h := trans _ _ _ (stable x y) (trans _ _ _ hy tight)
+      exact trans _ _ _ (reflect _ _ h) ok
+
 /-- Error budget for a fixed pre-training reconstruction D. The three terms
     cover propagation of data noise, truncation/aliasing and target drift.
     In the matrix specialization D = T A⁺, the two gains are operator norms
@@ -455,6 +499,7 @@ end SMFVI.Resolution
 #print axioms SMFVI.Resolution.spatial_band_iff
 #print axioms SMFVI.Resolution.blind_direction_no_decoder
 #print axioms SMFVI.Resolution.two_world_lower_bound
+#print axioms SMFVI.Resolution.sharp_noisy_block_threshold
 #print axioms SMFVI.Resolution.transfer_stability
 #print axioms SMFVI.Resolution.linear_operator_error_budget
 #print axioms SMFVI.Resolution.resolution_coverage_iff

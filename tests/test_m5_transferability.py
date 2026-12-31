@@ -56,6 +56,7 @@ def test_lean415_resolution_proofs_and_axiom_audit():
     assert len(thms) == len(audit) and set(thms) == set(audit)
     assert {"kernel_criterion", "linear_dimension_obstruction", "resolution_coverage_iff",
             "identifiability_resolution_phase_transition", "two_world_lower_bound",
+            "sharp_noisy_block_threshold",
             "transfer_stability", "sharp_critical_overlap", "redundant_overlap_fails",
             "postprocessing_preserves_ambiguity", "nested_threshold_exists",
             "critical_budget_monotone", "linear_operator_error_budget", "spatial_band_iff"} <= set(thms)
@@ -116,6 +117,34 @@ def test_exact_identification_does_not_imply_stability():
     assert not op.certificate(np.eye(3), **LIMITS).identifiable
     assert op.certificate(np.zeros((1, 3)), **LIMITS).identifiable
     np.testing.assert_array_equal(op.solve(np.ones(2)), np.zeros(3))
+
+
+def test_sharp_minimax_error_and_indistinguishable_cancellation():
+    # Full-rank and rank-deficient designs, including an uncaptured column
+    # outside the right basis returned by a thin SVD.
+    rng = np.random.default_rng(55016)
+    for matrix in (np.diag([5., .2, .5]), np.ones((4, 2)), np.eye(2, 3),
+                   np.zeros((2, 2)), rng.normal(size=(11, 4))):
+        p = matrix.shape[1]
+        op = TransferOperator.from_design(matrix, rcond=.95)
+        basis = np.eye(p)
+        weak = op.blind_direction(basis) if op.rank < p else op.right[:, -1]
+        smallest = np.linalg.norm(matrix @ weak)
+        assert op.minimum_stretch == pytest.approx(smallest, abs=1e-12)
+        for radius, eps in ((0., 3.), (1., 0.), (.7, .01), (2., 5.)):
+            b = op.full_field_minimax(radius=radius, noise=eps)
+            assert 0. <= b <= radius
+            plus = weak * b
+            # Both states can be observed as zero. Any proposed answer
+            # makes at least the minimax error in one of those states.
+            assert np.linalg.norm(matrix @ plus) <= eps + 1e-12
+            for decision in (np.zeros(p), rng.normal(size=p), plus):
+                assert max(np.linalg.norm(decision + sign * plus) for sign in [-1, 1]) >= b - 1e-12
+            # The inverse uses the full numerical rank, even if op is truncated.
+            gain = np.linalg.norm(np.linalg.pinv(matrix), 2)
+            assert b == pytest.approx(min(radius, gain * eps) if op.rank == p else radius)
+    with pytest.raises(ValueError):
+        op.full_field_minimax(noise=-1., radius=3.)
 
 
 def test_fail_closed_for_invalid_operators():
@@ -382,6 +411,9 @@ def test_count_panel_preflight_rejects_extra_B_fields_before_read(tmp_path):
     assert set(result["source_check"]) == set(panel.hidden)
     assert result["error_bound"] == pytest.approx(
         result["defect"] + .05 * result["noise_gain"] + .02)
+    for item in result["source_check"].values():
+        lower = result["defect"] + result["noise_gain"] * item["minimum_noise"] + .02
+        assert item["least_compatible_bound"] == pytest.approx(lower)
     allowed = panel_certificate(**arrays, a_y=x.a_y, **dict(LIMITS, noise=2., tolerance=100.))
     assert all(v["operator_and_source"] for v in allowed["source_check"].values())
     assert panel_certificate(**arrays, a_y=x.a_y*11, **LIMITS)["noise_gain"] == result["noise_gain"]

@@ -34,6 +34,16 @@ def _pitch(v):
     return float(x)
 
 
+def compatible_bound(check, minimum_noise):
+    """Smallest value of the stated upper bound across A-compatible noise budgets.
+
+    A lower bound on the certificate's value is never a lower bound on the
+    prediction error. This calculation fixes the decoder, radius and drift.
+    """
+    return (check["defect"] * check["radius"] + check["drift"]
+            + check["noise_gain"] * minimum_noise)
+
+
 def panel_certificate(*, a_x, b_x, a_xy, b_xy, a_pitch, b_pitch, overlap, hidden,
                       radius, noise, drift, tolerance, a_y=None, a_sections=None):
     """Compute the M5 graph-design certificate without fitting the neural field.
@@ -75,6 +85,7 @@ def panel_certificate(*, a_x, b_x, a_xy, b_xy, a_pitch, b_pitch, overlap, hidden
         least = design.inverse.minimum_source_noise(labels, radius=radius)
         report["source_check"] = {
             gene: dict(minimum_noise=float(v), feasible=bool(v <= noise + 1e-10),
+                       least_compatible_bound=float(compatible_bound(report, v)),
                        operator_and_source=bool(bound <= tolerance and v <= noise + 1e-10))
             for gene, v in zip(p.hidden, least, strict=True)}
     return report

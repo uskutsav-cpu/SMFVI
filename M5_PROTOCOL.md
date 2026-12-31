@@ -34,6 +34,23 @@ $$
 
 Equality suffices in this model. For a $q\times q$ block with one known aggregate, the other $q^2-1$ independent contrasts suffice. Any smaller linear budget fails. Even arbitrarily many duplicate sums leave the difference of two pixels undetermined. The threshold counts independent measurements. It cannot be inferred from a gene count or a diameter-to-pitch ratio alone.
 
+### Sharp finite-noise threshold for a complete block
+
+For the whole vector $x$ in a Euclidean ball of radius $R$, assume observations $y=A x+e$ with $\|e\|\le\epsilon$. Define $s=\min_{\|v\|=1}\|A v\|$, including zero for a nontrivial kernel. With zero drift, the best worst-case error over **all decoders** is
+
+$$
+b_\star=\inf_D\ \sup_{\|x\|\le R,\,\|e\|\le\epsilon}
+\|D(Ax+e)-x\|=
+\begin{cases}
+R & s=0,\\
+\min(R,\epsilon/s) & s>0.
+\end{cases}
+$$
+
+Choose a unit direction $v$ attaining $s$. Both $+b_\star v$ and $-b_\star v$ can produce the zero observation. Their distance is $2b_\star$, so one error must be at least $b_\star$. The constant zero decoder attains the radius bound. For $s>0$, least squares attains $\epsilon/s$ since $s\|A^+y-x\|\le\|y-Ax\|$. Thus a tolerance $\tau<R$ is achievable exactly when $s>0$ and $\epsilon\le s\tau$. Independent but attenuated measurements can identify every noiseless field and still fail this test.
+
+The Lean theorem `sharp_noisy_block_threshold` derives the equivalence from the weakest direction, the least-squares inequality and metric laws. It leaves the singular-value decomposition to the numerical implementation. `TransferOperator.full_field_minimax` evaluates this formula with the numerical rank. The result is specific to full-vector recovery. The general readout below has a one-sided bound.
+
 ### Stability before fitting
 
 Suppose $y=A w+e$ and the desired field is $T w+d$. Choose an inverse $P_k$ retaining the first $k$ singular directions. For $D=T P_k$, the triangle inequality gives
@@ -82,7 +99,7 @@ The input is a NumPy archive with one field per row of this table. Use raw count
 | `a_y` | Optional source counts in hidden-gene order |
 | `a_sections` | Optional numeric section ID per source row, for separately normalized graphs |
 
-`certified` and `fine_certified` are **conditional operator tests**. With `a_y` supplied, inspect `source_check` before using either. A gene with `feasible=false` contradicts the assumed source noise or coefficient radius. A gene with `operator_and_source=true` also needs a defensible target drift assumption for the whole-field bound. The demo defaults illustrate the calculation and do not establish these assumptions for a biological assay.
+`certified` and `fine_certified` are **conditional operator tests**. With `a_y` supplied, inspect `source_check` before using either. A gene with `feasible=false` contradicts the assumed source noise or coefficient radius. A gene with `operator_and_source=true` also needs a defensible target drift assumption for the whole-field bound. The field `least_compatible_bound` substitutes the smallest feasible A noise for that gene at the supplied radius, drift and fixed inverse. If even this number exceeds tolerance, changing the noise budget alone cannot make both checks pass. It gives no lower bound on actual prediction error. The demo defaults illustrate the calculation and do not establish these assumptions for a biological assay.
 
 ## 2. Synthetic studies
 
@@ -95,7 +112,7 @@ For each $q=1,\ldots,8$, the first row of a two-dimensional orthonormal cosine b
 * Attenuated measurements multiply row $j$ by $0.02^{j/(q^2-1)}$ for $q>1$.
 * The blind panel omits the final contrast. A one-pixel block is already resolved.
 
-All 41,600 conditions run through the same numerical certificate. The program checks rank against the known boundary, validates the witness, and tests the bound for every field with an absolute floating-point slack of $10^{-10}$. Draws are paired across conditions. They are not independent experimental replicates.
+All 41,600 conditions run through the same numerical certificate. The program checks rank against the known boundary, validates the null witness and the antipodal pair at the sharp minimax radius, and tests the inverse bound for every field with an absolute floating-point slack of $10^{-10}$. Draws are paired across conditions. They are not independent experimental replicates.
 
 ### Spatial counts and the learned field
 
@@ -122,6 +139,18 @@ The [pair list](src/smfvi_ft/m5/cohorts.py) has 15 fine assay outputs, nine dist
 5. Compute the preflight on $A=[1,Z_A,H_A Z_A]/\sqrt{n_A}$ and $T=[1,Z_B,H_B Z_B]/\sqrt{n_B}$, where $H$ is the local heat filter. Also test the high-pass request on the coupled B graph. The 2.5% truncated SVD uses the illustrative unit-radius scenario $\epsilon=0.05$, $\eta=0$ and tolerance 0.25. The support diagnostic reports how often B's first eight scores have an A neighbor within the 95th percentile of A leave-one-out distances. This is a diagnostic, not proof of shared biological support.
 6. Train only on A labels. Freeze all predictions before opening B target columns in the scorer. The [canary](tests/test_m5_transferability.py) overwrites even structural zeros using nonfinite values and extreme counts before slicing, then repeats the release, PCA, sparse graphs, certificate, training and inference. It checks hashes of graph buffers, parameters and predictions as well as exact zero maximum difference. The external adapter has a separate byte-for-byte masked-payload test and repeats all 15 official fits at seed 101 with poisoned inputs. The program check repeats all four ranks and all five widths at seed 101 on all 15 assays.
 
+### How the overlap enters the spatial operator
+
+Let $x_i$ be the site coordinates in µm and $z_i$ the scores from the overlap-only projection. On the directed spatial neighbor list $\mathcal N_k(i)$, form
+
+$$
+K_{ij}=\mathbf 1\{j\in\mathcal N_k(i)\}
+\exp\left(-\frac{\|x_i-x_j\|^2}{2\sigma_B^2}
+          -\frac{\|z_i-z_j\|^2}{2\delta^2}\right).
+$$
+
+Set $W=(K+K^\top)/2$, $D=\mathrm{diag}(W\mathbf1)$ and $P_{\sigma_B,\delta}(m_{\rm ov})=D^{-1}W$ on positive-degree rows. Isolated rows keep their own value. The feature denominator uses $\delta^2=\max(10^{-4},\mathrm{median}_{i,j\in\mathcal N_k(i)}\|z_i-z_j\|^2)$. The heat and Jackson polynomials operate on the symmetric matrix $D^{-1/2}WD^{-1/2}$ and transform back to signal coordinates. The bandwidth $\sigma_B$ equals 1.6 times the analysis pitch. Although the panel prefixes are nested, changing width can change all these scores and edge weights. A monotone threshold for the underlying observations need not give a monotone neural accuracy curve.
+
 The per-slide certificate concerns **the specified linear readout and explicitly supplied error budgets**. Zero drift and bounded source residuals cannot be established from B overlap alone. The certificate makes no accuracy guarantee for the neural field, for the official comparator or for a new biological target outside the class.
 
 ### Can the source labels satisfy the assumptions?
@@ -132,7 +161,7 @@ $$
 \epsilon_{\min}(y,R)=\min_{\|w\|_2\le R}\|A w-y\|_2.
 $$
 
-Use the entire numerical column space, including directions the regularized predictor discards. The unrestricted residual is the norm of the projection onto the orthogonal complement. If the least-squares solution lies outside the ball, the constrained coefficients in right-singular coordinates are $s_j (U^\top y)_j/(s_j^2+\lambda)$. The multiplier is found by bisection to put the solution on the radius. A residual above $\epsilon$ rules out the scenario for this gene, even if the operator passes. A smaller residual cannot establish the assumed target drift. This validation uses no B labels and never changes a panel, a predictor or an evaluation set. The whole-section check reuses the identical source panels from the regional run.
+Use the entire numerical column space, including directions the regularized predictor discards. The unrestricted residual is the norm of the projection onto the orthogonal complement. If the least-squares solution lies outside the ball, the constrained coefficients in right-singular coordinates are $s_j (U^\top y)_j/(s_j^2+\lambda)$. The multiplier is found by bisection to put the solution on the radius. A residual above $\epsilon$ rules out the scenario for this gene, even if the operator passes. Because the gain is nonnegative, substituting the minimum residual gives the smallest possible value of this certificate across all A-compatible noise budgets. A smaller residual cannot establish the assumed target drift. This validation uses no B labels and never changes a panel, a predictor or an evaluation set. The whole-section check reuses the identical source panels from the regional run.
 
 ### Independent program check on the real panels
 
@@ -186,7 +215,10 @@ python scripts/m5_source_audit.py --atlas "$ATLAS"
 python scripts/m5_report.py
 python scripts/m5_figure8.py
 python scripts/phase5_build_html_explorer.py
-python -m pytest -q -W error
+python scripts/m5_manifest.py
+M2_REQUIRE_CACHE=1 python -m pytest -q -W error
 ```
+
+The [published checksums](results/m5/SHA256SUMS) cover the formal file, this protocol, M5 result files and the three figure formats. Check them using `shasum -a 256 -c results/m5/SHA256SUMS` at the repository root. Exact bytes depend on the pinned numerical and plotting environment. After intentionally regenerating and reviewing a new release, use `python scripts/m5_manifest.py --write` to refresh its checksums.
 
 The default local checkpoint directory is `archives/m5/`. Use a fresh cache for changed model code. For changes to the visible input or the sparse engine, `--verify` on the physical and benchmark scripts rebuilds preprocessing and checks every cached design. The `--refresh` flag reruns stale designs. The official worker checks upstream and installed file hashes, verifies Annoy neighbor retrieval, and receives only serialized permitted inputs. Local model scripts fix the numerical thread counts before importing the numerical stack. The experiment requires no GPU.

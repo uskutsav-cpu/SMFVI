@@ -62,6 +62,8 @@ def main():
                 run = experiment(case, study.plan(width), seed,
                                  replay=seed == SEEDS[0] and width == WIDTHS[-1])
                 _store(run, path)
+                # The canonical JSON key order must also apply on the first run.
+                run = load(path)
             oracle = study.oracle(width)
             if oracle.identifiable != (condition == "shared" and width >= 8):
                 raise AssertionError("Unexpected log-rate rank")

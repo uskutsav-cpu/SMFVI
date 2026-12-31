@@ -100,6 +100,8 @@
   "fields": 1331200,
   "identifiable": 18840,
   "certified": 14955,
+  "attainable": 14955,
+  "worst_noise_excess": 1.150800062731858e-14,
   "bound_violations": 0,
   "worst_kernel_residual": 1.150800062731858e-14,
   "worst_identified_clean_error": 5.641814894382939e-14

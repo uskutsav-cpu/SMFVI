@@ -79,9 +79,19 @@ def sweep(factors=FACTORS, widths=WIDTHS, seeds=SEEDS, families=FAMILIES, noises
             gap = 0. if witness is None else float(np.linalg.norm(a @ witness))
             if gap > 1e-10:
                 raise ArithmeticError("The two witness fields have distinct observations")
+            weakest = inverse.right[:, -1] if witness is None else witness
             clean, unit_noise = a @ truth, _normalized(noise[:m + 1])
             for eps in noises:
                 check = replace(cert, noise=eps)
+                minimax = inverse.full_field_minimax(noise=eps, radius=1.)
+                hard = weakest * minimax
+                # Opposite fields ±hard can both be measured as zero within
+                # the stated noise ball. This is a worst-case construction.
+                cancellation = float(np.linalg.norm(a @ hard))
+                if (abs(np.linalg.norm(hard) - minimax) > 1e-10 or
+                        abs(cancellation - inverse.minimum_stretch * minimax) > 1e-10 or
+                        cancellation > eps + 1e-10 or minimax > check.error_bound + 1e-10):
+                    raise ArithmeticError("Bad minimax pair or upper bound")
                 pred = inverse.solve(clean + eps * unit_noise)
                 err = np.linalg.norm(pred - truth, axis=0)
                 if np.max(err) > check.error_bound + 1e-10:
@@ -91,5 +101,7 @@ def sweep(factors=FACTORS, widths=WIDTHS, seeds=SEEDS, families=FAMILIES, noises
                            identifiable=cert.identifiable, certified=check.certified,
                            null_defect=cert.relative_null_defect, witness_residual=gap,
                            noise_gain=cert.noise_gain, bound=check.error_bound,
+                           minimum_stretch=inverse.minimum_stretch, minimax_error=minimax,
+                           cancellation_noise=cancellation, attainable=minimax <= TOLERANCE,
                            rms_error=float(np.sqrt(np.mean(err ** 2))),
                            max_error=float(np.max(err)), n_fields=SAMPLES)

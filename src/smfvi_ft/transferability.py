@@ -133,6 +133,25 @@ class TransferOperator:
             float(noise), float(radius), float(drift), float(tolerance),
         )
 
+    @property
+    def minimum_stretch(self):
+        """Smallest output norm on the input unit sphere, using numerical rank."""
+        return float(self.singular[-1]) if self.rank == self.right.shape[0] else 0.
+
+    def full_field_minimax(self, *, noise: float, radius: float):
+        """Sharp Euclidean error for recovering the entire input vector.
+
+        Applies to the radius ball, identity request and zero drift. No
+        arbitrary requested operator or shared-readout model is implied.
+        The best decoder is either zero or the *untruncated* least-squares
+        inverse, independent of the user cutoff. The lower bound comes
+        from two opposite states on the weakest direction, both consistent
+        with the zero observation. See sharp_noisy_block_threshold in Lean.
+        """
+        _nonnegative(noise=noise, radius=radius)
+        s = self.minimum_stretch
+        return min(float(radius), float(noise) / s) if s else float(radius)
+
     def blind_direction(self, request):
         """Unit right singular vector of the numerical null residual, or None."""
         t = self._request(request)

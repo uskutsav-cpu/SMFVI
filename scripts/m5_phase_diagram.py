@@ -46,6 +46,8 @@ def main():
                    families=phase.FAMILIES, noise=phase.NOISE, tolerance=phase.TOLERANCE,
                    cells=len(frame), fields=int(frame.n_fields.sum()),
                    identifiable=int(frame.identifiable.sum()), certified=int(frame.certified.sum()),
+                   attainable=int(frame.attainable.sum()),
+                   worst_noise_excess=max(0., float((frame.cancellation_noise - frame.noise).max())),
                    bound_violations=int((frame.max_error > frame.bound + 1e-10).sum()),
                    worst_kernel_residual=float(frame.witness_residual.max()),
                    worst_identified_clean_error=float(
