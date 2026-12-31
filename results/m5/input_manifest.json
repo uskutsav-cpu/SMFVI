@@ -1,0 +1,399 @@
+{
+  "adapter": {
+    "manifest_sha256": "33f7f66d73182b9f0f92eeb1f2544bab8ddb1c05c36f7190f6ee3265f7071a19",
+    "repository": "https://github.com/jefferyUstc/SMFVI",
+    "sha": "679b82166a407a78896a7b9c312c61b15b5d32fd",
+    "source_sha256": "6c4ef4edc355a55f466e84ce9a4485c2101632c8f2234c5ff874855bccdc984f"
+  },
+  "compact_sha256": {
+    "data/gse263333_compact.npz": "c3235cccfd3ed4063ba356fd97a7331cdf6b3893224ea9b8c58c347a950e63c5",
+    "data/gse293065_compact/GSM8875080.npz": "a385460f9509e7dd74263608186167dd53ae77a1edc47b0ce93efdea09dba867",
+    "data/gse293065_compact/GSM8875081.npz": "87f1e9df6e7aae52377cbb53fce8fc8f71da013ff7547128d657a91b9ddfbfce",
+    "data/gse293065_compact/GSM8875082.npz": "9a2dc549c68e1833ccc8fc3475161383888d0af08446ee1375c512cd47774d13",
+    "data/gse293065_compact/GSM8875083.npz": "fb9e3ec2d4e9165e41e2299e8b3462c60b2b72f07623cc411014fc80e67b47c4",
+    "data/gse293065_compact/GSM8875084.npz": "cc74a478dc455b7995efa3e7ecad9c02ee63e7bcf9d8390db05529605cc36263",
+    "data/gse293065_compact/GSM8875085.npz": "70415185d9e8a30e8a28322120534932f98858d3bed8d716f34245e72ff1dad4",
+    "data/gse293065_compact/GSM8875086.npz": "b2cd601c3461589cacd2287a8a26ee4c5e0955f9824c81e64c6a9b1107e3a72b",
+    "data/gse293065_compact/GSM8875087.npz": "8cc0e482a8352da2e4775509adaeb40d831d76319214e07d15077c6298a781bd",
+    "data/gse293065_compact/GSM8875088.npz": "e22181f433aa252426f0c71a61f01ce55c6081fc7ee87e0f1096e507473a184f",
+    "data/gse293065_compact/GSM8875089.npz": "5b0fb5b98318a1e1fddc3feb6646fbfd11e82f3638925def88377caae6162cfd",
+    "data/gse293065_compact/GSM8875090.npz": "f52d725ed202d81f6760f72f4c1571e269d20c4efc2f420938d58690f327a629",
+    "data/gse293065_compact/GSM8875091.npz": "f03636e34dfdefa5b4ac59176c77d9b39b0a5ce96d68f792e543559adc0e81bf",
+    "data/gse293065_compact/GSM8875092.npz": "33e70214760d7b5d416341d67aa1fe028a67bf3c4df7fd7750d1c987a33f6677",
+    "data/gse293065_compact/GSM8875093.npz": "2e95009852a9e22d026867f12e2fe6a83c554a583525eb8733b3d69e00acc228",
+    "data/gse293065_compact/GSM8875094.npz": "436c861d47b78706b762181db63c98128c0ca35a66541d21b7f263f9e3d3340f",
+    "data/gse293065_compact/GSM8875095.npz": "9ac4a7a2f804b8ea9da261d10c97b99f45d1bf388370467dd50f0c2f5d0f80ce",
+    "data/gse293065_compact/GSM8875096.npz": "35121970acce54631c32807504b6b8a8bb1c6c35b1bc3914ae352d59c75fa534",
+    "data/gse293065_compact/GSM8875097.npz": "798ab798df66a9300f9ff643727577a1632fe10dc59e4268edfc6b79eb019d5f",
+    "data/gse293065_compact/GSM8875098.npz": "9c67ba5b9ec8ef8927f5221a6dfc2c43659fd06b630c260fbd1e6d462616b778",
+    "data/gse293065_compact/GSM8875099.npz": "1d5dbba4a25d4d191cba811ea87082eef60ae20c137cc084481b5d1c5f067723",
+    "data/gse293065_compact/GSM8875100.npz": "a1627298b1350f75ec381eeb96c489a2a4431e343b450f0b08997592aae4ad18",
+    "data/gse293065_compact/GSM8875101.npz": "6e518bf378fa84c99aaeb1d7e57c5fdb88d9af942625bf0c2ae0f04f1b50cb90",
+    "data/gse293065_compact/GSM8875103.npz": "35c13ab6250cc7bd1046b77b233b223c87a7096c168cc1a6d2c7ae1c05898904",
+    "data/gse293065_compact/GSM8875104.npz": "5d4d427687b717cbe017cfeb5a5fe8420d23c44928848493306a3dc39a3475da",
+    "data/gse293065_compact/GSM8875105.npz": "676a20952c87b04faf9c67de7c66a53bfd1b0f5b6a5d14e03b476468977d0672",
+    "data/m2_input/humanspleen/metadata.npz": "d323ba40b9daf3c1e8a470d613afb986b42acea516dfc7367f30b1093b60d26a",
+    "data/m2_input/humanspleen/rna.npz": "bd3f2fb3a188ad19ea7346a769046ef9375a2d4700ce6a591aa233033fa291bc",
+    "data/m2_input/humantonsil/metadata.npz": "d8f9e0fcf552ac0d5d3993f430420e450b45a07c5152912ffc2dd5d477b15488",
+    "data/m2_input/humantonsil/rna.npz": "deda09986067e7e34a65c00dbca2de317c064cbcb50dae278aeea8a02b5e4ad7"
+  },
+  "cross_platform": {
+    "cytassist_bladder": {
+      "archive": "cytassist_Bladder.zip",
+      "archive_sha256_from_receipt": "b71e1b18e2b9116f64921cfcf73b707d3344309a02ab6b9477d9ec916afbec41",
+      "coordinates": "cytassist_Bladder/spatial/tissue_positions.csv",
+      "matrix": "cytassist_Bladder/filtered_feature_bc_matrix.h5",
+      "platform": "CytAssist",
+      "sha256": {
+        "arrays.npz": "4ed154cc392df7aabdd92d2d9b0ad404459455c173fe029241cd7e32b9a3c995",
+        "counts.npz": "625d73298b9e1017d82db8dacb0a06f655677244e25314cad7e6b5c977533cd5",
+        "metadata.json": "5566c7c7739ebface481968eb9130f478e1c8ebe2f031f78d2fcc8e651dc43fd"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Bladder"
+    },
+    "cytassist_colorectal": {
+      "archive": "cytassist_Colorectal.zip",
+      "archive_sha256_from_receipt": "e009ee257eb667cbaa07c09d196fe65288894be4036ed15f61099512c7cbe050",
+      "coordinates": "cytassist_Colorectal/spatial/tissue_positions.csv",
+      "matrix": "cytassist_Colorectal/filtered_feature_bc_matrix.h5",
+      "platform": "CytAssist",
+      "sha256": {
+        "arrays.npz": "41a1dd8ec4df7d64672b868acd17072976d58ce9818b887680ae53571d20d1b2",
+        "counts.npz": "2dc378db86b6d4c8cdc66e4d80febf70d8759d95d994423bc0b511c764d7691f",
+        "metadata.json": "1367c6cf0dd9c4856c5ed7fd0ac32f8a30169665d388b90a20fc42f4eabda272"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Colorectal"
+    },
+    "cytassist_lung": {
+      "archive": "cytassist_Lung.zip",
+      "archive_sha256_from_receipt": "444ab649a3e934f1b663cb8855b10ac1b75f28ab5e63606c60d41a7843f8964e",
+      "coordinates": "cytassist_Lung/spatial/tissue_positions.csv",
+      "matrix": "cytassist_Lung/filtered_feature_bc_matrix.h5",
+      "platform": "CytAssist",
+      "sha256": {
+        "arrays.npz": "2ba294516089a5f099ada7c214ddbb9440c9d1f07b6c294dfbd7904454926764",
+        "counts.npz": "41ca8fd7465edd1b8a979e225eb29837b801ab27cfbcbd1690b8d4f756d5b08b",
+        "metadata.json": "8b9a147c2db281a39b9e3f90a5c7e8de26236de61c57c5bac1d6854b3280ad38"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Lung"
+    },
+    "cytassist_lymphoma": {
+      "archive": "cytassist_Lymphoma.zip",
+      "archive_sha256_from_receipt": "86ac63737b3f5582b356036d6d0be025b31e5ae129265cc4c37eb1dcd77d165e",
+      "coordinates": "cytassist_Lymphoma/spatial/tissue_positions.csv",
+      "matrix": "cytassist_Lymphoma/filtered_feature_bc_matrix.h5",
+      "platform": "CytAssist",
+      "sha256": {
+        "arrays.npz": "7ca721beedf86902d2eaf0a08a033e9daf604fa1321808a24f01ffd46f4ca798",
+        "counts.npz": "be52c557e7a1d38b20bd4cb8633ef7f72f60effe54e30234c12a7181efbd34a4",
+        "metadata.json": "0c6c22dc4f839c3ebbccd06ed9546192c63441bfc4d5fab0bab6820edd970b78"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Lymphoma"
+    },
+    "cytassist_ovarian": {
+      "archive": "cytassist_Ovarian.zip",
+      "archive_sha256_from_receipt": "b0a6f4bd0d588137dee72056f41c351605f85ee5037ad7e58df7ee53655537dc",
+      "coordinates": "cytassist_Ovarian/spatial/tissue_positions.csv",
+      "matrix": "cytassist_Ovarian/filtered_feature_bc_matrix.h5",
+      "platform": "CytAssist",
+      "sha256": {
+        "arrays.npz": "dede0f53290db72ec1818060865922a420ee4f4eca40943402867d2433b7e85a",
+        "counts.npz": "19800bf4c2ca3e533f1de48249ef9bfcdae8b1d0a90543892c1954bb160750b9",
+        "metadata.json": "059092750be6f433b305d17d92f29acb8f376a059ef1af689d6cd4061be3a038"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Ovarian"
+    },
+    "visium_breast": {
+      "archive": "visium_Breast.zip",
+      "archive_sha256_from_receipt": "209baef431f9457820b4b6cb14ee9b3c408debf0f1c3a18aef0333b33b392a49",
+      "coordinates": "visium_Breast/outs/spatial/tissue_positions_list.csv",
+      "matrix": "visium_Breast/outs/filtered_feature_bc_matrix.h5",
+      "platform": "Visium",
+      "sha256": {
+        "arrays.npz": "73a93c6902af61c0e9eb6f3b0a73e5baad71c8af84354178c441caaae62e08d1",
+        "counts.npz": "324b495cb382a7e07360bbed2d6f5cfb7a389b4a30f077a9401d3aa111f77072",
+        "metadata.json": "daaf0786bc4c5ee91b29a99d372861c7434c1ad64338f42643fe1c3533e25eb8"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Breast"
+    },
+    "visium_colorectal": {
+      "archive": "visium_Colorectal.zip",
+      "archive_sha256_from_receipt": "2e9485d5d571a0e9f43d0ea7bb22643bafc0fd705342ea027a9bdb267cc26355",
+      "coordinates": "visium_Colorectal/spatial/tissue_positions_list.csv",
+      "matrix": "visium_Colorectal/filtered_feature_bc_matrix.h5",
+      "platform": "Visium",
+      "sha256": {
+        "arrays.npz": "dd678e6b8267081b6f156bfbbd916433f326ed395370dc69c0be5b0203ecd368",
+        "counts.npz": "f1eb85592eefabf4dd25ff63bf45f39947c5bd60458cda99bc75795b7992d173",
+        "metadata.json": "7c827d5c678482109bde10f693349af648c286f7ba16d7d6807218b062dde3fa"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Colorectal"
+    },
+    "visium_lung": {
+      "archive": "visium_Lung.zip",
+      "archive_sha256_from_receipt": "951987b5739248d40fc1fcdcd348fa0f72b3af192a1a5a3b6e90e88ab099417a",
+      "coordinates": "visium_Lung/spatial/tissue_positions_list.csv",
+      "matrix": "visium_Lung/filtered_feature_bc_matrix.h5",
+      "platform": "Visium",
+      "sha256": {
+        "arrays.npz": "5dec394013d5de4e76fc6deadab13d7925351f6d7f8cffe2b850dd77bf38abac",
+        "counts.npz": "eb28ecd34a6e97720b313b178375d5369fb11ade9c8db2424069d7761de162b9",
+        "metadata.json": "cb39280b56561aa2f6601adb297fe4db613a7d22e60d471709ddcae9a59e2966"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Lung"
+    },
+    "visium_lymphoma": {
+      "archive": "visium_Lymphoma.zip",
+      "archive_sha256_from_receipt": "c515683bb4c27d300991a0834dc30664b7ec8911886c7e3b0006c82350cb5f1c",
+      "coordinates": "visium_Lymphoma/outs/spatial/tissue_positions.csv",
+      "matrix": "visium_Lymphoma/outs/filtered_feature_bc_matrix.h5",
+      "platform": "Visium",
+      "sha256": {
+        "arrays.npz": "056f3a41db6315b219387ae93181fae320bbf0a85183a634a708bb03c1c29611",
+        "counts.npz": "d127a4f8deedb469ec65d87aa57f54a09f98392a15cd208517db59b196609d2d",
+        "metadata.json": "040a1e0b466237bc5a995aab77e81747a17dad8464722051b3c0182d390464f4"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Lymphoma"
+    },
+    "visiumhd_bladder": {
+      "archive": "visiumhd_Bladder.zip",
+      "archive_sha256_from_receipt": "29b552138f8343b8f43ce393f203f0a36053237d32c1d5e0308a80ae9f1977ef",
+      "coordinates": "visiumhd_Bladder/binned_outputs/square_016um/spatial/tissue_positions.parquet",
+      "matrix": "visiumhd_Bladder/binned_outputs/square_016um/filtered_feature_bc_matrix.h5",
+      "platform": "Visium HD",
+      "sha256": {
+        "arrays.npz": "669eee1932017c433f7c1a5e33e1dae698d4c2827a3d2fa0ccc39ec7c94d4c1e",
+        "counts.npz": "c83aa2616599de0711c1c5170a0f73b181fccefbf9bc7bc17dadccef3241f55f",
+        "metadata.json": "276869d2130ad254aad6c78dd495637bda41d8d85d5468d6949813d38a4d0293"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Bladder"
+    },
+    "visiumhd_lung": {
+      "archive": "visiumhd_Lung.zip",
+      "archive_sha256_from_receipt": "74ffc00d084e53963da27a147eebe660ae188eb5e1c5d076b2e40e53cbee67e3",
+      "coordinates": "visiumhd_Lung/binned_outputs/square_016um/spatial/tissue_positions.parquet",
+      "matrix": "visiumhd_Lung/binned_outputs/square_016um/filtered_feature_bc_matrix.h5",
+      "platform": "Visium HD",
+      "sha256": {
+        "arrays.npz": "378f1843e9ee99403e6925d997827a08114c70411ab27ac6f4f4c92f4b2442b9",
+        "counts.npz": "3c1e761cc56a03ff6f46544f440e4102d4a8cdeb0f3485d6768a500bcc61c0e6",
+        "metadata.json": "530583ccfcaed3bf0100e837090af56fc1d5453207aa46699b5e314d3a6e6f5b"
+      },
+      "source_doi": "10.5281/zenodo.17999961",
+      "tissue": "Lung"
+    },
+    "xenium5K_breast": {
+      "archive": "xenium5K_Breast.zip",
+      "archive_sha256_from_receipt": "ce2ff1d7868456e4fbcccc5e3358309b0789b83837676ae26ad08d69e755c566",
+      "coordinates": "xenium5K_Breast/cells.parquet",
+      "matrix": "xenium5K_Breast/cell_feature_matrix.h5",
+      "platform": "Xenium 5K",
+      "sha256": {
+        "arrays.npz": "dcc0ea5e2428084bbce050255a744a981817d6e813bd04d6dc755823c2ddf7c4",
+        "counts.npz": "fd38ec9d495e2950ff7b21a6e1519aebd669463e5554643f3a4fd2d6cd0e1b7a",
+        "metadata.json": "f68906c03d95b86b9e69928825e3a3aefe41e1c3c53262de60c0fac21791101d"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Breast"
+    },
+    "xenium5K_lung": {
+      "archive": "xenium5K_Lung.zip",
+      "archive_sha256_from_receipt": "08741659ade49e0f75a7af535622541c3eb9bdd40773cd32a016e3aa9d2a3817",
+      "coordinates": "xenium5K_Lung/cells.parquet",
+      "matrix": "xenium5K_Lung/cell_feature_matrix.h5",
+      "platform": "Xenium 5K",
+      "sha256": {
+        "arrays.npz": "b1c9b814e11b2327ad9c9fd6115761003b7b367d11147d4f7ae825da3ca6ac0f",
+        "counts.npz": "73e5a3aeca186ad3275f80df83f878ad025359ea6ea9bd5e5a1d23c5986fa174",
+        "metadata.json": "c93108db069e85cc7aea76bab8c3244504c31c40c9f102e688a3f2588f5de5c3"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Lung"
+    },
+    "xeniumMT_breast": {
+      "archive": "xeniumMT_Breast.zip",
+      "archive_sha256_from_receipt": "981de552bef433c551ca8e72f058358aecfef4482b1a6794d5c3fa3017c986bb",
+      "coordinates": "xeniumMT_Breast/cells.parquet",
+      "matrix": "xeniumMT_Breast/cell_feature_matrix.h5",
+      "platform": "Xenium MT",
+      "sha256": {
+        "arrays.npz": "5d32b0986a26e8de71336813f30a3d699457da20654406424ff486f3f8915310",
+        "counts.npz": "e471e739308e327f36ea286477f25d4bdec197d3e777cd8d78ab38cf9dd8bf5b",
+        "metadata.json": "76f2f460dfd6ef35f4d17ac71cc4ba14bb5e434e13bc794a404c48d360e3183c"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Breast"
+    },
+    "xeniumMT_colorectal": {
+      "archive": "xeniumMT_Colorectal.zip",
+      "archive_sha256_from_receipt": "f38ef6e1428cc8e41199cbba028582eaf490e3237706b0777756280c3cdac9bb",
+      "coordinates": "xeniumMT_Colorectal/cells.parquet",
+      "matrix": "xeniumMT_Colorectal/cell_feature_matrix.h5",
+      "platform": "Xenium MT",
+      "sha256": {
+        "arrays.npz": "067787488d80a618cad1aab66425112da0ecef920a442b2557f87eba275adba7",
+        "counts.npz": "1b4bf8d7fe6b567c3760ec8967030a7c038d4ef3b5543e534cf5ea1273fdb81d",
+        "metadata.json": "66e1d46e085d88568ae47535284f32537fe12aa6e7638dcd428a9965aeef3ab0"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Colorectal"
+    },
+    "xeniumMT_lung": {
+      "archive": "xeniumMT_Lung.zip",
+      "archive_sha256_from_receipt": "528532c72795195d15264f195712a475558c4744fbaf5cc5b5a474e775d67aa1",
+      "coordinates": "xeniumMT_Lung/cells.parquet",
+      "matrix": "xeniumMT_Lung/cell_feature_matrix.h5",
+      "platform": "Xenium MT",
+      "sha256": {
+        "arrays.npz": "6690f6ce192fe03353e96380354cea64a5da10fa687dd7d59f57e5897fa6c555",
+        "counts.npz": "148fc9201666f21ef5d0aa9468a9516d98c26882cacaf797af5ad13feb25e2c2",
+        "metadata.json": "8801468e4c65f612ffaa9641aa42410a01baa8f24af4b52210977aec6a4f1f2e"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Lung"
+    },
+    "xeniumMT_lymphoma": {
+      "archive": "xeniumMT_Lymphoma.zip",
+      "archive_sha256_from_receipt": "1474f04b17492ed8fffddbbb65adc21b9b38d3330aafb74e4999033233a57b9d",
+      "coordinates": "xeniumMT_Lymphoma/cells.parquet",
+      "matrix": "xeniumMT_Lymphoma/cell_feature_matrix.h5",
+      "platform": "Xenium MT",
+      "sha256": {
+        "arrays.npz": "cfa1176c8099fc3edacca715b54f902b8f53f1dcb292d6aa4c5e6fa10871a2b7",
+        "counts.npz": "402afd852d6d5f38da230bcdef99749184e1ab4a42405a6abd631f301400702e",
+        "metadata.json": "c110ddd9d3751611aac9167377a4a6841a287259a6e8f1f877dd31b339ceb016"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Lymphoma"
+    },
+    "xeniumMT_ovarian": {
+      "archive": "xeniumMT_Ovarian.zip",
+      "archive_sha256_from_receipt": "075e9878e2dc73a20eaa19b2fedbcb50a4bd3923460d317da0bdf12b59ffa8ca",
+      "coordinates": "xeniumMT_Ovarian/cells.parquet",
+      "matrix": "xeniumMT_Ovarian/cell_feature_matrix.h5",
+      "platform": "Xenium MT",
+      "sha256": {
+        "arrays.npz": "b6a1bdc9a5289643a2aef114f9861936120197d030898c1f8650217f0b2c7acc",
+        "counts.npz": "81bfffff885010874650e3b2ad9684bfa06bc01a3db86d49759ba6f657d40f2d",
+        "metadata.json": "aeb6898765a3558004a3f3955eba8b9c3327372df07c31397339962fc4df43ca"
+      },
+      "source_doi": "10.5281/zenodo.18000256",
+      "tissue": "Ovarian"
+    },
+    "xenium_bladder": {
+      "archive": "xenium_Bladder.zip",
+      "archive_sha256_from_receipt": "e9226f0829b6df48cc246ae4b8eedd0d995b93a1d50b547853766ca21f39b8b4",
+      "coordinates": "xenium_Bladder/cells.parquet",
+      "matrix": "xenium_Bladder/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "e7e6bb7c4411d8b54b41495bed199b8a1105129743d5dd7e78640fb7f22cbeb2",
+        "counts.npz": "f48f68183fab5aa46b1be72ee67086a4e80a81286f0742a212a926f75630dd56",
+        "metadata.json": "97314706e2ce2938ec75c550ffd4a61bd1ae6ace331106e6be81457d412ce0a4"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Bladder"
+    },
+    "xenium_breast": {
+      "archive": "xenium_Breast.zip",
+      "archive_sha256_from_receipt": "143e5acc3da2f49fb1225cd8076020a3b70dd229862b5465cda34cab120ab4ee",
+      "coordinates": "xenium_Breast/cells.parquet",
+      "matrix": "xenium_Breast/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "a7034bf75dc1f79878ac374146f30eb457ca20b73713f0f5f65b04772ef052b9",
+        "counts.npz": "2534735ddb7b65eb32135f8c2d9ada7734eecce34673f3a45fe1b02f628374f9",
+        "metadata.json": "8c21be14eb35547de0094018674473dd68aa4dc46df1b3bb0eed09486f391de9"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Breast"
+    },
+    "xenium_colorectal": {
+      "archive": "xenium_Colorectal.zip",
+      "archive_sha256_from_receipt": "decec8002646f74bf316c1925e40ca0831d422e9d0e537a4334f818896ebbd68",
+      "coordinates": "xenium_Colorectal/cells.parquet",
+      "matrix": "xenium_Colorectal/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "4bdba8acd7608535d20e97e849d477c467f8fcb62bad8ab9e85c95bcddafd966",
+        "counts.npz": "58210f202d552bc5d170c70449b4d0fe5c9d9b52e2182e8633ca577e7b270b33",
+        "metadata.json": "6bbbec8b0ae688e338a1f76d5cd7e5330d68c0ccb4220764b91f98b213d4aa25"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Colorectal"
+    },
+    "xenium_lung": {
+      "archive": "xenium_Lung.zip",
+      "archive_sha256_from_receipt": "87eb37a81b76182ecb62b09c1b5533df85444554e7bc62e30955ab5d1b1c8421",
+      "coordinates": "xenium_Lung/cells.parquet",
+      "matrix": "xenium_Lung/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "c550dac3f803897ba2eb1a5440a113953ed2ae1ea8796862282d7de3b96d2a82",
+        "counts.npz": "70eadd0356c37baa7993fa4b9226a5d567711e5ad98ebf724f41338e589492b5",
+        "metadata.json": "9ef2f27ebac812b7945348544c381d36d263ffbb41e84209b57b9629585c2e52"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Lung"
+    },
+    "xenium_lymphoma": {
+      "archive": "xenium_Lymphoma.zip",
+      "archive_sha256_from_receipt": "e05b0890c26f4a63784d5d2b36e33707a61394495841528d3e885738adac10c3",
+      "coordinates": "xenium_Lymphoma/cells.parquet",
+      "matrix": "xenium_Lymphoma/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "dd79972bb753d4dda71c37d82254765c44347d631051b58c38007a57d6b7d7ed",
+        "counts.npz": "6396d814efbdedfa8779bb22657db8762ba70ee5aaee2b9a32d28cc771973ac1",
+        "metadata.json": "b71d2acd8967cf9e48f52d65cef3af49f95305b6d44b9b83f87e4ed963914f40"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Lymphoma"
+    },
+    "xenium_ovarian": {
+      "archive": "xenium_Ovarian.zip",
+      "archive_sha256_from_receipt": "a9cb1d5249031a7ae4471f63ea72d6e9164b6be86fe3383ceb2f142c5775e243",
+      "coordinates": "xenium_Ovarian/cells.parquet",
+      "matrix": "xenium_Ovarian/cell_feature_matrix.h5",
+      "platform": "Xenium",
+      "sha256": {
+        "arrays.npz": "06613cbad0c8e4d36b80bce0bb028bf83e1facae0e2984535c81f242b97524ee",
+        "counts.npz": "15e59ac96df9455a6185df1836439db9c685d768d53d37b6f33586703605dc43",
+        "metadata.json": "57b30e21b51d94c5e6ca7f0671a7dc03f239fb5be83f6be57289f8d7456ad39d"
+      },
+      "source_doi": "10.5281/zenodo.17986017",
+      "tissue": "Ovarian"
+    }
+  },
+  "pairing": {
+    "visiumhd_bladder": "cytassist_bladder",
+    "visiumhd_lung": "cytassist_lung",
+    "xenium5K_breast": "visium_breast",
+    "xenium5K_lung": "visium_lung",
+    "xeniumMT_breast": "visium_breast",
+    "xeniumMT_colorectal": "cytassist_colorectal",
+    "xeniumMT_lung": "cytassist_lung",
+    "xeniumMT_lymphoma": "cytassist_lymphoma",
+    "xeniumMT_ovarian": "cytassist_ovarian",
+    "xenium_bladder": "cytassist_bladder",
+    "xenium_breast": "visium_breast",
+    "xenium_colorectal": "visium_colorectal",
+    "xenium_lung": "visium_lung",
+    "xenium_lymphoma": "visium_lymphoma",
+    "xenium_ovarian": "cytassist_ovarian"
+  },
+  "split_sha256": {
+    "data/gse293065_compact/manifest.json": "2759b53c68de23da4073c3248ab6af98022ba6690edc9e9cb7d402ba55cbc615",
+    "results/m2/mux_splits.npz": "8b897646417e3361754f3a9236a8e29d08f7fc63ffa97d4555e9b4fb572b0892"
+  }
+}
