@@ -246,6 +246,23 @@ def test_poisoned_target_bit_for_bit_before_normalization_pca_graph_fit_and_tran
     assert np.max(np.abs(other.b.basis - fit_design.b.basis)) > 0.
 
 
+def test_physically_absent_B_targets_and_reordered_overlap_have_the_same_release():
+    from smfvi_ft.m5.certificate import panel_certificate
+
+    a, b, p = fixture()
+    order = np.arange(len(p.overlap))[::-1]
+    only = Assay(tuple(p.overlap[j] for j in order), b.raw[:, order], b.xy, b.bins)
+    assert not set(only.column).intersection(p.hidden)
+    unmeasured = publish(a, only, p, 100., 12.)
+    masked = publish(a, b, p, 100., 12.)
+    assert unmeasured.fingerprint() == masked.fingerprint()
+    check = panel_certificate(a_x=unmeasured.a_x, a_xy=a.xy, b_x=unmeasured.b_x,
+                              b_xy=only.xy, a_pitch=100., b_pitch=12.,
+                              hidden=p.hidden, overlap=p.overlap, **LIMITS)
+    assert check["design_sha256"] == inspect_design(masked).fingerprint()
+    assert check["source_check"] is None
+
+
 def test_mask_and_score_failure_modes():
     with pytest.raises(ValueError):
         Panel(("x", "y"), ("y",))

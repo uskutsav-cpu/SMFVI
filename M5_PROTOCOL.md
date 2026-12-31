@@ -75,6 +75,14 @@ check = transferability_certificate(
     noise=0.05, radius=1.0, drift=0.0, tolerance=0.25,
 )
 assert not check.identifiable
+
+# Supply an independent contrast. Noise can still make it unusable.
+for gain, passes in [(1.0, True), (0.01, False)]:
+    result = transferability_certificate(
+        [[0.5, 0.5], [gain, -gain]], [[1.0, -1.0]],
+        noise=0.05, radius=1.0, drift=0.0, tolerance=0.25,
+    )
+    assert result.identifiable and result.certified == passes
 ```
 
 `TransferOperator.blind_direction` returns a numerical witness if one exists. `resolution_frontier` processes ordered requests and reports the worst per-band bound over every prefix. A failed band stays in every finer prefix.
@@ -112,7 +120,7 @@ For each $q=1,\ldots,8$, the first row of a two-dimensional orthonormal cosine b
 * Attenuated measurements multiply row $j$ by $0.02^{j/(q^2-1)}$ for $q>1$.
 * The blind panel omits the final contrast. A one-pixel block is already resolved.
 
-All 41,600 conditions run through the same numerical certificate. The program checks rank against the known boundary, validates the null witness and the antipodal pair at the sharp minimax radius, and tests the inverse bound for every field with an absolute floating-point slack of $10^{-10}$. Draws are paired across conditions. They are not independent experimental replicates.
+The 1,280 unit-norm fields are reused across widths, loading patterns and noise levels, giving 1,331,200 field evaluations. All 41,600 conditions run through the same numerical certificate. The program checks rank against the known boundary, validates the null witness and the antipodal pair at the sharp minimax radius, and tests the inverse bound for every field with an absolute floating-point slack of $10^{-10}$. These paired evaluations share draws and do not count as independent replicates.
 
 ### Spatial counts and the learned field
 
@@ -133,7 +141,7 @@ The [pair list](src/smfvi_ft/m5/cohorts.py) has 15 fine assay outputs, nine dist
 ### What crosses the boundary
 
 1. Determine the assay vocabulary from gene names. Exclude ambiguous names, ERCC, mitochondrial and ribosomal prefixes. Rank candidates by A abundance only. In the crossover, partition the top 304 available source genes by seeded permutation into 48 fixed hidden genes and 256 ordered overlap genes. Each seed fixes both that partition and the model initialization. Smaller panels are prefixes of length 16, 32, 64 and 128.
-2. Determine B positions using coordinates alone. The first B count operation after row indexing is a **positive slice to overlap columns**. Even aggregation of Xenium cells into bins occurs after this slice. No B library, protein, chromatin, histology, target statistic or dropout mask enters the estimator. All B overlap locations are visible together, which makes the task transductive.
+2. Determine B positions using coordinates alone. The first B count operation after row indexing is a **positive slice to overlap columns**. Even aggregation of Xenium cells into bins occurs after this slice. No full B library, protein, chromatin, histology, target statistic or dropout mask enters the estimator. An independent test removes the hidden columns completely and reverses the surviving column order. It checks the exact visible inputs and graph-design fingerprints against the masked assay. All B overlap locations are visible together, which makes the task transductive.
 3. Compute overlap-only log CP10K and within-section z-scores with a 0.1 standard deviation floor. The denominator is at least one. Zero-depth positions stay in the evaluation. Fit up to 32 PCA axes on A, divide by source component scales floored at 0.5, and project B using these same axes.
 4. Apply the M4a [symmetric sparse coupled graph](src/smfvi_ft/sparse_diffusion.py) separately per section. The Gaussian uses 12 neighbors, a spatial scale of 1.6 times pitch and a feature scale from median squared edge distance. Heat times are 1.25 and 4, with Chebyshev order 16. The sparse recurrence takes $O(p N k d)$ work for degree $p$, neighborhood $k$ and width $d$. Tree search, feature-space SVDs and neural training are separate costs.
 5. Compute the preflight on $A=[1,Z_A,H_A Z_A]/\sqrt{n_A}$ and $T=[1,Z_B,H_B Z_B]/\sqrt{n_B}$, where $H$ is the local heat filter. Also test the high-pass request on the coupled B graph. The 2.5% truncated SVD uses the illustrative unit-radius scenario $\epsilon=0.05$, $\eta=0$ and tolerance 0.25. The support diagnostic reports how often B's first eight scores have an A neighbor within the 95th percentile of A leave-one-out distances. This is a diagnostic, not proof of shared biological support.

@@ -65,7 +65,7 @@ In a 4 × 4 block with one mean, the fifteenth independent contrast is decisive.
 
 The minimax column gives the best worst-case error over **all** decoders on the unit ball. If the smallest stretch is s > 0, it equals the smaller of 1 and noise divided by s. A null direction forces it to 1. The zero decoder and least squares supply upper bounds. Two opposite fields on the weakest direction can cancel to the same zero observation, proving the matching lower bound. This result applies to full-block recovery under bounded noise.
 
-Across {info["cells"]:,} settings and {info["fields"]:,} simulated fields, {info["identifiable"]:,} settings were identifiable and {info["certified"]:,} met the error tolerance of 0.25. The best achievable count was {info["attainable"]:,} under the same assumptions. There were **{info["bound_violations"]} bound violations** at numerical slack 10⁻¹⁰. The largest noiseless reconstruction error among identifiable settings was {info["worst_identified_clean_error"]:.3g}. The largest observation norm of a computed unit null witness was {info["worst_kernel_residual"]:.3g}.
+Across {info["cells"]:,} settings and {info["fields"]:,} field evaluations, {info["identifiable"]:,} settings were identifiable and {info["certified"]:,} met the error tolerance of 0.25. The best achievable count was {info["attainable"]:,} under the same assumptions. There were **{info["bound_violations"]} bound violations** at numerical slack 10⁻¹⁰. The largest noiseless reconstruction error among identifiable settings was {info["worst_identified_clean_error"]:.3g}. The largest observation norm of a computed unit null witness was {info["worst_kernel_residual"]:.3g}.
 
 ### Physical apertures and counts
 
@@ -115,7 +115,7 @@ The primary diagnostic maps A overlap scores and local heat features to their B 
 
 {audit}
 
-The last column minimizes the stated upper bound over all A-compatible noise budgets and all genes at that width. Even with a separate noise budget per gene, only **{y.n_compatible_at_any_noise.sum():,} of {y.hidden.sum():,}** gene–design checks admit a budget that passes at tolerance 0.25. This limits the certificate and does not place a lower bound on actual errors.
+The operator alone passed for **{y.certified.sum()} of {len(y)} designs**. The smallest source residual was {fmt(y.min_source_noise.min())}, above the assumed 0.05. The last column minimizes the upper bound over all A-compatible noise budgets and all genes at that width. Even with a separate noise budget for each gene, **{y.n_compatible_at_any_noise.sum():,} of {y.hidden.sum():,}** gene–design checks pass at tolerance 0.25. The smallest compatible upper bound is {fmt(y.best_compatible_bound.min())}. That value limits what the certificate can establish. It gives no lower bound on actual prediction errors.
 
 The fixed scenario uses noise 0.05, zero drift and tolerance 0.25. It supplies **no unconditional accuracy guarantee** for any neural prediction. A failed check cannot exclude useful predictive correlation.
 
@@ -140,9 +140,9 @@ def real_report(summary, tests, assays, designs):
     rows = []
     for width in WIDTHS:
         d = summary[(summary.study == "cross") & (summary.width == width)].set_index("method")
-        rows.append([width, *(fmt(d.at[k, "r"]) for k in (GF, RIDGE, DEPTH, SHUFFLED)),
+        rows.append([width, *(fmt(d.at[k, "r"]) for k in (GF, NO_GRAPH, RIDGE, DEPTH, SHUFFLED)),
                      fmt(d.at[GF, "partial_r"]), fmt(d.at[GF, "fine_r"])])
-    sweep = table(["Shared genes", "GF r", "Ridge r", "Depth r", "Shuffled r", "GF partial", "GF fine"], rows)
+    sweep = table(["Shared genes", "GF r", "GF without graph", "Ridge r", "Depth r", "Shuffled r", "GF partial", "GF fine"], rows)
     rows = []
     subset = designs[(designs.study == "cross") & (designs.width == 256)]
     selected = assays[(assays.study == "cross") & (assays.width == 256)]
@@ -152,6 +152,9 @@ def real_report(summary, tests, assays, designs):
                      f"{100*group.empty_b.sum()/group.n_b.sum():.1f}%",
                      *(fmt(on.at[k, "r"]) for k in (GF, RIDGE, MOSAIC)),
                      fmt(on.at[GF, "fine_r"])])
+    specimen_r = selected.groupby(["unit", "method"]).r.mean().unstack()
+    ridge_wins = int((specimen_r[RIDGE] > specimen_r[GF]).sum())
+    ablation_wins = int((specimen_r[NO_GRAPH] > specimen_r[GF]).sum())
     cases = table(["Coarse source", "Fine assay", "µm", "No overlap counts", "GF r", "Ridge r",
                    "SpaMosaic r", "GF fine"], rows)
     return f"""## 3. Can the field predict genes omitted from a finer assay?
@@ -170,7 +173,9 @@ Raw r is gene-wise spatial Pearson correlation against log1p counts. Partial r r
 
 {methods}
 
-The depth-only and shuffled-source controls distinguish shared sequencing depth from transfer of gene-specific structure. GF without graph repeats the focal overlap representation in all three streams. Neither the depth correction nor the high-pass filter establishes biological causality.
+Panel ridge exceeded the full neural field on raw r in **{ridge_wins} of 6 specimens**. Repeating focal PCs in all three streams instead of supplying graph context also gave a higher mean in **{ablation_wins} of 6**. The mean difference between the full field and this ablation was {main.at[GF, "r"] - main.at[NO_GRAPH, "r"]:+.3f} for raw r and {main.at[GF, "fine_r"] - main.at[NO_GRAPH, "fine_r"]:+.3f} for fine r. These descriptive comparisons give no evidence that the additional spatial context improved transfer at this width.
+
+Overlap depth alone reached r = {fmt(main.at[DEPTH, "r"])}. Shuffling source labels reduced panel ridge to r = {fmt(main.at[SHUFFLED, "r"])}. Depth correction and high-pass filtering still leave possible assay-specific effects.
 
 ### Paired uncertainty
 
@@ -264,11 +269,11 @@ def material(data=DATA):
 
 **Independent measurements set a sharp limit for a specified field class.** A model can cross that boundary and still amplify noise, or fail to represent the observed tissue. Both failures matter when deciding whether a measurement panel supports finer predictions.
 
-Across six specimens at 256 shared genes, SMFVI-GF reached **r = {main.at[GF, "r"]:.3f}** against hidden fine-slide counts. Panel ridge reached **{main.at[RIDGE, "r"]:.3f}** and official SpaMosaic **{main.at[MOSAIC, "r"]:.3f}**. SMFVI-GF reached {main.at[GF, "partial_r"]:.3f} after removing the linear effect of observed depth and {main.at[GF, "within_r"]:.3f} within 55 µm squares.
+Across six specimens at 256 shared genes, SMFVI-GF reached **r = {main.at[GF, "r"]:.3f}** against hidden fine-slide counts. Panel ridge reached **{main.at[RIDGE, "r"]:.3f}** and official SpaMosaic **{main.at[MOSAIC, "r"]:.3f}**. SMFVI-GF reached {main.at[GF, "partial_r"]:.3f} after removing the linear effect of observed depth and {main.at[GF, "within_r"]:.3f} within 55 µm squares. Panel ridge had the strongest raw correlation at this width and exceeded SMFVI-GF in all six specimens. No primary comparison met the Holm-adjusted 0.05 cutoff.
 
 ![Figure 8. Phase boundaries, observed gene programs, fine-scale prediction, guarded controls and measured and predicted spatial maps](../figures/fig8_m5_identifiability_resolution.png)
 
-**Figure 8 (M5).** A compares independent and duplicated contrasts. B shows the fraction of 75 assay–seed draws that identify all requested gene outputs under 32 fixed source programs, meet the noise bound, or also satisfy an overlap-only residual check. C compares paired simulations. D and E use equal specimen weights. F averages tissues after averaging folds. G and H show the 1,024 sites nearest the lower coordinate quartiles on two assays, with seed 101 at width 256. I combines the five held-out folds. Color limits are shared and values outside ±1.5 are clipped for display only."""
+**Figure 8 (M5).** A compares independent and duplicated contrasts. B shows the fraction of 75 assay–seed draws that identify all requested gene outputs under 32 fixed source programs, meet the noise bound, or also satisfy an overlap-only residual check. C compares paired simulations with one standard error across seeds. D shows the shared-panel sweep and the GF ablation without graph context. E shows 95% specimen bootstrap intervals. D and E use equal specimen weights. F averages tissues after averaging folds. G and H show the 1,024 sites nearest the lower coordinate quartiles on two assays, with seed 101 at width 256. I combines the five held-out folds. Color limits are shared and values outside ±1.5 are clipped for display only."""
     provenance = f"""## 5. Blinding and provenance
 
 The target reader releases the positive overlap list before any bin aggregation or normalization. B has no target view in the official worker. The estimation path has no access to a full B library, hidden expression or other modalities. The evaluation opens the target genes only after the predictions are frozen. The original platform-provided tissue masks, cell segmentations and assay vocabularies are taken as given.

@@ -34,7 +34,7 @@ from matplotlib.ticker import MaxNLocator, NullLocator, PercentFormatter
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from smfvi_ft.m5.fit import DEPTH, GF, MOSAIC, RIDGE
+from smfvi_ft.m5.fit import DEPTH, GF, MOSAIC, NO_GRAPH, RIDGE
 
 STEM = "fig8_m5_identifiability_resolution"
 INK, MUTED, GRID = "#102e3b", "#425e6a", "#d4e0e3"
@@ -162,10 +162,12 @@ def transfer(fig, df):
     ax = axes(fig, 3, "Cross-assay transfer", "48 hidden genes per panel, six specimens",
               "Shared genes", "Pearson r")
     for method, label, color, marker in ((GF, "SMFVI-GF", TEAL, "o"),
+                                          (NO_GRAPH, "No graph", "#8a4385", "D"),
                                           (RIDGE, "Ridge", BLUE, "s"),
                                           (DEPTH, "Depth", GRAY, "^")):
         values = df[(df.study == "cross") & (df.method == method)].sort_values("width")
-        line(ax, values.width, values.r, label, color, marker)
+        line(ax, values.width, values.r, label, color, marker,
+             linestyle="--" if method == NO_GRAPH else "-")
     logticks(ax, [16, 32, 64, 128, 256])
     ax.set_ylim(bottom=min(0., ax.get_ylim()[0]))
     legend(fig, ax, 3)
