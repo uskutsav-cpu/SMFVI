@@ -1,0 +1,84 @@
+{
+  "anndata": {
+    "csc": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    },
+    "csr": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    },
+    "dense_float32": {
+      "c2nl_max_abs_error": 7.450580596923828e-08,
+      "finite": true,
+      "passed": true,
+      "reconstructed": true,
+      "shape": [
+        128,
+        16
+      ]
+    }
+  },
+  "bundled_engine_matches": true,
+  "cli": {
+    "audit_exit_code": 0,
+    "benchmark_exit_code": 0,
+    "info": {
+      "sparse_ops": [
+        "CSR kNN",
+        "Chebyshev heat",
+        "RFF-HSIC"
+      ],
+      "thread_config": {
+        "BLIS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "torch_interop_threads": 1,
+      "torch_threads": 1,
+      "version": "1.0.0"
+    },
+    "info_exit_code": 0
+  },
+  "cwd": "/tmp",
+  "dependencies": {
+    "anndata": "0.14.0",
+    "numpy": "2.6.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.16.0"
+  },
+  "h5ad_roundtrip": true,
+  "imports_from_venv": true,
+  "isolated_venv": true,
+  "outside_repo": true,
+  "passed": true,
+  "pip_check": true,
+  "python": "3.13.13",
+  "pythonpath_unset": true,
+  "sha256": "53fd5bca21e373cfde8158951725975e1e282e354d4d2e1c77e05d3de1b7ce82",
+  "spatialdata_duck": true,
+  "spatialdata_official": {
+    "c2nl_max_abs_error": 7.947286206899662e-08,
+    "passed": true,
+    "version": "0.9.1"
+  },
+  "temporary_venv_and_build_removed": true,
+  "version": "1.0.0",
+  "wheel": "smfvi_gf-1.0.0-py3-none-any.whl"
+}
