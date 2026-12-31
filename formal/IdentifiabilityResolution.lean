@@ -73,6 +73,29 @@ theorem kernel_criterion [Zero State] [Sub State] [Zero Obs] [Sub Obs]
     have h : a (x - y) = 0 := (asub x y).trans ((osub _ _).mpr heq)
     exact (ysub _ _).mp ((tsub x y).symm.trans (hk _ h))
 
+/-- The zero-residual test used by the certificate. For an inner inverse P
+    with A P A = A, identifiability is equivalent to T P A = T. An exact
+    Moore–Penrose inverse is one possible P. Truncation need not obey this. -/
+theorem inner_inverse_residual_iff (a : State → Obs) (t : State → Target)
+    (p : Obs → State) (inner : ∀ x, a (p (a x)) = a x) :
+    Identifiable a t ↔ ∀ x, t (p (a x)) = t x := by
+  constructor
+  · intro h x
+    exact h _ _ (inner x)
+  · intro zero x y eq
+    exact (zero x).symm.trans ((congrArg (fun z => t (p z)) eq).trans (zero y))
+
+/-- Every requested band must be identifiable, including bands whose
+    contribution to global energy is small. This does not assume disjointness. -/
+theorem multiband_iff {Band : Type} (a : State → Obs) (t : Band → State → Target) :
+    Identifiable a (fun x i => t i x) ↔ ∀ i, Identifiable a (t i) := by
+  constructor
+  · intro h i x y e
+    exact congrFun (h x y e) i
+  · intro h x y e
+    funext i
+    exact h i x y e
+
 /-- No predictor can be exact in both indistinguishable worlds. -/
 theorem blind_direction_no_decoder (observe : State → Obs) (target : State → Target)
     (x y : State) (he : observe x = observe y) (hne : target x ≠ target y)
@@ -114,6 +137,34 @@ theorem transfer_stability {R : Type} [LE R] [Add R] [Mul R]
     d (decode y) truth ≤ gain * noise + defect * radius + drift := by
   have h := trans _ _ _ (tri _ (decode (a x)) _) (mono _ _ _ _ hnoise hbias)
   exact trans _ _ _ (tri _ (t x) _) (mono _ _ _ _ h hshift)
+
+/-- Operator form of the stability budget. The gain and defect bound all
+    vectors, independently of the unknown state. Subtraction linearity of
+    the decoder converts observation perturbations to a prediction bound.
+    The scalar assumptions hold for nonnegative real operator norms. -/
+theorem linear_operator_error_budget {R : Type} [LE R] [Add R] [Mul R]
+    [Sub Obs] [Sub Target]
+    (nx : State → R) (ny : Obs → R) (nz : Target → R)
+    (tri : ∀ u v w, nz (u - w) ≤ nz (u - v) + nz (v - w))
+    (trans : ∀ u v w : R, u ≤ v → v ≤ w → u ≤ w)
+    (mono : ∀ a b c e : R, a ≤ c → b ≤ e → a + b ≤ c + e)
+    (a : State → Obs) (t : State → Target) (d : Obs → Target)
+    (dsub : ∀ u v, d (u - v) = d u - d v)
+    (gain defect : R)
+    (gm : ∀ u v : R, u ≤ v → gain * u ≤ gain * v)
+    (bm : ∀ u v : R, u ≤ v → defect * u ≤ defect * v)
+    (gd : ∀ u, nz (d u) ≤ gain * ny u)
+    (bd : ∀ v, nz (d (a v) - t v) ≤ defect * nx v)
+    (x : State) (y : Obs) (truth : Target) (noise radius drift : R)
+    (hy : ny (y - a x) ≤ noise) (hx : nx x ≤ radius)
+    (hz : nz (t x - truth) ≤ drift) :
+    nz (d y - truth) ≤ gain * noise + defect * radius + drift := by
+  refine transfer_stability (fun u v => nz (u - v)) tri trans mono a t d x y truth
+    gain noise defect radius drift ?_ ?_ hz
+  · change nz (d y - d (a x)) ≤ gain * noise
+    rw [← dsub]
+    exact trans _ _ _ (gd _) (gm _ _ hy)
+  · exact trans _ _ _ (bd _) (bm _ _ hx)
 
 /-! ## A dimension obstruction for arbitrary linear measurements
 
@@ -301,9 +352,12 @@ end SMFVI.Resolution
 #print axioms SMFVI.Resolution.joint_observation_iff
 #print axioms SMFVI.Resolution.refinement_monotone
 #print axioms SMFVI.Resolution.kernel_criterion
+#print axioms SMFVI.Resolution.inner_inverse_residual_iff
+#print axioms SMFVI.Resolution.multiband_iff
 #print axioms SMFVI.Resolution.blind_direction_no_decoder
 #print axioms SMFVI.Resolution.two_world_lower_bound
 #print axioms SMFVI.Resolution.transfer_stability
+#print axioms SMFVI.Resolution.linear_operator_error_budget
 #print axioms SMFVI.Resolution.resolution_coverage_iff
 #print axioms SMFVI.Resolution.identifiability_resolution_phase_transition
 #print axioms SMFVI.Resolution.sharp_critical_overlap
