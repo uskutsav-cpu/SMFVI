@@ -1,0 +1,15 @@
+{
+  "data/gse293065_compact/manifest.json": "2759b53c68de23da4073c3248ab6af98022ba6690edc9e9cb7d402ba55cbc615",
+  "results/m1/baseline_provenance_audit.json": "4bd78560c3bc84b798848a64c53d92f1b12c2bb4aa23bce2eac1e99a9f3157c1",
+  "results/m1/scib_cross_organ_guardrail.csv": "5d62bfa3c5c32445d9eb99361fff451eed89cddbc38f2956fe00b011945947f8",
+  "results/m1/scib_same_tissue_dbit_replicates.csv": "d591570894c6635e0d1decdab4288934c24a0c25ff229d9250fc90d2672015d4",
+  "results/m1/scib_same_tissue_gse293065_replicates.csv": "cfd58f9299fcada11e3a7247f13469f578b2cf2524b59c0360b75fbdeb7901a8",
+  "results/m1/untouched_12tissue_summary.csv": "5916650e76dbfdafdbb508e849a54092cc2f0dfef5b4bbb3b28a75f42ae89fbe",
+  "results/phase4/gse263333/gse263333_all_runs.csv": "0006f83aed530f858783a3b574b8bab8499f8bdbfb94fab52faeaceb9ac64e88",
+  "results/phase4/gse263333/gse263333_marker_maps.npz": "dc9e1c74758130f64193db5e0b6dfddfedffb7715b78afef4f42bc161eda5748",
+  "results/phase4/patient_scaling/gse293065_matched_epoch_scaling.csv": "994fea96cf6d4dc9054e9e2f2b40deb858f474131408d4c3ecb32827ce56564c",
+  "results/phase4/patient_scaling/gse293065_scaling_section_results.csv": "0a9e7496bed1f6c5b965eae45cf568fb92ecd0146e5a94dd86dfc46b8d574b10",
+  "results/phase4/patient_scaling/gsm8875083_example_maps.npz": "9607900bb4e84adfeaa68222c2f57dd03b8243b6a5d369dfb85d6eab3789cd97",
+  "results/phase4/real_multiomics/biological_marker_maps.npz": "c7b1d9eb75f346351cff1bc6dde930d94c96921c391405da18b5a505405ebe4a",
+  "results/phase4/real_multiomics/real_13sections_all_runs.csv": "98d8414503b5081ffa050d9c9eba0612a1b49e6ef70553d3227d95d74941ae01"
+}

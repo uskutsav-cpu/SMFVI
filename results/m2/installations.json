@@ -1,0 +1,196 @@
+{
+  "checkouts": {
+    "glue": {
+      "module": "SpatialGlue",
+      "origin": "https://github.com/JinmiaoChenLab/SpatialGlue",
+      "revision": "7c976d811d27ace51ce47ae0ad94a068a7d222fa"
+    },
+    "glue3": {
+      "module": "SpatialGlue_3M",
+      "origin": "https://github.com/JinmiaoChenLab/SpatialGlue_3M",
+      "revision": "10d2f41f56902c80f5d038e9f75e123929f2db3b"
+    },
+    "miso": {
+      "module": "miso",
+      "origin": "https://github.com/kpcoleman/miso",
+      "revision": "1252c6f4b280a0fd303c2a3e131e68b379acb3a6"
+    },
+    "scatter": {
+      "module": "torch_scatter",
+      "origin": "https://github.com/rusty1s/pytorch_scatter",
+      "revision": "140d3ad677aae615767412873b90982cbf97d35d"
+    },
+    "spamosaic": {
+      "module": "spamosaic",
+      "origin": "https://github.com/JinmiaoChenLab/SpaMosaic",
+      "revision": "cc1336755de8d1ddd1337b3cd67c9d41a61c2cb4"
+    }
+  },
+  "distributions": [
+    {
+      "aggregate_sha256": "ef0702890cd895b700b868504a620c357605e4ec34e6177f6856fd4efa2aed2e",
+      "name": "scvi-tools",
+      "python_files": 248,
+      "version": "1.5.3"
+    },
+    {
+      "aggregate_sha256": "449ae261ba8c31b0c70edc83270ef9e8a8ce37b3fedeb5a33f97004740d0afe8",
+      "name": "mofapy2",
+      "python_files": 49,
+      "version": "0.7.5"
+    }
+  ],
+  "original_runtime_sha256": {
+    "glue/SpatialGlue_pyG.py": [
+      "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+      "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472"
+    ],
+    "glue/model.py": [
+      "3fbc2db8cbaaa3a18b5351b67be9eb47cc257ae227d3e0a196a96f966b95cc68",
+      "3fbc2db8cbaaa3a18b5351b67be9eb47cc257ae227d3e0a196a96f966b95cc68"
+    ],
+    "glue/preprocess.py": [
+      "f75ebdcda7c7989970fa5100b9a8ddef425048e2de52c47a77fb50f94a9422b7",
+      "1dbacf03d811c38824e329ef4632f40a0255443e6e93942671547a53225953bd"
+    ],
+    "glue/utils.py": [
+      "5d40cb5c5c187ec36888a97acf1f6bfbd23fc17fc55a5b8582ba20ce581f13fb",
+      "7df0380d8d1349c3df7234fdabd9f4426542cec0f61ef9ca342dc86eeea83b35"
+    ],
+    "glue3/SpatialGlue_pyG.py": [
+      "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+      "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e"
+    ],
+    "glue3/main.py": [
+      "0be0d401bddff85ca84193ec1448156c9fb0820f88886995e968e5403c2faf3e",
+      "78a34934c2a8f778fd1514ef1f71a2a5e915759c5602527b78230927e10226b9"
+    ],
+    "glue3/model.py": [
+      "f1dbd0b02b438c0122dad166798737c8683ae3dd057b819a51755c42be9447f9",
+      "f1dbd0b02b438c0122dad166798737c8683ae3dd057b819a51755c42be9447f9"
+    ],
+    "glue3/preprocess.py": [
+      "b8444a78debce552f8d6be02928d7b431202260a765364adc11300f95694e8bb",
+      "a713622fea73959508f6bdb6798961e0e9c04e8cc90834424625222792c30a08"
+    ],
+    "glue3/utils.py": [
+      "9f10ae5d76ca291e4c0f3ddf2339a2b3c3f6598430287d48e57d87d366ae6d6e",
+      "d9812fddeae668992ad1ca922139e7673784440b7e652bcff3b380a6df20cf0a"
+    ],
+    "miso/__init__.py": [
+      "1415910a89af64a82e5b0546b5510677ee01f03487c4c3e634da8c172e1224d8",
+      "1415910a89af64a82e5b0546b5510677ee01f03487c4c3e634da8c172e1224d8"
+    ],
+    "miso/hipt_4k.py": [
+      "9873526a2f202149e290f44a37696294f3e0f94285851e6fb80cd98865a0ad9e",
+      "9873526a2f202149e290f44a37696294f3e0f94285851e6fb80cd98865a0ad9e"
+    ],
+    "miso/hipt_model_utils.py": [
+      "dc33455c73e1bd7fb1c5b8eb7ecb1a488947f69fc5c8b6b6ec99cc29844b2aa9",
+      "dc33455c73e1bd7fb1c5b8eb7ecb1a488947f69fc5c8b6b6ec99cc29844b2aa9"
+    ],
+    "miso/hist_features.py": [
+      "af1f02da32ea8eaf15fe644416bc44ab8b25022d481935e21be30913e7cc1d7a",
+      "af1f02da32ea8eaf15fe644416bc44ab8b25022d481935e21be30913e7cc1d7a"
+    ],
+    "miso/model.py": [
+      "49a7931e8359ff94a76f91f63c4429d0512cab77db5d43d6b67f57e0edf6ce23",
+      "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367"
+    ],
+    "miso/nets.py": [
+      "22afde68db150a0437315cb945ebc25e6c84b81006cfa5bf72087a4a702a574e",
+      "22afde68db150a0437315cb945ebc25e6c84b81006cfa5bf72087a4a702a574e"
+    ],
+    "miso/utils.py": [
+      "b2e39f340587adceaa2ef698e70fdda1d97e464da0f705dfa72f318331342b78",
+      "dab54f55ce9621c7dea2fb872d7f82a2faf2c43c72c0a6d46c7ae8cb9404f90a"
+    ],
+    "miso/vision_transformer.py": [
+      "0a1c31c18525f0d3bb2fdb24d297b432d86bebfc5b379163691f3e342c6a3cda",
+      "0a1c31c18525f0d3bb2fdb24d297b432d86bebfc5b379163691f3e342c6a3cda"
+    ],
+    "miso/vision_transformer4k.py": [
+      "397db8ebac6c25a9f08c5dcc4a4dfd0734c8d79c5946afc2f2289debef9a011b",
+      "397db8ebac6c25a9f08c5dcc4a4dfd0734c8d79c5946afc2f2289debef9a011b"
+    ],
+    "scatter/scatter.py": [
+      "ff6a3fc29e3461675986fb73a3a82f6a76c264adc4dd3e6d1dbd01e8d0f11be2",
+      "ff6a3fc29e3461675986fb73a3a82f6a76c264adc4dd3e6d1dbd01e8d0f11be2"
+    ],
+    "scatter/utils.py": [
+      "0e3e310ffb443ff047116f8c330afb76dce2bbf3c00c3a029b44d9097ea195f9",
+      "0e3e310ffb443ff047116f8c330afb76dce2bbf3c00c3a029b44d9097ea195f9"
+    ],
+    "scvi/__init__.py": [
+      "9ce050b96db979e9955bb139ea136986780398dc3c4794227e59347f11e41255",
+      "c98c08419e985be58d874b689bfc29c59640aa2f3b15fdaf63dd01becc512d98"
+    ],
+    "spamosaic/MNN.py": [
+      "003f83bd123c03dccc1bc766a01bc030a6b3671786b5093c48f8071e58df1eab",
+      "279e5eb71bcd8bd15470c86ede9ff32ee1e7bc026d70a534f45a30d42d899fec"
+    ],
+    "spamosaic/__init__.py": [
+      "18cfe5cf81fabbbce34bf766ed6f04e02d560e37789f565bb775ff104e099712",
+      "49b3d1d2a6e688824373e0010bcd4b60e9412784829bd6fe56ffe6d876681e5d"
+    ],
+    "spamosaic/architectures/__init__.py": [
+      "6b5fb267828a92cafb43d7cdec809d6fd33b8e3945adc86f44cf0e963aa16458",
+      "0ff6871be506927e2eedd8afd1b3bdeeeace6cc10f0d51a1272c99382428ec3d"
+    ],
+    "spamosaic/architectures/gat.py": [
+      "6b6bfba5b18c23df39c997685dcc4dbed4941f21fc4836d52699ad0af2df203c",
+      "6b6bfba5b18c23df39c997685dcc4dbed4941f21fc4836d52699ad0af2df203c"
+    ],
+    "spamosaic/architectures/hg_lgcn.py": [
+      "fffd68e4d0d6554105b7a7a187023fa95899042b11decd6f3d4d8edadb3a3de8",
+      "fffd68e4d0d6554105b7a7a187023fa95899042b11decd6f3d4d8edadb3a3de8"
+    ],
+    "spamosaic/architectures/hgt.py": [
+      "e2f976ae89e90610db2f8fd2716ede46f485cf210f4b91b831b79673eb983f0b",
+      "e2f976ae89e90610db2f8fd2716ede46f485cf210f4b91b831b79673eb983f0b"
+    ],
+    "spamosaic/architectures/wlgcn.py": [
+      "73e6bb197b64bb381e7342acd7518d1eda48f52b0cbe30a16a3fd7ad58203ebc",
+      "eedba8bd9e1f894fd97b796fb98e412707ed1cf27136264f4d722d97036bf74f"
+    ],
+    "spamosaic/build_graph.py": [
+      "c7fe6132bf173dc4c1f1f981cffa05d8dde40e3b1659f6c69d975371cda787de",
+      "da86db3e86887c8a6527b023725061bc6d10475f19a5199af6efbb7e19bee7e3"
+    ],
+    "spamosaic/configs/wlgcn.yaml": [
+      "0b1d09cbba7ba739032cfb39af7a8f0a4312e714ae2283f882c73d24306446e4",
+      "0b1d09cbba7ba739032cfb39af7a8f0a4312e714ae2283f882c73d24306446e4"
+    ],
+    "spamosaic/framework.py": [
+      "a5b90dc08f41188156006d026d4ede02604c64ee192c9c9a5dc714a52c6a3d6d",
+      "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21"
+    ],
+    "spamosaic/loss.py": [
+      "173c42fe7ffa32dbd7035b63d7b79bde9df66e7b10837bb335987e5a136af032",
+      "173c42fe7ffa32dbd7035b63d7b79bde9df66e7b10837bb335987e5a136af032"
+    ],
+    "spamosaic/preprocessing.py": [
+      "2925a4f58ea7f46450cabc7508fd291a2a5ba9bd34210bfb71b28c3bdcfa12f4",
+      "e779ada5b5c3e0051d372e1299a942557bce7b4bcf20a30d5133a85a38dd696b"
+    ],
+    "spamosaic/train_utils.py": [
+      "6d498c71241315bed8b0cdd6ae0ddab4241b64cf0042029c69bed00d0b8761da",
+      "c9151c55620cf4dcf0eb6b96079df9999b21dbd3c04957bc96150352ec1d6192"
+    ],
+    "spamosaic/utils.py": [
+      "ea1e4a501c04abe67004a6e91d789749780afd41e28a29fc6e7a534f9ddd0c70",
+      "fa827e787971306aeffadc4b73565a6ab7f0a6ad0e8a0f2866d66e8529e6bf18"
+    ]
+  },
+  "spamosaic_neighbors": {
+    "binary_sha256": "4ead20c5b204d23262baa56bc53e141788f54b9453879b4828fc898a18b0b78c",
+    "metrics": [
+      "euclidean",
+      "manhattan"
+    ],
+    "name": "annoy",
+    "neighbors": 10,
+    "queries": 25,
+    "version": "1.17.3"
+  }
+}

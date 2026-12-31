@@ -6,3 +6,6 @@ archives/
 repos/
 *.egg-info/
 .venv/
+
+# Prepared paired measurements used locally by the M2 runners
+data/m2_input/
