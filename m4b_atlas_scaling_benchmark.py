@@ -3,7 +3,7 @@
 
 Use --m2-env /path/to/.venv/m2 for existing read-only M2 installations.
 The parent never imports a numerical engine. --retime-only replays the full
-protocol against the published input fingerprints and refreshes measurements.
+protocol against the published fingerprints in a separate output directory.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 from collections import deque
+from datetime import datetime, timezone
 from pathlib import Path
 
 import psutil
@@ -115,9 +116,15 @@ def dense_requirement(method, n):
     if method == ORIGINAL:
         return 2 * matrix, "Dense Chebyshev distances and float64 radius adjacency"
     if method == "MEFISTO":
-        return 6 * matrix, "mofapy2 Sigma_Node_sparse initializes Sigma[6,N,N] in float64"
+        return (
+            6 * matrix,
+            "mofapy2 Sigma_Node_sparse initializes Sigma[6,N,N] in float64",
+        )
     if method == "SpatialGlue":
-        return 2 * matrix, "SpatialGlue preprocess holds two dense float64 spatial adjacencies"
+        return (
+            2 * matrix,
+            "SpatialGlue preprocess holds two dense float64 spatial adjacencies",
+        )
     return 0, ""
 
 
@@ -133,7 +140,11 @@ def mac_pressure():
     value = ctypes.c_int()
     length = ctypes.c_size_t(ctypes.sizeof(value))
     error = ctypes.CDLL(None).sysctlbyname(
-        b"kern.memorystatus_vm_pressure_level", ctypes.byref(value), ctypes.byref(length), None, 0
+        b"kern.memorystatus_vm_pressure_level",
+        ctypes.byref(value),
+        ctypes.byref(length),
+        None,
+        0,
     )
     return 0 if error else value.value
 
@@ -165,6 +176,32 @@ def other_python(previous, group=None):
     return current, active
 
 
+def wait_for_idle(seconds):
+    """Require consecutive quiet one-second samples. Never suspend another job."""
+    if not seconds:
+        return {}
+    started = time.monotonic()
+    previous, _ = other_python({})
+    psutil.cpu_percent()
+    quiet = []
+    while len(quiet) < seconds:
+        time.sleep(1)
+        previous, active = other_python(previous)
+        cpu = psutil.cpu_percent()
+        load = os.getloadavg()[0]
+        pressure = mac_pressure()
+        if active or load >= (os.cpu_count() or 1) or cpu > 30 or pressure >= 4:
+            quiet.clear()
+        else:
+            quiet.append(cpu)
+    return dict(
+        quiet_samples=seconds,
+        wait_sec=time.monotonic() - started,
+        max_prelaunch_cpu_percent=max(quiet),
+        mean_prelaunch_cpu_percent=sum(quiet) / seconds,
+    )
+
+
 def supervise(command, method, folder):
     """Watch the entire process group and reap the kernel high-water mark even on timeout."""
     env = os.environ.copy()
@@ -192,7 +229,12 @@ def supervise(command, method, folder):
     with log.open("w") as stream:
         start = time.monotonic()
         child = subprocess.Popen(
-            command, env=env, cwd=folder, stdout=stream, stderr=stream, start_new_session=True
+            command,
+            env=env,
+            cwd=folder,
+            stdout=stream,
+            stderr=stream,
+            start_new_session=True,
         )
         process = psutil.Process(child.pid)
         next_inventory = start + 1
@@ -220,17 +262,26 @@ def supervise(command, method, folder):
                     own = process.memory_info().rss
                     sampled = max(sampled, own)
                     group_sampled = max(
-                        group_sampled, own + sum(c.memory_info().rss for c in descendants)
+                        group_sampled,
+                        own + sum(c.memory_info().rss for c in descendants),
                     )
                 except psutil.NoSuchProcess:
                     pass
                 if group_sampled >= CAP:
-                    stop, guard, reason = "oom_guard", "watchdog", "8 GiB sampled group RSS"
+                    stop, guard, reason = (
+                        "oom_guard",
+                        "watchdog",
+                        "8 GiB sampled group RSS",
+                    )
                 elif pressure_guard(pressure, growth):
                     stop, guard = "oom_guard", "host_pressure"
                     reason = f"macOS pressure {pressure}, recent host swap growth {growth / 2**20:.1f} MiB"
                 elif timeout and time.monotonic() - start >= timeout:
-                    stop, guard, reason = "timeout", "watchdog", "180 s process deadline"
+                    stop, guard, reason = (
+                        "timeout",
+                        "watchdog",
+                        "180 s process deadline",
+                    )
                 if stop:
                     signalled = time.monotonic()
                     os.killpg(child.pid, signal.SIGKILL)
@@ -262,10 +313,13 @@ def supervise(command, method, folder):
         loadavg_1m=initial_load,
         loadavg_end_1m=os.getloadavg()[0],
         active_python_procs=active,
-        parallel_contention_detected=active > 0 or initial_load >= (os.cpu_count() or 1),
+        parallel_contention_detected=active > 0
+        or initial_load >= (os.cpu_count() or 1),
     )
     if stop:
-        record.update(status=stop, guard=guard, reason=reason, watchdog_stop_sec=signalled - start)
+        record.update(
+            status=stop, guard=guard, reason=reason, watchdog_stop_sec=signalled - start
+        )
     elif child.returncode != 0 or "status" not in record:
         record.update(status="failed", reason=f"Worker exit {child.returncode}")
     if record["peak_rss_gib"] + 0.01 < record["psutil_peak_gib"]:
@@ -276,7 +330,9 @@ def supervise(command, method, folder):
 
 
 def exponent(rows, key):
-    points = [(math.log(r["n"]), math.log(r[key])) for r in rows if r["status"] == "completed"]
+    points = [
+        (math.log(r["n"]), math.log(r[key])) for r in rows if r["status"] == "completed"
+    ]
     if len(points) < 2:
         return None
     x, y = zip(*points, strict=True)
@@ -291,19 +347,29 @@ def flatten(record):
     return row
 
 
-def publish(trials, oracle, folder, prior):
+def publish(trials, oracle, folder, prior, *, destination=None, audit=None):
     gf = [r for r in trials if r["method"] == GF]
     assert len(gf) == 4 and all(r["status"] == "completed" for r in gf)
     assert len(trials) == len(METHODS) * len(SIZES)
     for n in SIZES:
-        fingerprints = {r["input_sha256"] for r in trials if r["n"] == n and "input_sha256" in r}
+        fingerprints = {
+            r["input_sha256"] for r in trials if r["n"] == n and "input_sha256" in r
+        }
         if prior:
             fingerprints.update(
-                r["input_sha256"] for r in prior["trials"] if r["n"] == n and "input_sha256" in r
+                r["input_sha256"]
+                for r in prior["trials"]
+                if r["n"] == n and "input_sha256" in r
             )
         if len(fingerprints) != 1:
-            raise RuntimeError(f"Methods received different synthetic inputs at {n} spots")
+            raise RuntimeError(
+                f"Methods received different synthetic inputs at {n} spots"
+            )
     if prior:
+        if any("input_sha256" not in r for r in trials if r["status"] == "completed"):
+            raise RuntimeError(
+                "Completed --retime-only worker missing input fingerprint"
+            )
         previous = {r["n"]: r for r in prior["trials"] if r["method"] == GF}
         if any(r["hyperparams"] != previous[r["n"]]["hyperparams"] for r in gf):
             raise RuntimeError("Changed model settings during --retime-only")
@@ -352,19 +418,29 @@ def publish(trials, oracle, folder, prior):
         "oracle_peak_rss_gib": oracle["peak_rss_gib"],
         "trials": trials,
     }
+    if audit is not None:
+        metadata["replay"] = audit
     with (folder / RUNS.name).open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(flatten(r) for r in trials)
-    (folder / STATS.name).write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
+    (folder / STATS.name).write_text(
+        json.dumps(metadata, indent=2, allow_nan=False) + "\n"
+    )
+    if destination is not None:
+        destination.mkdir(parents=True, exist_ok=True)
     for output in (RUNS, STATS):
-        (folder / output.name).replace(output)
+        (folder / output.name).replace(
+            output if destination is None else destination / output.name
+        )
     print(json.dumps({"exponents": fits, "hsic": oracle["hsic"]}, indent=2))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--m2-env", default=os.getenv("M4B_M2_ENV", ROOT / ".venv/m2"), type=Path)
+    parser.add_argument(
+        "--m2-env", default=os.getenv("M4B_M2_ENV", ROOT / ".venv/m2"), type=Path
+    )
     parser.add_argument(
         "--retime-only",
         action="store_true",
@@ -375,25 +451,60 @@ def main():
         action="store_true",
         help="Resume this checkout's interrupted run, retrying failed workers",
     )
+    parser.add_argument(
+        "--idle-seconds",
+        type=int,
+        default=0,
+        help="Wait for quiet before each worker and archive and repeat any contended attempts",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, help="Directory for the new CSV and JSON"
+    )
     args = parser.parse_args()
+    if args.idle_seconds < 0:
+        parser.error("--idle-seconds must be nonnegative")
+    destination = args.output_dir or (
+        RESULTS / "m4b_retime" if args.retime_only else ROOT / ".venv/m4b_fresh"
+    )
+    if destination.resolve() == RESULTS.resolve():
+        parser.error("Refusing to replace the reference measurements")
     single_thread_env()
     m2 = args.m2_env.resolve()
     for name in ENVIRONMENTS.values():
         if not (m2 / name / "bin/python").is_file():
             parser.error(f"Missing M2 interpreter: {name}. Set --m2-env.")
-    folder = ROOT / ".venv/m4b_trials"
+    folder = ROOT / (
+        ".venv/m4b_retime_trials" if args.retime_only else ".venv/m4b_trials"
+    )
+    if destination.resolve() == folder.resolve():
+        parser.error("Choose an output directory outside the temporary trial directory")
     folder.mkdir(parents=True, exist_ok=True)
     prior = json.loads(STATS.read_text()) if args.retime_only else None
     cache = folder / "progress.json"
     code = hashlib.sha256()
     for path in (Path(__file__), WORKER, *sorted((ROOT / "src/smfvi_gf").glob("*.py"))):
         code.update(path.read_bytes())
-    state = {"code": code.hexdigest(), "retime": args.retime_only, "runs": {}}
+    code.update((ROOT / "src/smfvi_ft/model_smfvi_gf.py").read_bytes())
+    protocol = dict(
+        code=code.hexdigest(),
+        retime=args.retime_only,
+        idle_seconds=args.idle_seconds,
+        reference_sha256=hashlib.sha256(STATS.read_bytes()).hexdigest()
+        if prior
+        else None,
+    )
+    state = dict(protocol=protocol, runs={}, excluded_attempts=[])
     if args.resume:
         saved = json.loads(cache.read_text())
-        if saved["code"] != state["code"] or saved["retime"] != state["retime"]:
+        if saved.get("protocol") != protocol:
             parser.error("Protocol changed. Start a fresh run.")
         state = saved
+
+    def checkpoint():
+        temp = cache.with_suffix(".tmp")
+        temp.write_text(json.dumps(state, indent=2, allow_nan=False))
+        temp.replace(cache)
+
     trials = []
     plan = [(m, n) for m in METHODS for n in SIZES]
     plan.insert(1, (HSIC, 5000))
@@ -401,23 +512,48 @@ def main():
         key = f"{method}_{n}"
         previous = state["runs"].get(key, {})
         if previous.get("status") == "completed" or (
-            method not in (GF, HSIC) and previous.get("status") in ("oom_guard", "timeout")
+            method not in (GF, HSIC)
+            and previous.get("status") in ("oom_guard", "timeout")
         ):
             row = state["runs"][key]
         else:
+            if previous:
+                state["excluded_attempts"].append(state["runs"].pop(key))
+                checkpoint()
             python = (
                 m2 / ENVIRONMENTS[method] / "bin/python"
                 if method in ENVIRONMENTS
                 else sys.executable
             )
-            print(f"Starting {key}", flush=True)
             command = [python, "-B", "-u", WORKER, method, str(n), folder]
-            row = dict(method=method, n=n, **supervise(command, method, folder))
-            (folder / "trial.log").replace(folder / f"{key}.log")
-            state["runs"][key] = row
-            temp = cache.with_suffix(".tmp")
-            temp.write_text(json.dumps(state, indent=2, allow_nan=False))
-            temp.replace(cache)
+            while True:
+                print(f"Preparing {key}", flush=True)
+                quiet = wait_for_idle(args.idle_seconds)
+                print(f"Starting {key}", flush=True)
+                launched = datetime.now(timezone.utc).isoformat()
+                row = dict(
+                    method=method,
+                    n=n,
+                    launched_utc=launched,
+                    **quiet,
+                    **supervise(command, method, folder),
+                )
+                if args.idle_seconds and row["parallel_contention_detected"]:
+                    state["excluded_attempts"].append(row)
+                    index = len(state["excluded_attempts"])
+                    (folder / "trial.log").replace(
+                        folder / f"{key}_contended_{index}.log"
+                    )
+                    checkpoint()
+                    print(
+                        f"{key} contended ({row['status']}), retained as attempt {index}",
+                        flush=True,
+                    )
+                    continue
+                (folder / "trial.log").replace(folder / f"{key}.log")
+                state["runs"][key] = row
+                checkpoint()
+                break
         print(
             f"{key}: {row['status']}  {row['wall_clock_sec']:.3f}s  "
             f"{row['peak_rss_gib']:.3f} GiB  {row.get('reason', '')}",
@@ -427,7 +563,17 @@ def main():
             raise RuntimeError(f"{key} did not complete")
         if method != HSIC:
             trials.append(row)
-    publish(trials, state["runs"][f"{HSIC}_5000"], folder, prior)
+    oracle = state["runs"][f"{HSIC}_5000"]
+    audit = dict(
+        protocol=protocol,
+        excluded_attempts=state["excluded_attempts"],
+        oracle=oracle,
+        worker_sha256=hashlib.sha256(WORKER.read_bytes()).hexdigest(),
+        selection="First uncontended attempt per cell when idle gating is enabled. "
+        "Retain pressure stops, allocation bounds and timeouts. "
+        "Also record failed workers for diagnostics and explicit resume.",
+    )
+    publish(trials, oracle, folder, prior, destination=destination, audit=audit)
 
 
 if __name__ == "__main__":
