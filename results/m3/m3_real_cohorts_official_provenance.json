@@ -1,0 +1,930 @@
+{
+  "GSE263333__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 7.4103,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "d646c849aacb243b2c76741fcda34b58288014c83981847c3ee4954e0211c84b",
+    "model": "SpaMosaic",
+    "name": "GSE263333_E13",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "e1e80ac0566f24fcddd1accaefbf1e292169b5b746273c4afe7ed47499e4af2c",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "GSE263333__SpatialGlue_3M": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 5.8129,
+    "fold": 0,
+    "implementation": "SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "d646c849aacb243b2c76741fcda34b58288014c83981847c3ee4954e0211c84b",
+    "model": "SpatialGlue_3M",
+    "name": "GSE263333_E13",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "f04111dcfd1beca458bba2eec81dccbcea3fcc9f3e0f011f714ea2f5ffa2450f",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "GSE263333__MultiVI": {
+    "model": "MultiVI",
+    "implementation": "scvi.model._multivi.MULTIVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_multivi.py",
+    "source_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+    "elapsed_s": 39.169,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "GSE263333__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 20.886,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "GSE263333__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 2623.427,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "GSE263333__MISO": {
+    "model": "MISO",
+    "implementation": "miso.model.Miso",
+    "package": "miso",
+    "version": "git:1252c6f4b280",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/miso/lib/python3.13/site-packages/miso/model.py",
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "elapsed_s": 125.563,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "dbit0713__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 3.9879,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "ffe901670c20729f8493cb77523ff34f5765e26e7e1f443373212ada4492084f",
+    "model": "SpaMosaic",
+    "name": "dbit0713",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "5eaed5496557c65917c3cea9d9c9bc49e6a3928b8e6431f32f4394a213b1d218",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "dbit0713__SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 2.4766,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "ffe901670c20729f8493cb77523ff34f5765e26e7e1f443373212ada4492084f",
+    "model": "SpatialGlue",
+    "name": "dbit0713",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "5016efec36f1b11decf33270a3820cddbc5ece531034cad36cbce8157c9c25e7",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "dbit0713__totalVI": {
+    "model": "totalVI",
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_totalvi.py",
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "elapsed_s": 18.315,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "dbit0713__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 10.45,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "dbit0713__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 132.541,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "dbit0713__MISO": {
+    "model": "MISO",
+    "implementation": "miso.model.Miso",
+    "package": "miso",
+    "version": "git:1252c6f4b280",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/miso/lib/python3.13/site-packages/miso/model.py",
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "elapsed_s": 61.062,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "GSE293065_Osteo14__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 19.3,
+    "seed": 29
+  },
+  "GSE293065_Osteo14__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 46.48,
+    "seed": 29
+  },
+  "GSE293065_Osteo14__SpatialGlue": {
+    "model": "SpatialGlue",
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "package": "SpatialGlue",
+    "version": "git:7c976d811d27",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/glue/lib/python3.13/site-packages/SpatialGlue/SpatialGlue_pyG.py",
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "elapsed_s": 28.93,
+    "seed": 29
+  },
+  "GSE293065_Osteo14__SpaMosaic": {
+    "model": "SpaMosaic",
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "package": "spamosaic",
+    "version": "git:cc1336755de8",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/spamosaic/lib/python3.13/site-packages/spamosaic/framework.py",
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "elapsed_s": 6.74,
+    "seed": 29
+  },
+  "GSE293065_Osteo14__MISO": {
+    "model": "MISO",
+    "implementation": "miso.model.Miso",
+    "package": "miso",
+    "version": "git:1252c6f4b280",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/miso/lib/python3.13/site-packages/miso/model.py",
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "elapsed_s": 49.644,
+    "seed": 29
+  },
+  "humantonsil__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 10.7982,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "56694fc59c2030ba8a80cbb1c13de7ace5403f4b19334ce322e8c6fa6c6c4845",
+    "model": "SpaMosaic",
+    "name": "humantonsil",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "3f300ab2d0797aceefd99b32001c71900dae7dd483224b1d261d14f636a52c39",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humantonsil__SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 2.7382,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "56694fc59c2030ba8a80cbb1c13de7ace5403f4b19334ce322e8c6fa6c6c4845",
+    "model": "SpatialGlue",
+    "name": "humantonsil",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "35824e8f0e074a4f62bb590280f40d80ae4da210363945c7c80baadab15b3006",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humantonsil__totalVI": {
+    "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+    "elapsed_s": 20.1862,
+    "fold": 0,
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "input_sha256": "56694fc59c2030ba8a80cbb1c13de7ace5403f4b19334ce322e8c6fa6c6c4845",
+    "model": "totalVI",
+    "name": "humantonsil",
+    "parameters": {
+      "batch_size": 256,
+      "epochs": 80,
+      "hidden": 48,
+      "latent": 16,
+      "samples": 16
+    },
+    "payload_sha256": "f837b24efb6de0153066aedcd3b786024c7740c487b8dad2a6b59967b9ec4b65",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "lightning": "2.6.6",
+      "mudata": "0.3.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "scvi-tools": "1.5.3",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humantonsil__MultiVI": {
+    "model": "MultiVI",
+    "implementation": "scvi.model._multivi.MULTIVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_multivi.py",
+    "source_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+    "elapsed_s": 25.471,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humantonsil__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 8.403,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humantonsil__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 94.434,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humantonsil__MISO": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 18.8299,
+    "fold": 0,
+    "implementation": "miso.model.Miso",
+    "input_sha256": "56694fc59c2030ba8a80cbb1c13de7ace5403f4b19334ce322e8c6fa6c6c4845",
+    "model": "MISO",
+    "name": "humantonsil",
+    "parameters": {
+      "epochs": 1000,
+      "neighbors": 8,
+      "sparse": true
+    },
+    "payload_sha256": "b1a5b676feb9ea79357f82d2de6bc7b6c3bd92f326eca5cf022c869be5da848e",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanspleen__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 5.047,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "2b006916c51fb80fb4b77323350c91e924220d85b51e91470ece4bc4e1950ee2",
+    "model": "SpaMosaic",
+    "name": "humanspleen",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "9f750a531c19c9c844a94bed79b43aa07368890fdb72175bed305b61bdeafa73",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanspleen__SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 7.0506,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "2b006916c51fb80fb4b77323350c91e924220d85b51e91470ece4bc4e1950ee2",
+    "model": "SpatialGlue",
+    "name": "humanspleen",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "aec472c8185408d1ac66128a21aecf6bff96a1d2101154a8b2e004f6996bc6e7",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanspleen__totalVI": {
+    "adapter_sha256": "6b046fc883dd10062945d7cdadc57898b96b084e3e99a66e8de78296ab46a783",
+    "elapsed_s": 23.0982,
+    "fold": 0,
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "input_sha256": "2b006916c51fb80fb4b77323350c91e924220d85b51e91470ece4bc4e1950ee2",
+    "model": "totalVI",
+    "name": "humanspleen",
+    "parameters": {
+      "batch_size": 256,
+      "epochs": 80,
+      "hidden": 48,
+      "latent": 16,
+      "samples": 16
+    },
+    "payload_sha256": "0730a523f8ce7432656aad9009c480c40f2b0ab69c64a181a2667ed252d4c488",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "lightning": "2.6.6",
+      "mudata": "0.3.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "scvi-tools": "1.5.3",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanspleen__MultiVI": {
+    "model": "MultiVI",
+    "implementation": "scvi.model._multivi.MULTIVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_multivi.py",
+    "source_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+    "elapsed_s": 35.432,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanspleen__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 16.741,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanspleen__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 200.058,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanspleen__MISO": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 18.8555,
+    "fold": 0,
+    "implementation": "miso.model.Miso",
+    "input_sha256": "2b006916c51fb80fb4b77323350c91e924220d85b51e91470ece4bc4e1950ee2",
+    "model": "MISO",
+    "name": "humanspleen",
+    "parameters": {
+      "epochs": 1000,
+      "neighbors": 8,
+      "sparse": true
+    },
+    "payload_sha256": "447206adeba2e70ed14a4c66404631bd07969a437c06107ff88aba290215ff48",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanthymus__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 5.7289,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "c129d2db098bd6f1780c95de5085ce64eac3fb2509148a276597541770bb5269",
+    "model": "SpaMosaic",
+    "name": "humanthymus",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "ab0150d1a455d3c6002cf8f056e3d3e7dead5d6e9bea86694f05ef161fb32267",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanthymus__SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 8.407,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "c129d2db098bd6f1780c95de5085ce64eac3fb2509148a276597541770bb5269",
+    "model": "SpatialGlue",
+    "name": "humanthymus",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "d6f1839ae734853bcedd2352f373abfbbf144a93959cde080dc2fdd2392c4563",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanthymus__totalVI": {
+    "model": "totalVI",
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_totalvi.py",
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "elapsed_s": 38.907,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanthymus__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 9.914,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanthymus__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 75.169,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanthymus__MISO": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 20.7056,
+    "fold": 0,
+    "implementation": "miso.model.Miso",
+    "input_sha256": "c129d2db098bd6f1780c95de5085ce64eac3fb2509148a276597541770bb5269",
+    "model": "MISO",
+    "name": "humanthymus",
+    "parameters": {
+      "epochs": 1000,
+      "neighbors": 8,
+      "sparse": true
+    },
+    "payload_sha256": "3da5e9c98b1731e7eaab8e7bf71c04f7a2b30cd683938ca6a5f7ea0af8ddb691",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanskin__SpaMosaic": {
+    "adapter_sha256": "9f0928911fc34c061566b88fa2ef0e2155d238cd79acb01bd3ea38f0a5784d77",
+    "elapsed_s": 5.7807,
+    "fold": 0,
+    "implementation": "spamosaic.framework.SpaMosaic",
+    "input_sha256": "63d679dba0bb13ba95a551216ddf2d5f583770a6427da000678fda2fde23f91b",
+    "model": "SpaMosaic",
+    "name": "humanskin",
+    "parameters": {
+      "architecture": "wlgcn",
+      "epochs": 100,
+      "lr": 0.001,
+      "mini_batch": 256,
+      "neighbors": 10,
+      "temperature": 0.1
+    },
+    "payload_sha256": "540809122e71c4b1ac7dd5c53196d5010283f3067d7dbbdec6ae692b9b4f60a5",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "annoy": "1.17.3",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "torch-geometric": "2.8.1"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanskin__SpatialGlue": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 3.3035,
+    "fold": 0,
+    "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+    "input_sha256": "63d679dba0bb13ba95a551216ddf2d5f583770a6427da000678fda2fde23f91b",
+    "model": "SpatialGlue",
+    "name": "humanskin",
+    "parameters": {
+      "dim": 16,
+      "epochs": 200,
+      "lr": 0.001,
+      "spatial_neighbors": 3
+    },
+    "payload_sha256": "4891365cdf5430d78374819b929092ba8e5724cdaf647aa50d91772b4752b5da",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  },
+  "humanskin__totalVI": {
+    "model": "totalVI",
+    "implementation": "scvi.model._totalvi.TOTALVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_totalvi.py",
+    "source_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+    "elapsed_s": 968.293,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanskin__scVI": {
+    "model": "scVI",
+    "implementation": "scvi.model._scvi.SCVI",
+    "package": "scvi-tools",
+    "version": "1.5.3",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/scvi/lib/python3.13/site-packages/scvi/model/_scvi.py",
+    "source_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+    "elapsed_s": 12.969,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanskin__MEFISTO": {
+    "model": "MEFISTO",
+    "implementation": "mofapy2.run.entry_point.entry_point",
+    "package": "mofapy2",
+    "version": "0.7.5",
+    "source_file": "/Users/swethasunilkumar/.gemini/antigravity/scratch/smfvi-feature-topology/.venv/m2/mefisto/lib/python3.13/site-packages/mofapy2/run/entry_point.py",
+    "source_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+    "elapsed_s": 73.492,
+    "seed": 29,
+    "reused_from_m2_archive": false
+  },
+  "humanskin__MISO": {
+    "adapter_sha256": "0db29cb4d40368880034686ea77d3be1b1f868b69528390d60de00067dfb525c",
+    "elapsed_s": 51.6949,
+    "fold": 0,
+    "implementation": "miso.model.Miso",
+    "input_sha256": "63d679dba0bb13ba95a551216ddf2d5f583770a6427da000678fda2fde23f91b",
+    "model": "MISO",
+    "name": "humanskin",
+    "parameters": {
+      "epochs": 1000,
+      "neighbors": 8,
+      "sparse": true
+    },
+    "payload_sha256": "1c18333eaa9373817fa2553847e408611bcf8a2964e621c7530e950ac4586e1f",
+    "runtime_sha256": "e088f4daab77807f63c09580e2f40e53922957ac1abb39b0fb6606e6a8244423",
+    "schema": 1,
+    "seed": 29,
+    "smoke": false,
+    "source_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+    "threads": {
+      "libomp": 1,
+      "torch": 1,
+      "torch_interop": 1
+    },
+    "versions": {
+      "anndata": "0.12.7",
+      "numpy": "2.4.3",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.18.1",
+      "torch": "2.14.0"
+    },
+    "reused_from_m2_archive": true
+  }
+}

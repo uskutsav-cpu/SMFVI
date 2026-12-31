@@ -1,0 +1,19 @@
+{
+  "repo_id": "theislab/Nicheformer",
+  "revision_sha": "0ba4ba162f9ad3d6c8b713761954c31be2fa69ed",
+  "weights_filename": "model.safetensors",
+  "weights_bytes": 195851648,
+  "weights_sha256": "65fff02ac9bdd978cbb06b158a60d94ec59a96f30e706aed2c56d213d582e603",
+  "n_parameters": 48955252,
+  "dim_model": 512,
+  "nlayers": 12,
+  "nheads": 16,
+  "context_length": 1500,
+  "n_tokens": 20340,
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "device_used": "mps",
+  "config_sha256": "f0e124908222eb2e7082be1ee141e5fea8c68c02fcb98c75c3118ee4b048c7b0",
+  "modeling_sha256": "f80ff3ed8e012d95ca3e113c56c88ead8af237d574cb4411adb7f59d2f50a93b",
+  "tokenizer_sha256": "22f0a49b877ca1dc319f54cb840c859da7b4a608f7671051d56c3fedebc6815c"
+}

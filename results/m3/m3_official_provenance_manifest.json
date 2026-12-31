@@ -1,0 +1,172 @@
+{
+  "audit_version": "M3-v1.0",
+  "zero_proxy_guarantee": true,
+  "summary": {
+    "total_official_external_models": 9,
+    "published_paradigms_covered": [
+      "Dual-Attn GNN",
+      "Foundation Model",
+      "MLP-Spectral",
+      "Mosaic GNN",
+      "Spatial GP (mofapy2)",
+      "Tri-Modal Attn GNN",
+      "VAE (scvi-tools)"
+    ],
+    "n_published_paradigms": 7,
+    "nicheformer_weights_sha256": "65fff02ac9bdd978cbb06b158a60d94ec59a96f30e706aed2c56d213d582e603",
+    "nicheformer_revision_sha": "0ba4ba162f9ad3d6c8b713761954c31be2fa69ed"
+  },
+  "official_models": [
+    {
+      "model_id": "SpaMosaic",
+      "paradigm": "Mosaic GNN",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "https://github.com/JinmiaoChenLab/SpaMosaic.git",
+      "git_sha_or_version": "cc1336755de8d1ddd1337b3cd67c9d41a61c2cb4",
+      "venv_path": ".venv/m2/spamosaic",
+      "implementation": "spamosaic.framework.SpaMosaic",
+      "source_or_weights_sha256": "454f7c2be9083791c6ac1fce63c34570ca6a33c9fa86ceb6b2d0c86a51ffbf21",
+      "dependencies": {
+        "torch": "2.14.0",
+        "torch-geometric": "2.8.1",
+        "anndata": "0.12.7"
+      },
+      "verified_runtime_artifacts": 8
+    },
+    {
+      "model_id": "SpatialGlue",
+      "paradigm": "Dual-Attn GNN",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "https://github.com/JinmiaoChenLab/SpatialGlue.git",
+      "git_sha_or_version": "7c976d811d27ace51ce47ae0ad94a068a7d222fa",
+      "venv_path": ".venv/m2/glue",
+      "implementation": "SpatialGlue.SpatialGlue_pyG.Train_SpatialGlue",
+      "source_or_weights_sha256": "ecfffa9d6698a11a982149a354445a2746b20903e6294ba4146d1ef156cbc472",
+      "dependencies": {
+        "torch": "2.14.0",
+        "anndata": "0.12.7"
+      },
+      "verified_runtime_artifacts": 7
+    },
+    {
+      "model_id": "SpatialGlue_3M",
+      "paradigm": "Tri-Modal Attn GNN",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "https://github.com/JinmiaoChenLab/SpatialGlue_3M.git",
+      "git_sha_or_version": "10d2f41f56902c80f5d038e9f75e123929f2db3b",
+      "venv_path": ".venv/m2/glue3",
+      "implementation": "SpatialGlue_3M.SpatialGlue_pyG.Train_SpatialGlue",
+      "source_or_weights_sha256": "3bb09d38e9215596747a6dfa6061c21470d7b8b138110628cb69b5ec78d1298e",
+      "dependencies": {
+        "torch": "2.14.0",
+        "anndata": "0.12.7"
+      },
+      "verified_runtime_artifacts": 1
+    },
+    {
+      "model_id": "MISO",
+      "paradigm": "MLP-Spectral",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "https://github.com/kpcoleman/miso.git",
+      "git_sha_or_version": "1252c6f4b280a0fd303c2a3e131e68b379acb3a6",
+      "venv_path": ".venv/m2/miso",
+      "implementation": "miso.model.Miso",
+      "source_or_weights_sha256": "098e5c0a948e2245b0fb355d461229cccb75bf61fa9be7f87a1286f9cc611367",
+      "dependencies": {
+        "torch": "2.14.0",
+        "anndata": "0.12.7"
+      },
+      "verified_runtime_artifacts": 8
+    },
+    {
+      "model_id": "scVI",
+      "paradigm": "VAE (scvi-tools)",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "pypi:scvi-tools",
+      "git_sha_or_version": "scvi-tools==1.5.3",
+      "venv_path": ".venv/m2/scvi",
+      "implementation": "scvi.model._scvi.SCVI",
+      "source_or_weights_sha256": "b9c27545170b15989dafdb16a63879ebd37d1ab9107520b5987357a8362619b8",
+      "dependencies": {
+        "scvi-tools": "1.5.3",
+        "anndata": "0.12.7",
+        "mudata": "0.3.3",
+        "lightning": "2.6.6",
+        "torch": "2.14.0"
+      },
+      "verified_runtime_artifacts": 8
+    },
+    {
+      "model_id": "totalVI",
+      "paradigm": "VAE (scvi-tools)",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "pypi:scvi-tools",
+      "git_sha_or_version": "scvi-tools==1.5.3",
+      "venv_path": ".venv/m2/scvi",
+      "implementation": "scvi.model._totalvi.TOTALVI",
+      "source_or_weights_sha256": "1455dc7efa83ee226ca8417573e645fb59d276026888d981c9f53b49fae20795",
+      "dependencies": {
+        "scvi-tools": "1.5.3",
+        "anndata": "0.12.7",
+        "mudata": "0.3.3",
+        "lightning": "2.6.6",
+        "torch": "2.14.0"
+      },
+      "verified_runtime_artifacts": 5
+    },
+    {
+      "model_id": "MultiVI",
+      "paradigm": "VAE (scvi-tools)",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "pypi:scvi-tools",
+      "git_sha_or_version": "scvi-tools==1.5.3",
+      "venv_path": ".venv/m2/scvi",
+      "implementation": "scvi.model._multivi.MULTIVI",
+      "source_or_weights_sha256": "aaa483b468817d1c69b5f694436a628f568b43102ed5f9b3223311313877739a",
+      "dependencies": {
+        "scvi-tools": "1.5.3",
+        "anndata": "0.12.7",
+        "mudata": "0.3.3",
+        "lightning": "2.6.6",
+        "torch": "2.14.0"
+      },
+      "verified_runtime_artifacts": 3
+    },
+    {
+      "model_id": "MEFISTO",
+      "paradigm": "Spatial GP (mofapy2)",
+      "provenance_tier": "official_external_package",
+      "repository_or_package": "pypi:mofapy2",
+      "git_sha_or_version": "mofapy2==0.7.5",
+      "venv_path": ".venv/m2/mefisto",
+      "implementation": "mofapy2.run.entry_point.entry_point",
+      "source_or_weights_sha256": "b8f4de43c7ea645402317f71652240a5506cff578ace424b4a417f4972006d63",
+      "dependencies": {
+        "mofapy2": "0.7.5",
+        "anndata": "0.12.7",
+        "torch": "2.14.0"
+      },
+      "verified_runtime_artifacts": 8
+    },
+    {
+      "model_id": "Nicheformer",
+      "paradigm": "Foundation Model",
+      "provenance_tier": "official_pretrained_foundation_model",
+      "repository_or_package": "huggingface:theislab/Nicheformer",
+      "git_sha_or_version": "0ba4ba162f9ad3d6c8b713761954c31be2fa69ed",
+      "venv_path": "/opt/miniconda3 (transformers + safetensors RAM loader)",
+      "implementation": "theislab/Nicheformer:modeling_nicheformer.NicheformerForMaskedLM",
+      "source_or_weights_sha256": "65fff02ac9bdd978cbb06b158a60d94ec59a96f30e706aed2c56d213d582e603",
+      "dependencies": {
+        "weights_filename": "model.safetensors",
+        "weights_bytes": 195851648,
+        "n_parameters": 48955252,
+        "dim_model": 512,
+        "nlayers": 12,
+        "nheads": 16,
+        "missing_keys": []
+      },
+      "verified_runtime_artifacts": 1
+    }
+  ]
+}

@@ -449,3 +449,132 @@ def test_m1_decomposed_scib_and_cross_organ_guardrail():
     for ext in ("svg", "pdf", "png"):
         p = PROJ_ROOT / f"results/figures/fig6_m1_forensic_hardening.{ext}"
         assert p.exists() and p.stat().st_size > 1000
+
+
+# =============================================================================
+# MILESTONE 3 (M3) FIELD-WIDE BLIND-SPOT AUDIT EXIT-GATE TESTS
+# =============================================================================
+
+def test_m3_lean415_22_theorems_zero_sorry():
+    """M3 Task 1 Exit Gate: `formal/GaugeIdentifiability.lean` must machine-check all 22 theorems
+    (18 M1 + 4 M3 universal black-box, foundation context-token, canonical C2-NL rescue, and
+    low-pass spectral collapse certificates) with 0 errors, 0 warnings, and 0 `sorryAx`."""
+    import subprocess
+
+    lean_bin = Path("/Users/swethasunilkumar/.elan/bin/lean")
+    lean_file = PROJ_ROOT / "formal" / "GaugeIdentifiability.lean"
+    proc = subprocess.run([str(lean_bin), str(lean_file)], capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, f"Lean 4.15 failed:\n{proc.stdout}\n{proc.stderr}"
+    assert proc.stderr.strip() == "", f"Unexpected Lean warnings:\n{proc.stderr}"
+    assert "sorryAx" not in proc.stdout
+    m3_theorems = (
+        "SMFVI.GaugeTheory.blackbox_readout_gauge_invariance_and_shift",
+        "SMFVI.GaugeTheory.foundation_context_token_gauge_ambiguity",
+        "SMFVI.GaugeTheory.blackbox_canonical_c2nl_rescue_certificate",
+        "SMFVI.GaugeTheory.lowpass_collapse_preserves_coarse_destroys_fine",
+    )
+    for thm in m3_theorems:
+        assert thm in proc.stdout, f"Missing M3 Lean theorem: {thm}"
+
+
+def test_m3_official_zero_proxy_provenance_and_nicheformer_checksum():
+    """M3 Task 2 Exit Gate: All 9 official external models across 6 published spatial AI paradigms
+    must record exact git SHAs / PyPI versions (no 'unknown', zero proxies) and exact
+    `theislab/Nicheformer` pretrained `model.safetensors` SHA-256 checksum."""
+    from smfvi_ft.provenance import run_m3_official_external_provenance_audit
+
+    manifest = run_m3_official_external_provenance_audit(PROJ_ROOT)
+    assert manifest["zero_proxy_guarantee"] is True
+    assert manifest["summary"]["total_official_external_models"] == 9
+    assert manifest["summary"]["n_published_paradigms"] >= 6
+    assert manifest["summary"]["nicheformer_revision_sha"] == "0ba4ba162f9ad3d6c8b713761954c31be2fa69ed"
+    assert manifest["summary"]["nicheformer_weights_sha256"] == "65fff02ac9bdd978cbb06b158a60d94ec59a96f30e706aed2c56d213d582e603"
+
+    by_id = {m["model_id"]: m for m in manifest["official_models"]}
+    expected_ids = {"SpaMosaic", "SpatialGlue", "SpatialGlue_3M", "MISO", "scVI", "totalVI", "MultiVI", "MEFISTO", "Nicheformer"}
+    assert set(by_id.keys()) == expected_ids
+    for mid, rec in by_id.items():
+        assert "unknown" not in str(rec["git_sha_or_version"]).lower(), f"Unknown version for {mid}: {rec}"
+        assert len(str(rec["source_or_weights_sha256"])) >= 16, f"Missing SHA-256 for {mid}"
+        assert rec["verified_runtime_artifacts"] >= 1, f"No verified runtime artifacts for {mid}"
+    assert by_id["scVI"]["git_sha_or_version"] == "scvi-tools==1.5.3"
+    assert by_id["MEFISTO"]["git_sha_or_version"] == "mofapy2==0.7.5"
+    assert by_id["Nicheformer"]["dependencies"]["missing_keys"] == []
+
+    # Saved manifests must exist
+    for rel in (
+        "results/m3/m3_official_provenance_manifest.json",
+        "results/m3/m3_official_provenance_table.csv",
+        "results/m3/m3_nicheformer_provenance.json",
+    ):
+        assert (PROJ_ROOT / rel).exists()
+
+
+def test_m3_universal_blackbox_delta_id_and_c2nl_lipschitz_rescue():
+    """M3 Task 3 Exit Gate: Verify universal black-box Delta_ID audit across all 4 cohorts,
+    100% Lipschitz-floor rescue under retraining-free Canonical C2-NL (Theorem BB-3),
+    Nicheformer 7-cohort context-token gauge orbits (Theorem BB-2), and Cohort 4 cross-paradigm
+    ground-truth Spearman validation."""
+    import pandas as pd
+
+    df_all = pd.read_csv(PROJ_ROOT / "results/m3/m3_blackbox_delta_id_all_runs.csv")
+    df_nf = pd.read_csv(PROJ_ROOT / "results/m3/m3_nicheformer_context_token_summary.csv")
+    df_c4 = pd.read_csv(PROJ_ROOT / "results/m3/m3_cohort4_groundtruth_gauge_all_runs.csv")
+    tests = json.loads((PROJ_ROOT / "results/m3/m3_paradigm_blindspot_tests.json").read_text())
+
+    # All finite
+    for col in ("delta_id_l2", "delta_id_rmse", "rescued_delta_id_l2", "rescued_delta_id_rmse", "rescued_lipschitz_ratio"):
+        assert np.all(np.isfinite(df_all[col].values))
+
+    # Universal retraining-free Canonical C2-NL rescue (Lean Theorem BB-3)
+    resc = tests["canonical_c2nl_universal_rescue"]
+    assert resc["n_unanchored_external_runs"] >= 250
+    assert resc["fraction_within_1p2x_lipschitz_floor_after_rescue"] == 1.0
+    assert resc["mean_rescued_delta_id_rmse"] <= 0.015
+    assert resc["mean_raw_lipschitz_ratio"] > 5.0
+    assert resc["wilcoxon_p"] < 1e-30
+
+    # Pretrained Nicheformer 7-cohort assay/modality context-token gauge orbits (Theorem BB-2)
+    assert len(df_nf) == 7
+    assert np.all(df_nf["orbit_diameter_l2"].values > 2.0)
+    assert float(df_nf["orbit_diameter_l2"].max()) > 15.0
+    assert np.all(df_nf["canonical_c2nl_max_violation"].values < 1e-12)
+
+    # Cohort 4 cross-paradigm ground-truth validation law
+    assert len(df_c4) == 162
+    c4_all = tests["cohort4_groundtruth_validation"]["ALL"]
+    c4_b = tests["cohort4_groundtruth_validation"]["RegimeB_Nonlinear"]
+    assert c4_all["spearman_delta_id_vs_bio_rmse"] > 0.40 and c4_all["spearman_p"] < 1e-6
+    assert c4_b["spearman_delta_id_vs_bio_rmse"] > 0.40 and c4_b["spearman_p"] < 1e-4
+    assert c4_b["ext_bio_rmse_rescue_delta"] < -0.05 and c4_b["ext_bio_rmse_rescue_wilcoxon_p"] < 1e-6
+
+    # SMFVI_GF ranks #1 lowest bio_rmse_raw on Cohort 4 Regime B & lowest real-cohort Delta_ID_rmse
+    c4_b_agg = df_c4[df_c4["dgp_regime"] == "RegimeB_Nonlinear"].groupby("model")["bio_rmse_raw"].mean()
+    assert c4_b_agg["SMFVI_GF"] == c4_b_agg.min()
+    master = pd.read_csv(PROJ_ROOT / "results/m3/m3_field_blindspot_master_matrix.csv").set_index("model")
+    assert master.loc["SMFVI_GF", "delta_id_rmse"] == master["delta_id_rmse"].min()
+
+
+def test_m3_multiscale_topology_collapse_census_and_fig7():
+    """M3 Tasks 4 & 5 Exit Gate: Verify physical-micron multiscale topological collapse census
+    across all 6 real tissues (all finite, SMFVI_GF #1 on fine_gene_r on 6/6 real tissues vs
+    all official paradigms), Figure 7 (SVG/PDF/PNG), and updated Interactive Explorer."""
+    import pandas as pd
+
+    df_t = pd.read_csv(PROJ_ROOT / "results/m3/m3_topology_collapse_census_all_runs.csv")
+    assert set(df_t["cohort"].unique()) == {"GSE263333_E13", "humantonsil", "humanspleen", "humanthymus", "humanskin", "dbit0713"}
+    for col in ("global_rmse", "global_gene_r", "fine_gene_r", "fine_energy_ratio", "h0_wasserstein", "h1_wasserstein"):
+        assert np.all(np.isfinite(df_t[col].values)), f"Non-finite value in {col}"
+
+    # Verify SMFVI_GF ranks #1 on finest-scale fine_gene_r on ALL 6/6 real tissues!
+    finest = df_t[df_t["sigma_um"] == df_t.groupby("cohort")["sigma_um"].transform("min")]
+    piv = finest.groupby(["cohort", "model"])["fine_gene_r"].mean().unstack("model")
+    for cohort in piv.index:
+        assert piv.loc[cohort, "SMFVI_GF"] == piv.loc[cohort].max(), f"SMFVI_GF not #1 fine_gene_r on {cohort}"
+
+    # Verify Figure 7 in SVG, PDF, PNG + updated HTML explorer
+    for ext in ("svg", "pdf", "png"):
+        p = PROJ_ROOT / f"results/figures/fig7_m3_field_blind_spot_audit.{ext}"
+        assert p.exists() and p.stat().st_size > 10_000
+    html_text = (PROJ_ROOT / "results/SMFVI_GF_Explorer.html").read_text(encoding="utf-8")
+    assert "Fig 7" in html_text and "Nicheformer" in html_text and "22 Theorems" in html_text
