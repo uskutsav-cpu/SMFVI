@@ -253,14 +253,16 @@ def maps(fig, data):
                               transform=fig.transFigure, lw=2.1, color=INK, solid_capstyle="butt"))
         fig.text(origin+width + .009, .1196, f"{scale} µm", size=8.7, color=MUTED)
     bar = fig.add_axes([.04, .070, .184, .011])
-    cb = fig.colorbar(matplotlib.cm.ScalarMappable(norm=NORM, cmap=CMAP), cax=bar,
-                      orientation="horizontal", ticks=[-1.5, 0, 1.5])
-    # Matplotlib rasterizes long color bars by default, even in vector output.
-    cb.solids.set_rasterized(False)
-    cb.solids.set_edgecolor("face")
-    cb.solids.set_linewidth(.20)
-    cb.outline.set_visible(False)
-    cb.ax.tick_params(length=0, pad=3, labelsize=8.4)
+    # Overlap opaque vector swatches to avoid rasterization and hairline seams.
+    bar.set(xlim=(NORM.vmin, NORM.vmax), ylim=(0, 1))
+    bar.set_xticks([NORM.vmin, 0, NORM.vmax])
+    bar.set_yticks([])
+    bar.spines["bottom"].set_visible(False)
+    bar.tick_params(length=0, pad=3, labelsize=8.4)
+    for i, color in enumerate(CMAP.colors):
+        left = i / CMAP.N
+        bar.add_patch(Rectangle((left, 0), 1 - left, 1, transform=bar.transAxes,
+                                facecolor=color, edgecolor="none", linewidth=0))
     fig.text(.04, .091, "Standardized expression", weight="bold", size=8.9)
     fig.text(.259, .088, "All maps use the same color limits. Fine-slide target counts enter only at scoring.",
              size=9.4, weight="bold")
