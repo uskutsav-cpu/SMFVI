@@ -1,15 +1,62 @@
-# SMFVI-GF for scverse and a 250,000-spot atlas
+# SMFVI-GF for scverse and atlas-scale checks
 
-SMFVI-GF 1.0.0 completed **20 full epochs on 250,000 synthetic spots in 204.385 s**,
-including graph construction, inference, a gauge audit and landmark persistent
-homology. Peak resident memory was **0.968 GiB** on an 8 GiB Apple M1. All four
-SMFVI-GF trials shared the machine with other workloads.
+[Combined Figure 11](../results/figures/fig11_m4b_atlas_scaling.pdf) · [Offline explorer](../results/SMFVI_GF_Explorer.html#tabM4b) · [Protocol](RELEASE_PROTOCOL.md) · [Replay CSV](../results/m4b_retime/m4b_atlas_scaling_runs.csv) · [Full replay and excluded attempts](../results/m4b_retime/m4b_atlas_scaling_stats.json)
 
-[Scaling figure (PDF)](../figures/fig_m4b_atlas_scaling.pdf) ·
-[SVG](../figures/fig_m4b_atlas_scaling.svg) ·
-[300 DPI PNG](../figures/fig_m4b_atlas_scaling.png) ·
-[Trial CSV](../results/m4b_atlas_scaling_runs.csv) ·
-[Full measurements](../results/m4b_atlas_scaling_stats.json)
+## Three measurements at 250,000 synthetic spots
+
+All three use the same seed, 500 genes, 32 proteins, 20 epochs, 5 million visits and 9,780 supported RFF-HSIC steps. The first two measurements at 250,000 spots were flagged for contention. The first unflagged replay at that size took 179.32 s at 1.232 GiB. Input and embedding hashes matched at all four GF sizes. Across six methods and four sizes, 11 workflows completed. The replay recorded 9 allocation guards, 1 host-pressure stop and 3 timeouts.
+
+| Series | Wall time (s) | Peak RSS (GiB) | Launch load | Other active Python, peak | Flagged |
+|---|---:|---:|---:|---:|---|
+| Pilot | 224.33 | 0.834 | 4.86 | 3 | Yes |
+| Guarded | 204.38 | 0.968 | 5.56 | 3 | Yes |
+| Quiet replay | 179.32 | 1.232 | 1.87 | 0 | No |
+
+The [pilot](../results/m4b_gf_replay.json), [guarded measurements](../results/m4b_atlas_scaling_stats.json) and [earlier stops](../results/m4b_host_stops.json) remain intact. A guard, timeout or interrupted job is never a completed runtime. The pilot SpaMosaic 250k manual interruption has no completed record. Across the guarded matrix 22 of 24 cells were flagged, including all GF cells. The guarded matrix had 11 completions, 9 G, 3 P and 1 T.
+
+## Idle-gated replay
+
+| Method | 5k | 25k | 100k | 250k |
+|---|---:|---:|---:|---:|
+| SMFVI-GF | 6.31 | 20.00 | 77.44 | 179.32 |
+| Original SMFVI | 2.14 | G | G | G |
+| MEFISTO | 50.45 | G | G | G |
+| SpaMosaic | 13.23 | 67.22 | T | P |
+| SpatialGlue | 10.35 | G | G | G |
+| scVI | 25.87 | 125.89 | T | T |
+
+Values are workflow seconds. **G** is an allocation preflight beyond 8 GiB. **P** marks system-wide memory pressure. **T** is the 180 s external process deadline. These reflect resource limits and different workloads. The [archived CSV](../results/m4b_atlas_scaling_runs.csv) retains the earlier trial flags. No stopped duration was used to estimate a speed advantage.
+
+One worker ran at a time. The first unflagged outcome per cell was retained, including stops. The JSON includes the exact-HSIC oracle and 20 excluded attempts. Launch required ten quiet samples. Other Python CPU usage of at least 0.05 seconds per sampling interval or launch load at least eight triggered exclusion. This operational definition of solo cannot exclude all background tasks. Controller waiting time includes pauses between trials while preparing other release checks. Darwin kernel RSS is measured in bytes. At 250k the release worker recorded 1323122688 and wait4 recorded 1323122688. Divide their maximum by 2³⁰.
+
+The benchmark worker remained byte-identical. Adding the M5b registered head changed the engine file digest. The [release audit](../results/release_audit.json) checks input and embedding bytes, epochs, visits, model settings, finite perturbation diagnostics, C2-NL and landmark persistence. The 250k runs used 512 landmarks with 511 finite H₀ and 323 finite H₁ bars.
+
+## Measured tissue checks
+
+[Two breast sections](../results/real_gate/xenium.json) supplied 125,000 cells each and 377 shared genes. An [earlier pressure stop](../results/real_gate/xenium_host_stop_01.json) occurred after 194.37 s at 0.692 GiB with warning pressure and 263.7 MiB recent host swap growth. The retry took 177.73 s (176.84 s fit, 183.39 s total process), 1.019 GiB, with contention. All 250,000 rows passed C2-NL, maximum 2.38 × 10⁻⁷, maximum technical effect 0.000185 and finite perturbation RMSE 0.01375.
+
+**The fitted model was unstable.** The execution criterion passed, while the training loss rose from 1.38 to 1,642,688. A [post hoc repeat](../results/xenium_loss_audit.json) reproduced the input, embedding and training summary exactly. The alignment term jumped in epoch 8 and dominated epoch 20. No claim of convergence or biological accuracy follows. The first diagnostic instrumentation attempt exited before completing the first optimizer update because PyTorch wrapped that call. The corrected observer locates the training frame. The underlying training code remained unchanged.
+
+[RNA-to-protein alignment](../results/real_gate/protein.json) took 19.01 s across four sections (40.67 s total process), peak 0.546 GiB, with contention. The criterion passed for all 282 channels considered together within each section. Single-level centring is trivial. RNA was available at test locations. The readout used spatially held-out protein labels and local shuffles.
+
+| Section | GF | RNA PCA | Coordinates + depth | Shuffle 95% |
+|---|---:|---:|---:|---:|
+| Skin | 0.152 | 0.116 | 0.151 | 0.058 |
+| Spleen | 0.069 | 0.129 | 0.155 | 0.029 |
+| Thymus | 0.131 | 0.124 | 0.125 | 0.035 |
+| Tonsil | 0.078 | 0.084 | 0.088 | 0.044 |
+
+Reproduce using the local processed inputs referenced in the [M5 manifest](../results/m5/input_manifest.json). Use separate output paths. These commands do not fetch or redistribute measurements.
+
+```sh
+python release/release_real_gate.py --mode xenium --atlas "$ATLAS" --out scratch/tissue
+python release/release_real_gate.py --mode protein --input data/m2_input --out scratch/tissue
+python release/xenium_loss_audit.py --atlas "$ATLAS" --out scratch/loss.json
+```
+
+## Merged wheel
+
+The [release receipt](../results/release_install_verification.json) supersedes the branch-only installation check below. The merged wheel SHA-256 is `93e697378af4e9214fd34ea32f42ea93359ab9fe012423918b3441f189395be1`. Both tutorials ran against the installed build. The distribution includes the M5 modules used by the registered head.
 
 ## Ten-line quickstart
 
@@ -62,7 +109,7 @@ The audit reads the stored report or fits an unannotated table in memory.
 Use `--refit` after changing the data or fit settings. The command does not
 write to the input file.
 
-## Scaling on a shared Mac
+## Archived guarded scaling on a shared Mac
 
 Each completed cell gives **wall seconds / peak GiB**. The last column gives
 the log-log slopes for time (α) and RSS (β) from completed sizes only. Two
@@ -117,7 +164,7 @@ under load. The slopes do not establish asymptotic complexity or accuracy. Fixed
 macOS memory compression affect RSS. The O(N) and O(N²) reference lines
 start at 0.373 GiB at 5k.
 
-## What ran at 250,000 spots
+## What ran at 250,000 spots in the guarded series
 
 | Phase | Seconds |
 |---|---:|
@@ -176,16 +223,16 @@ SpaMosaic attempt. Only system-interrupted trials were retried in the
 guarded series. [Earlier stops](../results/m4b_host_stops.json) are separate
 from the 24 reported observations.
 
-### Wheel receipt and commands
+### Historical wheel and current commands
 
-The [installation receipt](../results/m4b_install_verification.json) verifies
+The [pre-merge installation receipt](../results/m4b_install_verification.json) verifies
 `smfvi_gf-1.0.0-py3-none-any.whl` in an isolated Python 3.13.13 environment
 from `/tmp` with `PYTHONPATH` unset. CSR, CSC and dense float32 produced finite
 128 × 16 embeddings and 128 × 40 reconstructions. H5AD round-trip, duck-typed and
 official SpatialData 0.9.1, `pip check` and all three CLI commands passed.
 The verifier removed the external environment and build products.
 
-Wheel SHA-256 is `53fd5bca21e373cfde8158951725975e1e282e354d4d2e1c77e05d3de1b7ce82`.
+Pre-merge wheel SHA-256 was `53fd5bca21e373cfde8158951725975e1e282e354d4d2e1c77e05d3de1b7ce82`.
 
 From a clean checkout, install the build requirements, then use the
 existing verified M2 environments. The wheel build disables index access.
@@ -199,13 +246,16 @@ python m4b_verify_install.py --spatialdata
 python -m pip install '.[dev,topology]'
 export M4B_M2_ENV=/path/to/.venv/m2
 python m4b_atlas_scaling_benchmark.py
-python m4b_generate_fig.py
+python scripts/submission_figures.py
 ```
 
-For a later solo run, use `python m4b_atlas_scaling_benchmark.py --retime-only`.
-It checks input fingerprints and SMFVI-GF settings against the previous
-measurements before replacing the CSV and JSON. Regenerate the figure and
-refresh the numeric tables after retiming.
+To replay the release selection, run the following on a quiet machine. Use a separate destination to preserve published evidence. Add `--resume` for interrupted work under the identical code and protocol. Back up temporary trial logs before starting a fresh controller.
+
+```sh
+python m4b_atlas_scaling_benchmark.py --retime-only --idle-seconds 10 --output-dir scratch/new_replay
+```
+
+The release uses `results/m4b_retime` by default. Historical measurements remain unchanged. Avoid regenerating the historical figure. Use `scripts/submission_figures.py` to plot the combined result.
 
 ### Verification on the M4b branch
 

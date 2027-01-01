@@ -1,0 +1,65 @@
+#m4b {--ink:#152f3b;--sub:#455c67;--teal:#006955;--edge:#d8e3e4;--red:#933e24;
+  font:15px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;
+  font-variant-numeric:tabular-nums}
+#m4b .atlas-top,#m4b #atlas-body,#m4b .atlas-bottom {padding:24px 32px}
+#m4b .atlas-top {padding-bottom:8px}
+#m4b .eyebrow {text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:750;color:var(--teal)}
+#m4b h2,#m4b h3,#m4b p {margin:0}
+#m4b h2 {font:normal clamp(26px,3.2vw,38px)/1.17 Georgia,serif;margin:8px 0}
+#m4b h3 {font-size:17px;line-height:1.35;margin:0 0 6px}
+#m4b p {max-width:93ch;color:var(--sub);font-size:14px;margin-bottom:8px}
+#m4b .atlas-nav,#m4b .atlas-controls,#m4b .atlas-bottom {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#m4b .atlas-nav {padding:0 32px;border-bottom:1px solid var(--edge);gap:20px}
+#m4b .atlas-controls {margin-bottom:14px;justify-content:space-between}
+#m4b .atlas-bottom {align-items:flex-end;background:#f4f7f8;border-top:1px solid var(--edge)}
+#m4b label {font-size:12px;display:grid;gap:4px;min-width:0;font-weight:650;color:var(--sub)}
+#m4b select,#m4b button {font:inherit;font-size:14px;cursor:pointer;min-height:40px;max-width:100%;
+  background:white;border:1px solid #b4c6c8;border-radius:6px;color:var(--ink);padding:6px 12px}
+#m4b select {width:100%;min-width:0;font-weight:450}
+#m4b button:hover,#m4b select:hover {color:var(--teal);border-color:var(--teal)}
+#m4b .atlas-nav button {border:none;border-bottom:3px solid transparent;border-radius:0;
+  font-weight:600;padding:10px 0;color:var(--sub)}
+#m4b .atlas-nav button[aria-pressed=true] {color:var(--teal);border-color:var(--teal)}
+#m4b :focus-visible {outline:3px solid #b06100;outline-offset:2px}
+#m4b .matrix {display:grid;grid-template-columns:minmax(100px,1.35fr) repeat(4,minmax(0,1fr));gap:4px;
+  align-items:stretch;margin-bottom:14px}
+#m4b .matrix span {font-weight:600;padding:8px 4px;align-self:center;font-size:13px}
+#m4b .matrix span:not(:first-child) {text-align:center}
+#m4b .matrix .rowhead {text-align:left!important;overflow-wrap:anywhere}
+#m4b .matrix button {display:grid;align-content:center;justify-items:center;padding:6px 0;
+  background:#f1f7f6;border-color:transparent;line-height:1.3;min-height:54px;font-size:14px}
+#m4b .matrix button small {font-size:12px}
+#m4b .matrix button.stop {background:#fcf2ec;color:var(--red)}
+#m4b .matrix button:hover {border-color:var(--teal)}
+#m4b .matrix button[aria-pressed=true],#m4b #atlas-download,#m4b .atlas-save {background:var(--teal);color:white}
+#m4b .paired {display:grid;grid-template-columns:minmax(0,1.72fr) minmax(285px,1fr);gap:20px}
+#m4b .sheet {border:1px solid var(--edge);border-radius:8px;padding:17px 20px;min-width:0}
+#m4b .tint {background:#f4f8f8}
+#m4b .wide {margin-top:16px}
+#m4b .number {font:normal 31px/1.4 Georgia,serif;color:var(--teal);margin-bottom:5px}
+#m4b .foot {font-size:12px;line-height:1.5;margin:4px 0}
+#m4b .stop-flag {color:var(--red);font-weight:600}
+#m4b dl {margin:10px 0}
+#m4b dl div {padding:5px 0;display:flex;justify-content:space-between;gap:5px;border-top:1px solid var(--edge);font-size:13px}
+#m4b dt {color:var(--sub)}
+#m4b dd {text-align:right;margin:0;font-weight:600}
+#m4b code {overflow-wrap:anywhere;font-size:11px;line-height:1.25;display:block;color:var(--sub)}
+#m4b table {width:100%;border-collapse:collapse;margin-bottom:10px;font-size:13px}
+#m4b td,#m4b th {text-align:right;white-space:normal;padding:8px 6px;border-bottom:1px solid var(--edge);color:var(--ink)}
+#m4b th {background:#edf4f4;position:static;cursor:default;font-weight:600}
+#m4b td:first-child,#m4b th:first-child {text-align:left}
+#m4b img {width:100%;display:block;margin:0 auto;max-width:960px}
+@media(max-width:960px) {#m4b .paired {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px) {
+  #m4b .atlas-top,#m4b #atlas-body,#m4b .atlas-bottom {padding:14px 12px}
+  #m4b .atlas-nav {padding:0 12px;gap:12px}
+  #m4b .atlas-nav button {font-size:12px}
+  #m4b .sheet {padding:12px 10px}
+  #m4b .matrix {grid-template-columns:minmax(62px,1.3fr) repeat(4,minmax(0,1fr));gap:3px}
+  #m4b .matrix span,#m4b .matrix button,#m4b .matrix button small {font-size:11px;padding:3px 0}
+  #m4b table {font-size:11px;table-layout:fixed}
+  #m4b td,#m4b th {padding:6px 2px;overflow-wrap:anywhere}
+  #m4b td:first-child,#m4b th:first-child {width:24%}
+  #m4b .atlas-bottom label {width:100%}
+  #m4b p {font-size:13px}
+}

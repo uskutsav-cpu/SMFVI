@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the small submission evidence ledger without rerunning or altering past analyses.
 
-Usage: python scripts/release_evidence.py [--check]
+Usage: python release/release_evidence.py [--check]
 Only Python's standard library is required. The frozen inputs are read-only.
 """
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a self-contained, interactive HTML Results Explorer (`results/SMFVI_GF_Explorer.html`)
-unifying publication figures, the M2, M4a, M5, M5b and M6 experiments, filterable tables, Lean 4 verified
+unifying publication figures, the M2, M4a, M4b, M5, M5b and M6 experiments, filterable tables, Lean 4 verified
 identifiability proofs, and Phase 0-4 diagnostic findings.
 """
 
@@ -60,11 +60,13 @@ def df_to_html_table(df: pd.DataFrame, table_id: str, float_fmt: str = "{:.4f}")
 def build_explorer():
     from m2_explorer import fragment
     from m4a_explorer import fragment as m4a_fragment
+    from m4b_explorer import fragment as m4b_fragment
     from m5_explorer import fragment as m5_fragment
     from m5b_explorer import fragment as m5b_fragment
     from m6_explorer import fragment as m6_fragment
     official_m2 = fragment()
     sparse_m4a = m4a_fragment()
+    atlas_m4b = m4b_fragment()
     transfer_m5 = m5_fragment()
     registered_m5b = m5b_fragment()
     clinical_m6 = m6_fragment()
@@ -208,13 +210,13 @@ def build_explorer():
   input.filter {{ background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 280px; margin-bottom: 8px; font-size: 13px; }}
   pre {{ background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12px; color: #a7f3d0; max-height: 520px; }}
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #064e3b; color: #6ee7b7; margin-left: 8px; }}
-  body:has(#tab9.active, #tabM4a.active, #tabM5.active, #tabM5b.active, #tabM6.active) .kpis {{ display:none; }}
-  #tab9, #tabM4a, #tabM5, #tabM5b, #tabM6 {{ border-radius:10px;overflow:hidden; }}
+  body:has(#tab9.active, #tabM4a.active, #tabM4b.active, #tabM5.active, #tabM5b.active, #tabM6.active) .kpis {{ display:none; }}
+  #tab9, #tabM4a, #tabM4b, #tabM5, #tabM5b, #tabM6 {{ border-radius:10px;overflow:hidden; }}
   nav button:focus-visible {{ outline:3px solid #facc15;outline-offset:2px; }}
   @media(max-width:760px) {{
     header {{ padding:14px 16px; }}
     header h1 {{ font-size:17px; }}
-    body:has(#tabM4a.active, #tabM5.active, #tabM5b.active, #tabM6.active) header p {{ display:none; }}
+    body:has(#tabM4a.active, #tabM4b.active, #tabM5.active, #tabM5b.active, #tabM6.active) header p {{ display:none; }}
     nav {{ position:static;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px; }}
     nav button {{ white-space:nowrap;padding:8px 10px; }}
     main {{ padding:12px 6px 30px; }}
@@ -224,21 +226,22 @@ def build_explorer():
 </head>
 <body>
 <header>
-  <h1>SMFVI × Feature Topology</h1>
-  <p>Spatial multi-omics reconstruction, gauge identifiability and biological preservation. M5 tests hidden-gene transfer across spatial scales. M6 compares osteosarcoma tissue sites and tests frozen scores in two independent cohorts. Earlier figures retain their original model IDs and comparators.</p>
+  <h1>SMFVI-GF · Spatial multi-omics research explorer</h1>
+  <p>Compare a gauge constraint with measured prediction, scaling and transfer. Figure numbers identify the repository originals. The clinical results include the null survival tests.</p>
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="val">-{did_red:.1f}%</div><div class="lbl">Identifiability Gap &Delta;<sub>ID</sub> Shrinkage (22 Lean 4.15 Theorems)</div></div>
-  <div class="kpi"><div class="val">{m3_resc['n_unanchored_external_runs']}/{m3_resc['n_unanchored_external_runs']}</div><div class="lbl">Official External Runs Rescued to Lipschitz Floor (W p={m3_resc['wilcoxon_p']:.1e})</div></div>
-  <div class="kpi"><div class="val">&rho;={m3_c4_all['spearman_delta_id_vs_bio_rmse']:+.3f}</div><div class="lbl">Cross-Paradigm &Delta;<sub>ID</sub> vs. True Neutral Bio RMSE (p={m3_c4_all['spearman_p']:.1e})</div></div>
-  <div class="kpi"><div class="val">6 / 6</div><div class="lbl">Real Tissues Where SMFVI-GF Ranks #1 on r &amp; Fine r<sub>fine</sub> vs. All Official SOTA</div></div>
+  <div class="kpi"><div class="val">-{did_red:.1f}%</div><div class="lbl">Change in the finite gap probe vs. double-zero (Phase 4)</div></div>
+  <div class="kpi"><div class="val">{m3_resc['n_unanchored_external_runs']}/{m3_resc['n_unanchored_external_runs']}</div><div class="lbl">Pooled readouts within the projected probe budget</div></div>
+  <div class="kpi"><div class="val">&rho;={m3_c4_all['spearman_delta_id_vs_bio_rmse']:+.3f}</div><div class="lbl">Pooled simulated runs · gap vs. biological RMSE</div></div>
+  <div class="kpi"><div class="val">6 / 6</div><div class="lbl">M3 tissues with highest spatial and fine r under the audited readouts</div></div>
   <div class="kpi"><div class="val">-{rb_lift:.1f}%</div><div class="lbl">Regime B Nonlinear Bio RMSE vs. Linear Ridge ({rb_gf_bio:.3f} vs {rb_ri_bio:.3f})</div></div>
-  <div class="kpi"><div class="val">0 sorry</div><div class="lbl">22 Lean 4.15 Affine, Nonlinear &amp; Black-Box Gauge Certificates</div></div>
+  <div class="kpi"><div class="val">43</div><div class="lbl">Lean 4.15 results · 22 gauge and 21 resolution</div></div>
 </div>
 
 <nav aria-label="Milestones and figures">
-  <button class="active" onclick="showTab('tabM4a', this)">Fig 8 · M4a sparse diffusion</button>
+  <button class="active" id="navM4a" onclick="showTab('tabM4a', this)">Fig 10 · M4a sparse diffusion</button>
+  <button id="navM4b" onclick="showTab('tabM4b', this)">Fig 11 · M4b atlas scaling</button>
   <button id="navM5" onclick="showTab('tabM5', this)">Fig 8 · M5 gene transfer</button>
   <button id="navM5b" onclick="showTab('tabM5b', this)">Fig 8b · Registered coarsening</button>
   <button id="navM6" onclick="showTab('tabM6', this)">Fig 9 · M6 osteosarcoma</button>
@@ -256,6 +259,9 @@ def build_explorer():
 <main>
   <section id="tabM4a" class="tab active">
     {sparse_m4a}
+  </section>
+  <section id="tabM4b" class="tab">
+    {atlas_m4b}
   </section>
   <section id="tabM5" class="tab">
     {transfer_m5}
@@ -280,6 +286,7 @@ def build_explorer():
   <section id="tab2" class="tab">
     <div class="card">
       <h2>Figure 2 · Continuous Gauge Orbit, &Delta;<sub>ID</sub> Audit &amp; Synthetic Confounding Benchmark</h2>
+      <p>This historical figure measures a finite perturbation search. A small gap cannot exclude larger admissible shifts. The exact result requires a common reference bank, weights and observational support.</p>
       <div class="fig-box"><img src="{figs['fig2']}" alt="Figure 2"/></div>
       <h3>45-Run Paired Synthetic Confounding Summary (5 Seeds × 3 Worlds × 3 Regimes, Zero Test Leakage)</h3>
       <input class="filter" placeholder="Filter models..." oninput="filterTable('tbl_syn', this.value)"/>
@@ -347,7 +354,9 @@ def build_explorer():
 
   <section id="tab8" class="tab">
     <div class="card">
-      <h2>Figure 7 · Milestone 3 Field-Wide Blind-Spot Audit Across Published 2024–2026 Spatial AI Paradigms (Zero Proxies)</h2>
+      <h2>Figure 7 · M3 downstream readout audit</h2>
+      <p>The archived figure pools 258 runs of nine external representations with 18 runs of a local nuisance model. All 276 projected readouts were within 0.015 RMSE. Nine had a larger gap after projection. The probes use different observation supports. They measure finite perturbations to fitted readouts and cannot establish identifiability of the original encoders.</p>
+      <p>Across the external simulations, projection worsened mean biological RMSE in the linear regime (0.724 to 0.752) and improved it in the nonlinear regime (1.033 to 0.978). The pooled rank correlation above combines repeated fits.</p>
       <div class="fig-box"><img src="{figs['fig7']}" alt="Figure 7"/></div>
       <h3>Master Field-Wide Blind-Spot Matrix (Real Cohorts 1–3: Black-Box &Delta;<sub>ID</sub> &amp; Finest-Scale Topology T(&sigma;<sub>min</sub>, &delta;))</h3>
       <input class="filter" placeholder="Filter paradigms or models..." oninput="filterTable('tbl_m3_master', this.value)"/>
@@ -388,7 +397,7 @@ function showTab(id, btn) {{
   }});
   document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  if (id === 'tabM5' || id === 'tabM5b' || id === 'tabM6') {{
+  if (id.startsWith('tabM') || id === 'tab9') {{
     const section = document.getElementById(id);
     const nav = btn.closest('nav');
     const clearance = getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight + 24 : 12;
@@ -400,10 +409,26 @@ function showTab(id, btn) {{
 document.querySelectorAll('body > nav > button').forEach(b =>
   b.setAttribute('aria-pressed', String(b.classList.contains('active'))));
 function openTransferFromLink() {{
+  if (location.hash === '#tabM4a') showTab('tabM4a', document.getElementById('navM4a'));
+  if (location.hash === '#tabM4b') showTab('tabM4b', document.getElementById('navM4b'));
+  if (/^#tab[1-9]$/.test(location.hash)) {{
+    const key = location.hash.slice(1);
+    const target = Array.from(document.querySelectorAll('body > nav > button'))
+      .find(b => b.getAttribute('onclick').includes("'" + key + "'"));
+    if (target) showTab(key, target);
+  }}
   if (location.hash === '#tabM5') showTab('tabM5', document.getElementById('navM5'));
   if (location.hash === '#tabM5b') showTab('tabM5b', document.getElementById('navM5b'));
   if (location.hash === '#m6' || location.hash === '#tabM6') showTab('tabM6', document.getElementById('navM6'));
 }}
+document.querySelectorAll('body > nav > button').forEach(button => {{
+  const key = button.getAttribute('onclick').split("'")[1];
+  button.setAttribute('aria-controls', key);
+  button.addEventListener('click', () => {{
+    // Preserve a shareable location, including when opened over file://.
+    try {{ history.replaceState(null, '', '#' + key); }} catch {{ location.hash = key; }}
+  }});
+}});
 window.addEventListener('hashchange', openTransferFromLink);
 openTransferFromLink();
 function filterTable(tid, q) {{
