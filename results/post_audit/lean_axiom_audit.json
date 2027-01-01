@@ -1,0 +1,202 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "core_locked_theorems": 43,
+  "lean_version": "Lean (version 4.15.0, arm64-apple-darwin23.6.0, commit 11651562caae, Release)",
+  "separation_extension_theorems": 9,
+  "sources": {
+    "GaugeIdentifiability.lean": {
+      "count": 22,
+      "declarations": {
+        "SMFVI.GaugeTheory.blackbox_canonical_c2nl_rescue_certificate": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.blackbox_readout_gauge_invariance_and_shift": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.canonical_projection_gauge_invariant_and_idempotent": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.continuous_tech_gauge_neutral_shift": [],
+        "SMFVI.GaugeTheory.continuous_tech_gauge_obs_invariant": [],
+        "SMFVI.GaugeTheory.foundation_context_token_gauge_ambiguity": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.gauge_fixed_exact_identifiability": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.injective_link_lifts_identifiability": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.latent_diffeomorphism_gauge_invariance": [],
+        "SMFVI.GaugeTheory.latent_diffeomorphism_neutral_distortion": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.lowpass_collapse_preserves_coarse_destroys_fine": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.marginal_anchor_allows_spatial_distortion": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.marginal_anchor_fixes_spatial_mean": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.mixing_gauge_nonidentifiable_int": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.nonlinear_gauge_group_laws": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.nonlinear_gauge_obs_invariant_and_shift": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.nonlinear_gauge_obs_invariant_general": [],
+        "SMFVI.GaugeTheory.nonlinear_lipschitz_stability_bound": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.separable_interaction_satisfies_c2nl": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.shift_gauge_nonidentifiable_int": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.weighted_nonlinear_exact_identifiability": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.GaugeTheory.zero_mean_anchor_necessary": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "sha256": "16e6e1ff7758f23d8fe224dd1c1385752b9b5d0543535a0ac7dee7e49e23ebd5"
+    },
+    "HierarchySeparation.lean": {
+      "count": 9,
+      "declarations": {
+        "SMFVI.HierarchySeparation.gauge_fixed_postprocessing_cannot_cure_fiber_ambiguity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.operator_certificate_without_source_feasibility_insufficient": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.source_feasibility_necessary_for_model_class": [],
+        "SMFVI.HierarchySeparation.strictly_gauge_fixed_satisfies_all_c2nl": [
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.three_tier_hierarchy_strict_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.tier1_and_tier2_do_not_imply_tier3_transfer": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.tier1_does_not_imply_tier2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.tier1_off_support_nonidentifiability": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.HierarchySeparation.tier1_reference_weight_dependence": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "sha256": "b8efe8c061430190425e55dec9be1d18774197d3bb6213030439dbf277d81f71"
+    },
+    "IdentifiabilityResolution.lean": {
+      "count": 21,
+      "declarations": {
+        "SMFVI.Resolution.blind_direction_no_decoder": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.critical_budget_monotone": [],
+        "SMFVI.Resolution.decoder_iff_identifiable": [
+          "Classical.choice"
+        ],
+        "SMFVI.Resolution.identifiability_resolution_phase_transition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.inner_inverse_residual_iff": [],
+        "SMFVI.Resolution.joint_observation_iff": [],
+        "SMFVI.Resolution.kernel_criterion": [],
+        "SMFVI.Resolution.linear_dimension_obstruction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.linear_operator_error_budget": [],
+        "SMFVI.Resolution.multiband_iff": [
+          "Quot.sound"
+        ],
+        "SMFVI.Resolution.nested_threshold_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.postprocessing_preserves_ambiguity": [],
+        "SMFVI.Resolution.redundant_overlap_fails": [
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.refinement_monotone": [],
+        "SMFVI.Resolution.resolution_coverage_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.sharp_critical_overlap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.sharp_noisy_block_threshold": [],
+        "SMFVI.Resolution.spatial_band_iff": [
+          "Quot.sound"
+        ],
+        "SMFVI.Resolution.square_block_threshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "SMFVI.Resolution.transfer_stability": [],
+        "SMFVI.Resolution.two_world_lower_bound": []
+      },
+      "sha256": "374ce6aef3a22f74063f379e6d2c254072dbba247d0e3dfaadf44f903150c770"
+    }
+  },
+  "status": "post_audit_formal_extension",
+  "total_theorems": 52,
+  "warnings": 0,
+  "warnings_as_errors": true
+}

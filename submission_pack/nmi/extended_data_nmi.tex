@@ -1,0 +1,146 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm,top=22mm,bottom=20mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\setmainfont{Helvetica Neue}
+\setsansfont{Helvetica Neue}
+\setmonofont[Scale=0.78]{Menlo}
+\setlength{\emergencystretch}{2.5em}
+\definecolor{ink}{HTML}{142F41}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{4A6475}
+\definecolor{rulegray}{HTML}{D5DFE4}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=teal,
+  linkcolor=teal,
+  pdftitle={Extended Data | Separating decoder identifiability, measurement recovery and biological transfer in spatial multi-omics}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}EXTENDED DATA}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}THREE-TIER SPATIAL IDENTIFIABILITY FRAMEWORK \quad|\quad NATURE MACHINE INTELLIGENCE SUBMISSION}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}SMFVI / smfvi\_audit \quad\textbullet\quad v1.0.0-nmi-submission}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\sffamily\bfseries\large\color{teal}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{ink}}{}{0pt}{}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+
+{\raggedright\sffamily\bfseries\fontsize{16}{19}\selectfont\color{ink}
+Extended Data Figures and Historical Manifest Mapping\par}
+\vspace{4pt}
+{\sffamily\normalsize\color{muted}
+Accompanying \emph{Separating decoder identifiability, measurement recovery and biological transfer in spatial multi-omics}\par}
+\vspace{4pt}
+Utsav Sunil Kumar \quad\textbullet\quad Repository tag \texttt{v1.0.0-nmi-submission}
+
+\vspace{8pt}
+\section{Unambiguous Journal-to-Repository Figure Manifest}
+
+Historical repository artifacts use milestone-specific disk filenames (\texttt{m2\_*}, \texttt{fig7}, \texttt{fig8}, \texttt{fig8b}, \texttt{fig9}, \texttt{fig10}, \texttt{fig11}) frozen by SHA-256 checksums (\texttt{m4a/frozen.sha256}, \texttt{m5/SHA256SUMS}, \texttt{m5b/SHA256SUMS}, \texttt{m6/SHA256SUMS}). The table below maps every journal display item to its immutable source path without altering any frozen file on disk.
+
+\vspace{2pt}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.11}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{25mm}>{\raggedright\arraybackslash}p{49mm}>{\raggedright\arraybackslash}p{89mm}@{}}
+\toprule
+\textbf{Journal ID} & \textbf{Source Artifact} & \textbf{Scope and Provenance Note} \\
+\midrule
+Main Fig.\ 1 & \texttt{figures/Fig1\_NMI.pdf} & Three-tier hierarchy schematic, M1 linear vs.\ multiplicative confounding (45 pairs each), M3 258-probe audit across 9 external models, and biological RMSE before vs.\ after C2-NL projection. \\
+Main Fig.\ 2 & \texttt{figures/Fig2\_NMI.pdf} & 12-section paired masked RNA contrasts (20/20 GF wins, Holm $P=0.00977$), four-organ marker $R^2$ vs.\ biology retention, and fine-band $H_1$ Wasserstein topology trade-off. \\
+Main Fig.\ 3 & \texttt{figures/Fig3\_NMI.pdf} & Synthetic scaling (5k--250k spots; 179.32 s / 1.232 GiB quiet launch), 6-method stop matrix (G/P/T), real 250k Xenium alignment explosion + labeled post-audit stabilized trace, and withheld 282-channel protein alignment. \\
+Main Fig.\ 4 & \texttt{figures/Fig4\_NMI.pdf} & Sharp mode-deficit transition $m_\star=\max(0,r-c)$ on $4\times 4$ blocks + conditioning inset, minimum source noise across 375 unregistered designs (0/18,000 feasible), and 6-specimen unregistered spatial $r$. \\
+Main Fig.\ 5 & \texttt{figures/Fig5\_NMI.pdf} & Registered $2\times 2$ and $3\times 3$ coarsening spatial $r$ and paired contrasts (0/25,200 source-feasible; Original SMFVI led all 6 rows; Holm $P=0.1875$) and held-out native expression maps with 250\,$\mu$m scale bars. \\
+Main Fig.\ 6 & \texttt{figures/Fig6\_NMI.pdf} & GSE293065 site AUC and 25-section state ARI comparing earlier, canonical, and labeled post-audit regularized Laplacian ($L_{\mathrm{reg}}$), plus locked survival forest plots (TARGET-OS, GSE21257) and 5-year metastasis AUC. \\
+\midrule
+Extended Data Fig.\ 1 & \texttt{results/figures/}\allowbreak\texttt{m2\_reconstruction.pdf} & Immutable M2A figure: section-level masked RNA reconstruction, paired differences and bootstrap intervals across 12 primary sections. \\
+Extended Data Fig.\ 2 & \texttt{results/figures/}\allowbreak\texttt{m2\_marker\_maps.pdf} & Immutable M2B figure: measured and predicted spatial RNA maps for held-out E13 embryo markers. \\
+Extended Data Fig.\ 3 & \texttt{results/figures/}\allowbreak\texttt{m2\_integration.pdf} & Immutable M2C figure: biological conservation and batch mixing across fully observed integration cohorts. \\
+Extended Data Fig.\ 4 & \texttt{results/figures/}\allowbreak\texttt{m2\_patients.pdf} & Immutable M2D figure: within-section spatial holdouts across patient groups (distinct from held-patient site transfer). \\
+Extended Data Fig.\ 5 & \texttt{results/figures/}\allowbreak\texttt{fig10\_m4a\_sparse\_scaling.pdf} & Immutable M4a operator figure (repository Fig.\ 10; retired \texttt{fig8\_m4a} label): CSR graph construction, Chebyshev heat scaling to 100k spots, accuracy vs.\ \texttt{expm\_multiply}, and four-organ preservation. \\
+Extended Data Fig.\ 6 & \texttt{figures/}\allowbreak\texttt{fig\_m4b\_atlas\_scaling.pdf} & Immutable M4b original guarded synthetic scaling matrix (all four GF cells contended) with RSS and censored outcomes. \\
+Extended Data Fig.\ 7 & \texttt{results/figures/}\allowbreak\texttt{fig7\_m3\_field\_blind\_spot\_audit.pdf} & Immutable M3 field-wide audit summary covering black-box $\Delta_{\mathrm{ID}}$, Nicheformer context-token orbits, and multiscale topology collapse census. \\
+Extended Data Fig.\ 8 & \texttt{results/figures/}\allowbreak\texttt{fig9\_m6\_osteosarcoma.pdf} & Immutable M6 osteosarcoma summary: matched primary/lung sections, Kaplan--Meier survival curves, metastasis ROC, and 1,000-draw expression-matched null controls. \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\section{Formal Verification Inventory (Lean 4.15.0)}
+
+{\footnotesize All 52 declarations across three self-contained Lean 4.15.0 files compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, and only standard Lean core axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}). Core files \texttt{GaugeIdentifiability.lean} (22 declarations) and \texttt{IdentifiabilityResolution.lean} (21 declarations) remain bit-for-bit identical to the locked \texttt{v1.0.0-rc1} archive; \texttt{HierarchySeparation.lean} (9 declarations) adds formal proofs of strict separation between Tiers 1, 2, and 3 (receipt: \texttt{results/post\_audit/lean\_axiom\_audit.json}).}
+
+\clearpage
+\section*{Extended Data Fig.\ 1 \enspace\textbar\enspace Section-level masked RNA reconstruction in 12 primary paired sections}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/m2_reconstruction.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/m2\_reconstruction.pdf} (immutable M2A panel). Section-level RMSE, spatial Pearson $r$, within-tile $r$, and fine-band $r$ across the 12 primary paired multi-omics sections excluded from model development, comparing SMFVI-GF against five official comparator families.}
+
+\clearpage
+\section*{Extended Data Fig.\ 2 \enspace\textbar\enspace Measured and predicted E13 embryo spatial RNA marker maps}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/m2_marker_maps.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/m2\_marker\_maps.pdf} (immutable M2B panel). Held-out spatial expression maps of anatomical markers on the GSE263333 E13 embryo Spatial-Mux-seq grid under masked-RNA evaluation.}
+
+\clearpage
+\section*{Extended Data Fig.\ 3 \enspace\textbar\enspace Biological conservation and batch mixing across fully observed integration cohorts}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/m2_integration.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/m2\_integration.pdf} (immutable M2C panel). Biological conservation versus batch-mixing trade-offs in fully observed integration benchmarks. The later M4a companion readout is evaluated separately in Main Fig.\ 2e.}
+
+\clearpage
+\section*{Extended Data Fig.\ 4 \enspace\textbar\enspace Within-section spatial holdouts across patient cohorts}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/m2_patients.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/m2\_patients.pdf} (immutable M2D panel). Contiguous and tile-holdout spatial RNA prediction across 18 osteosarcoma patient groups; MEFISTO achieved lower mean within-patient tile RMSE than SMFVI-GF (0.3106 versus 0.3144).}
+
+\clearpage
+\section*{Extended Data Fig.\ 5 \enspace\textbar\enspace Sparse coupled-graph operator scaling and cross-organ preservation}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/fig10_m4a_sparse_scaling.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/}\allowbreak\texttt{fig10\_m4a\_sparse\_scaling.pdf} (immutable M4a repository Fig.\ 10; formerly retired \texttt{fig8\_m4a} label). Single-thread Apple M1 timings for CSR $k$-NN construction and order-12 Chebyshev heat up to 100,000 spots (2.603 s combined, 24.16 MiB graph storage, $\le 1.56\times 10^{-15}$ max discrepancy vs.\ \texttt{expm\_multiply}), excluding end-to-end neural training, together with four-organ retention comparisons.}
+
+\clearpage
+\section*{Extended Data Fig.\ 6 \enspace\textbar\enspace Original guarded synthetic atlas-scaling matrix}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../figures/fig_m4b_atlas_scaling.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{figures/fig\_m4b\_atlas\_scaling.pdf} (immutable M4b guarded record). Historical guarded synthetic benchmark across 5k--250k spots and six methods showing wall time, peak RSS, and censored stop outcomes (G, P, T); all four GF cells in this historical series carried workload contention flags and are retained separately from the unflagged quiet-launch replay in Main Fig.\ 3.}
+
+\clearpage
+\section*{Extended Data Fig.\ 7 \enspace\textbar\enspace Field-wide perturbation audit, Nicheformer context-token orbits, and multiscale topology census}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/fig7_m3_field_blind_spot_audit.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/fig7\_m3\_field\_blind\_spot\_audit.pdf} (immutable M3 repository Fig.\ 7). Detailed per-model raw versus projected perturbation gaps, Nicheformer assay context-token orbit sensitivity, and multiscale spectral-topological fidelity across real and simulated cohorts.}
+
+\clearpage
+\section*{Extended Data Fig.\ 8 \enspace\textbar\enspace Complete osteosarcoma discovery and blinded external clinical validation}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{../../results/figures/fig9_m6_osteosarcoma.pdf}
+\end{center}
+{\small\textbf{Source artifact:} \texttt{results/figures/fig9\_m6\_osteosarcoma.pdf} (immutable M6 repository Fig.\ 9). Matched primary-bone and lung-metastasis tissue sections from GSE293065, held-out RNA correlation comparisons (PCA 0.2155 vs.\ GF 0.1600 across all 18 patients), locked TARGET-OS and GSE21257 Kaplan--Meier curves, 5-year metastasis ROC curves, and 1,000-draw expression-matched random-signature null controls.}
+
+\end{document}

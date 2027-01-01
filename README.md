@@ -1,152 +1,138 @@
-# SMFVI-GF · Gauge fixing for spatial multi-omics
+# Three-Tier Identifiability, Certification & Audit Framework for Spatial Multi-Omics (`SMFVI` / `smfvi_audit`)
 
-A technical reference defines which part of a fitted decoder is reported as biology. This repository pairs the formal argument with tests of what the measurements and the trained model actually support.
+[![Lean 4.15 Verified](https://img.shields.io/badge/Lean%204.15-52%20theorems%20%7C%200%20sorry%20%7C%200%20warnings-006F68)](formal/HierarchySeparation.lean)
+[![License: MIT](https://img.shields.io/badge/License-MIT-142F41.svg)](LICENSE)
+[![Release Tag](https://img.shields.io/badge/Release-v1.0.0--nmi--submission-0B5D7A)](submission_pack/nmi/SMFVI-GF-NMI-Article.pdf)
 
-[Manuscript](submission_pack/MANUSCRIPT_DRAFT.md) · [Figure map and legends](submission_pack/FIGURE_MAP.md) · [Provenance and limitations](PROVENANCE_AND_LIMITATIONS.md) · [Reporting notes](submission_pack/REPORTING_NOTES.md) · [MIT software licence](LICENSE)
+**Separating decoder identifiability, measurement recovery and biological transfer in spatial multi-omics.**
 
-## Run the examples
+Foundation models and neural fields for spatial multi-omics routinely output counterfactual "batch-corrected" or "super-resolved" molecular fields, yet strong observational fit cannot distinguish biological signal from technical confounding, unresolved spatial modes, or brittle downstream transfer. This repository pairs a **machine-checked three-tier identifiability hierarchy** (52 Lean 4.15 theorems, zero `sorry`, standard axioms only), a **model-agnostic Python/CLI audit toolkit (`smfvi_audit`)** runnable on frozen embeddings from any spatial AI model (`Nicheformer`, `scVI`, `SpaMosaic`, `MEFISTO`, `SpatialGlue`, `MISO`, `PCA`, etc.), and a controlled gauge-fixed sparse neural field testbed (**`SMFVI-GF`**).
 
-Use Python 3.10 or newer in a fresh environment from this checkout. The Git candidate is `v1.0.0-rc1`. The package keeps its existing version `1.0.0`.
+### Nature Machine Intelligence Submission Pack (`submission_pack/nmi/`)
+- **Article PDF:** [SMFVI-GF-NMI-Article.pdf](submission_pack/nmi/SMFVI-GF-NMI-Article.pdf) ([LaTeX source](submission_pack/nmi/manuscript_nmi.tex) · [BibTeX](submission_pack/nmi/references_nmi.bib))
+- **Extended Data PDF:** [SMFVI-GF-NMI-ExtendedData.pdf](submission_pack/nmi/SMFVI-GF-NMI-ExtendedData.pdf) ([LaTeX source](submission_pack/nmi/extended_data_nmi.tex))
+- **Editorial & Compliance Documents:** [Cover letter](submission_pack/nmi/COVER_LETTER_NMI.md) · [Reporting Summary draft](submission_pack/nmi/REPORTING_SUMMARY_NMI_DRAFT.md) · [Author declarations & AI disclosure](submission_pack/nmi/AUTHOR_DECLARATIONS_AND_AI_DISCLOSURE.md) · [bioRxiv & Zenodo checklist](submission_pack/nmi/BIORXIV_AND_ZENODO_CHECKLIST.md) · [Main & Extended figure map](submission_pack/nmi/MAIN_AND_EXTENDED_FIGURE_MAP.csv)
+- **Archived v1.0.0-rc1 Review Draft:** [MANUSCRIPT_DRAFT.md](submission_pack/MANUSCRIPT_DRAFT.md) · [PROVENANCE_AND_LIMITATIONS.md](PROVENANCE_AND_LIMITATIONS.md) · [Offline Explorer](results/SMFVI_GF_Explorer.html) · [MIT License](LICENSE)
 
-```sh
+---
+
+## The Three-Tier Identifiability & Certification Hierarchy
+
+| Tier | Mathematical Object | Lean 4.15 Proofs | `smfvi_audit` Entrypoint | Primary Empirical Reality |
+|---|---|---|---|---|
+| **Tier 1 · Decoder Gauge** | Pointwise reference-bank centering (`C2-NL`): $\sum_{h \in H_{\mathrm{ref}}} w_h T(z,h) = 0$ | **22 theorems** ([GaugeIdentifiability.lean](formal/GaugeIdentifiability.lean)) | `project_c2nl_readout`, `audit_gauge_perturbation` | 258 external probes across 9 models: gap drops `0.1193 -> 0.0127` RMSE (all $\le 0.015$, 9 increased); biological RMSE **worsens** in linear confounding (`0.724 -> 0.752`) and improves in multiplicative (`1.033 -> 0.978`). |
+| **Tier 2 · Measurement & Source Feasibility** | Fibre law $\ker A \subseteq \ker T$, sharp phase transition $m_\star = \max(0, r - c)$, source test $\min_{\|x\|\le R}\|Ax-y\|_2 \le \epsilon$ | **21 theorems** ([IdentifiabilityResolution.lean](formal/IdentifiabilityResolution.lean)) | `certify_linear_resolution` | **0/18,000** unregistered (M5) and **0/25,200** registered (M5b) gene–design pairs are source-feasible; simple panel ridge (`0.330`) and `Original SMFVI` lead real spatial $r$. |
+| **Tier 3 · OOD, Graph & Clinical Transfer** | Atlas convergence, Lipschitz graph normalization $L_{\mathrm{reg}}(\lambda)$, pre-locked external endpoints | **9 separation theorems** ([HierarchySeparation.lean](formal/HierarchySeparation.lean)) | `audit_graph_stability` | Real 250k Xenium loss exploded `1.38 -> 1,642,688` (resolved post-audit to `1.14`); osteosarcoma graph ARI `0.349 -> 1.000` under $L_{\mathrm{reg}}$ (AUC `0.7625`); pre-locked clinical survival null (`TARGET-OS` HR `1.17`, `GSE21257` HR `0.96`). |
+
+---
+
+## 5-Line Model-Agnostic Audit Quickstart (`smfvi_audit`)
+
+Install from this checkout (Python $\ge 3.10$, single-threaded guards enabled automatically on import):
+
+```bash
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 python -m pip install '.[tutorials]'
+```
+
+Run all three tiers on frozen embeddings (`numpy.ndarray`, `torch.Tensor`, `AnnData`, or `SpatialData`) from any spatial model (`scVI`, `Nicheformer`, `SpaMosaic`, `PCA`, etc.):
+
+```python
+import smfvi_audit as sa
+
+gauge_rep = sa.audit_gauge_perturbation(embeddings, conditions, targets, eps_budget=0.015)
+proj_rep  = sa.project_c2nl_readout(decoder_fn, embeddings, ref_conditions)
+res_cert  = sa.certify_linear_resolution(A_operator, T_target, y_source, radius=1.0, noise_budget=0.05)
+graph_rep = sa.audit_graph_stability(coords, embeddings, perturbation_eps=1e-6, n_states=6)
+print(gauge_rep.projected_gap_rmse, res_cert.failure_reason, graph_rep.partition_ari_reg_vs_reg_perturbed)
+```
+
+Equivalent standalone CLI commands (each supports `--demo` or user `.npz`/`.h5ad` inputs):
+
+```bash
 smfvi-gf info
+smfvi-gf audit-gauge --demo
+smfvi-gf certify-resolution --demo
+smfvi-gf audit-graph --demo
 smfvi-gf benchmark
 ```
 
-Open [AnnData quickstart](tutorials/01_quickstart_anndata.ipynb) and [Gauge audit and registered super-resolution](tutorials/02_gauge_audit_and_superres.ipynb) in a Jupyter kernel using that environment. Both use generated inputs. See the [wheel receipt](results/release_install_verification.json) and [API guide](docs/M4B_SCVERSE_ATLAS.md).
+Interactive tutorials (all verified in an isolated clean wheel install):
+- [01_quickstart_anndata.ipynb](tutorials/01_quickstart_anndata.ipynb) — `AnnData` & `SpatialData` interface for `SMFVI-GF`
+- [02_gauge_audit_and_superres.ipynb](tutorials/02_gauge_audit_and_superres.ipynb) — Tier 1 gauge auditing and Tier 2 registered super-resolution checks
+- [03_audit_any_spatial_model.ipynb](tutorials/03_audit_any_spatial_model.ipynb) — Applying `smfvi_audit` directly to arbitrary frozen embeddings
 
-Download the [offline explorer](results/SMFVI_GF_Explorer.html) and open it in a browser. The [M4a](results/SMFVI_GF_Explorer.html#tabM4a), [M4b](results/SMFVI_GF_Explorer.html#tabM4b), [M5](results/SMFVI_GF_Explorer.html#tabM5), [M5b](results/SMFVI_GF_Explorer.html#tabM5b) and [M6](results/SMFVI_GF_Explorer.html#tabM6) sections share one file.
+---
 
-## M1 and M3 · What centring identifies
+## Honest Empirical Summary (Locked Results & Strictly Separated Post-Audit Diagnostics)
 
-The two formal sources contain 43 audited results. The reference mean is unique on the specified support. Biological accuracy depends on the reference and data. In 45 paired runs per regime GF lost to ridge on average in the linear simulation and won all 45 multiplicative comparisons.
+All locked `v1.0.0-rc1` negative and boundary results remain **100% unmodified** (324 SHA-256 frozen files verified intact). Post-audit root-cause diagnostics live strictly under `results/post_audit/` and `scripts/post_audit_*.py` and never touch the locked external clinical cohorts (`TARGET-OS`, `GSE21257`).
 
-In the [M3 audit](results/release_evidence.json), 258 external runs and 18 local controls made up the historical pool of 276. All projected probes were within 0.015 RMSE, nine gaps increased, and projection worsened mean linear-regime biological RMSE. The raw and projected probes constrain different observation sets.
+| Study / Tier | Primary Locked Finding (`v1.0.0-rc1`) | Boundary / Negative Result & Post-Audit Diagnostic | Source & Artifacts |
+|---|---|---|---|
+| **M1 · Confounding simulations** | Multiplicative confounding: `SMFVI-GF` biological RMSE **0.745** vs. spatial ridge **0.983** (**45/45** wins). | Linear confounding: spatial nuisance ridge (**0.541**) beat `SMFVI-GF` (**0.550**; GF won **7/45** pairs). | [Main Fig. 1](submission_pack/nmi/figures/Fig1_NMI.pdf) · [Evidence ledger](results/release_evidence.json) |
+| **M3 · 258-probe field audit** | Retraining-free `C2-NL` cuts mean perturbation gap **0.1193 -> 0.0127** RMSE across 9 external models (276 pool w/ 18 controls: `0.1202 -> 0.0126`); **all $\le 0.015$**. | **9** individual gaps increased; simulated biological RMSE **rose** `0.724 -> 0.752` in linear confounding (`1.033 -> 0.978` multiplicative; 54 runs each); gap vs. bio RMSE Spearman $\rho = 0.434$. | [Main Fig. 1](submission_pack/nmi/figures/Fig1_NMI.pdf) · [Extended Data Fig. 7](results/figures/fig7_m3_field_blind_spot_audit.pdf) |
+| **M2 & M4a · Paired masked RNA & topology** | Across 12 primary paired multi-omics sections, `SMFVI-GF` won **20/20** contrasts vs. 5 official families (**Holm $P = 0.00977$**; RMSE 1.0938, spatial $r$ 0.2512). | `SpaMosaic` beat GF on fine-band $H_1$ loop distance (**6.88** vs. **10.49**); `MEFISTO` edged GF on within-patient tile RMSE (**0.3106** vs. **0.3144**); 4-organ C1 latent failed marker $R^2$ (**55.9%**, 0/5 seeds; companion readout passes 5/5 at 94.9% with iLISI `0.184 -> 0.000`). | [Main Fig. 2](submission_pack/nmi/figures/Fig2_NMI.pdf) · [M4a Report](results/m4a/REPORT.md) · [M2 Report](results/m2/REPORT.md) |
+| **M4b · Atlas scaling & protein gate** | 250k synthetic spots completed unflagged quiet replay in **179.32 s** at **1.232 GiB** (1-thread Apple M1; 100k CSR+Chebyshev operator in 2.603 s, 24.16 MiB). All 4 withheld-protein sections beat 95th-pct local shuffle (`0.069–0.152`). | Real 250k × 377 breast Xenium locked run satisfied `C2-NL` (`2.38e-7`) **yet loss exploded `1.38 -> 1,642,688`** (alignment `1,642,389`, MSE `1.44`, 177.73 s, 1.019 GiB). PCA & XY+depth beat GF on protein alignment in spleen and tonsil. | [Main Fig. 3](submission_pack/nmi/figures/Fig3_NMI.pdf) · [xenium.json](results/real_gate/xenium.json) · [protein.json](results/real_gate/protein.json) |
+| **Post-Audit Diagnostic A (Xenium)** | *Strictly post-audit:* instrumented run reproduced locked Xenium bit-for-bit; identified **scale-unconstrained semi-gradient radial blowup under decoder `LayerNorm`** ($\|z\|_2: 6.99 \to 60{,}430$). | One zero-tuning fix (unit-norm anchor + `0.005` unit-scale prior) restored monotonic convergence (**loss `1.32 -> 1.14`**, MSE `1.12`, $\|z\|_2 = 4.47$, `C2-NL` `4.77e-7`, tech contrast `0.782`, 127.97 s, 0.816 GiB). | [xenium_diagnosis_summary.json](results/post_audit/xenium_diagnosis/xenium_diagnosis_summary.json) · [Script](scripts/post_audit_xenium_diagnosis.py) |
+| **M5 · Unregistered transfer** | Sharp rank transition $m_\star = \max(0, r - c)$ verified; 361/375 operators met nominal bound ($\le 0.25$). | **0/18,000** source-feasible pairs (min residual `0.167 > 0.05`); at 256 genes, panel ridge (**0.330**) and no-graph GF (**0.281**) beat full GF (**0.252**) in all 6 specimens (`SpaMosaic` 0.250). | [Main Fig. 4](submission_pack/nmi/figures/Fig4_NMI.pdf) · [M5 Report](results/m5/REPORT.md) · [M5 Protocol](M5_PROTOCOL.md) |
+| **M5b · Registered 2×2 & 3×3 coarsening** | 180/180 leakage-poisoning checks identical; GF beat coarse interpolation and had lowest $H_1$ in 5/6 rows. | **0/25,200** source-feasible pairs (0/12,600 per scale); `Original SMFVI` led all 6 spatial-$r$ rows; ridge beat GF in spleen; all 18 pooled-width contrasts **Holm $P = 0.1875$** (3-comparator families). | [Main Fig. 5](submission_pack/nmi/figures/Fig5_NMI.pdf) · [M5b Protocol](M5B_PROTOCOL.md) · [M5b Stats](results/m5b_registered_superres_stats.json) |
+| **M6 · Osteosarcoma discovery & locked clinical transfer** | `GSE293065` canonical LOPO site AUC **0.9375** (Holm $P = 0.0179$) vs. PCA **0.925**; 8 signed scores frozen in [commit 55c2f39](https://github.com/uskutsav-cpu/SMFVI/commit/55c2f396663a4775958309fb1d97ec4212200434) before clinical cohort access. | PCA beat GF on held-out RNA $r$ in **18/18** patients (`0.2155` vs. `0.1600`); earlier degree cutoff affected 34 spots / 11 sections (**ARI `0.349`**, AUC `0.8125`). **Locked clinical null:** `TARGET-OS` HR **1.17** ($P = 0.395$), `GSE21257` HR **0.96** ($P = 0.870$), 5-yr metastasis AUC **0.433** vs. proliferation **0.704**. | [Main Fig. 6](submission_pack/nmi/figures/Fig6_NMI.pdf) · [M6 Report](results/m6/REPORT.md) · [M6 Protocol](M6_PROTOCOL.md) · [M6 Reproduce](M6_REPRODUCE.md) |
+| **Post-Audit Diagnostic B (Graph)** | *Strictly post-audit on `GSE293065` only (`TARGET-OS`/`GSE21257` untouched):* 27/34 tiny-degree spots had normal `100 µm` spacing with underflowing Gaussian affinities (`1.22e-81`–`1.78e-13`), creating an $\mathcal{O}(1)$ jump $\|S_{\mathrm{canon}} - S_{\mathrm{prior}}\|_2 = 1.000$. | Canonical self-loop regularized Laplacian $L_{\mathrm{reg}}(\lambda)$ lifts 25-section perturbation **ARI `0.349 -> 1.000`** (0/25 sections changed, 24/24 markers preserved) at fixed $\lambda \in \{10^{-2}, 10^{-1}\}$, while post-audit LOPO site AUC drops to **0.7625** ($P = 0.189$) and **0.7000** ($P = 0.178$). | [graph_stability_summary.json](results/post_audit/graph_stability/graph_stability_summary.json) · [Script](scripts/post_audit_graph_stability.py) |
 
-## M4b · End-to-end scale
+---
 
-[Figure 11](results/figures/fig11_m4b_atlas_scaling.pdf) · [Timing, outcomes and previous attempts](docs/M4B_SCVERSE_ATLAS.md) · [Protocol](docs/RELEASE_PROTOCOL.md)
+## Formal Verification in Lean 4.15 (52 Theorems, 0 `sorry`, Standard Axioms Only)
 
-At 250,000 synthetic spots both historical GF times were flagged (224.33 s at 0.834 GiB and 204.38 s at 0.968 GiB). The first unflagged replay at that size took 179.32 s at 1.232 GiB. Input and embedding hashes matched at all four GF sizes. Across six methods and four sizes, 11 workflows completed. The replay recorded 9 allocation guards, 1 host-pressure stop and 3 timeouts.
+All three Lean 4.15.0 files are self-contained (zero Mathlib or external dependencies) and compile with `-DwarningAsError=true` using only Lean core axioms (`propext`, `Quot.sound`, `Classical.choice`; audited in [lean_axiom_audit.json](results/post_audit/lean_axiom_audit.json)):
 
-The [Xenium check](results/real_gate/xenium.json) ran on 250,000 cells with 377 shared genes. The maximum technical mean was 2.38 × 10⁻⁷. **The training objective rose from 1.38 to 1.64 million.** The gate confirms finite execution and centring only. The [held-protein test](results/real_gate/protein.json) exceeded its local shuffle threshold in four sections. RNA PCA and coordinates plus depth beat GF in spleen and tonsil.
-
-## M6 · Osteosarcoma micro-niches and prognosis
-
-[Report](results/m6/REPORT.md) · [All estimates](results/m6/ESTIMATES.md) · [Figure 9](results/figures/fig9_m6_osteosarcoma.pdf) · [Offline Explorer](results/m6/Explorer.html) · [Protocol](M6_PROTOCOL.md) · [Reproduction](M6_REPRODUCE.md)
-
-**The primary test did not establish a survival association.** We froze eight scores from GSE293065 in [commit 55c2f39](https://github.com/uskutsav-cpu/SMFVI/commit/55c2f396663a4775958309fb1d97ec4212200434) before accessing either external cohort. All scores kept their original directions. The [signed weights](results/m6_locked_signatures.json) and [cohort checksums](results/m6_cohort_provenance.json) document the analysis.
-
-| Question | SMFVI-GF result | Comparison |
-|---|---|---|
-| Can spatial states distinguish primary bone from lung metastasis in GSE293065? | Held-patient AUC **0.9375** in 14 patients, Holm P = 0.0179 | PCA scored 0.9250. The difference is one of 80 pairs. The largest single state shift did not pass the six-state test (P = 0.326). |
-| Can the embeddings recover withheld RNA? | Mean r **0.1600** across 18 patients | PCA had the highest r (0.2155) and led in every patient. SpaMosaic also exceeded SMFVI-GF after correction. |
-| Does the frozen score predict survival in TARGET-OS? | HR **1.17** per SD (95% CI 0.81–1.69), P = 0.395, fixed C = 0.540, 29 deaths in 86 patients | MEFISTO and MISO showed secondary associations after Holm correction. Neither replicated in GSE21257. |
-| Does it distinguish five-year metastasis in GSE21257? | AUC **0.433** (95% CI 0.273–0.594), P = 0.431, 34 cases and 19 controls | Exact tie with scVI. Proliferation had the highest AUC (0.704). Fourteen cases already had metastasis at diagnosis. |
-
-GSE21257 survival was also inconclusive (HR 0.96, P = 0.870). None of the 24 comparisons with 1,000 expression-matched gene sets per score and cohort passed Holm correction. A pre-lock change in graph normalization changed 11 of 25 SMFVI-GF patch maps. Only 11 of 24 signed markers were shared. The [sensitivity analysis](results/m6/REPORT.md#sensitivity-to-graph-construction) explains why organ-associated patterns warrant caution. These retrospective results do not support clinical use.
-
-Download the [standalone HTML](results/m6/Explorer.html) and open it locally, or choose **Fig 9 · M6 osteosarcoma** in the [combined Explorer](results/SMFVI_GF_Explorer.html#tabM6). Browse the 25 tissue sections, compare all scores, switch between fixed survival groups and export the figure and aggregate tables offline.
-
-[![Figure 9. Four matched tissue pairs, spatial comparisons, hazard ratios, survival curves, metastasis and random-gene controls](results/figures/fig9_m6_osteosarcoma.png)](results/figures/fig9_m6_osteosarcoma.pdf)
-
-## M5 · Which hidden genes can a finer assay resolve?
-
-[Results](results/m5/REPORT.md) · [Protocol and reproduction](M5_PROTOCOL.md) · [21 Lean proofs](formal/IdentifiabilityResolution.lean) · [Figure 8 (M5)](results/figures/fig8_m5_identifiability_resolution.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html#tabM5)
-
-**The threshold counts independent measurements.** If the coarse assay determines the first $c$ modes and the overlap supplies the next $m$, the first $r$ modes are identifiable exactly when $m\ge\max(0,r-c)$. A mean and 15 independent contrasts resolve a 4 × 4 block. Repeating the mean never does. The [pre-training certificate](src/smfvi_ft/transferability.py) tests the actual operators, noise sensitivity and drift assumptions for a specified linear readout.
-
-We held out 48 genes on each of 15 fine assay outputs from six specimens. Models saw only shared counts and physical coordinates on the fine side. At 256 shared genes, spatial Pearson r was **0.252 for SMFVI-GF**, **0.330 for panel ridge** and **0.250 for official SpaMosaic**. SMFVI-GF reached **0.161 within 55 µm squares** and **0.144 on the high-pass component**. Panel ridge had higher raw r than the full neural field in all six specimens. None of the eight paired contrasts cleared the Holm threshold. These unregistered assays test prediction on 16 µm Visium HD or 12 µm Xenium analysis grids. They cannot establish exact subspot reconstruction.
-
-Run `python scripts/m5_certificate.py --demo` to try the certificate without an atlas. For your own count panels, use [the visible-input format](M5_PROTOCOL.md#check-a-new-panel-without-a-training-run). Read the source feasibility check alongside the operator result. Under the illustrated budgets, 361 of 375 regional operators passed. The least source residual was 0.167, above the assumed 0.05. As a result, 0 of 18,000 gene–design pairs passed both checks. The calculation does not guarantee neural prediction accuracy.
-
-[![M5 Figure 8. Identifiability, synthetic and real transfer scores, and held-out expression maps](results/figures/fig8_m5_identifiability_resolution.png)](results/figures/fig8_m5_identifiability_resolution.svg)
-
-## M5b · Registered coarsening at 2×2 and 3×3
-
-[Protocol and full results](M5B_PROTOCOL.md) · [Figure 8b](results/figures/fig8b_m5b_registered_superres.pdf) · [Offline marker maps](results/SMFVI_GF_Explorer.html#tabM5b) · [Runs](results/m5b_registered_superres_runs.csv) · [Paired tests](results/m5b_registered_superres_stats.json) · [Certificate comparison](results/m5b_registered_vs_unregistered_certificate.csv)
-
-**Shared genes helped recover detail beyond coarse interpolation.** We hid 160 or 120 of 200 genes on native E13 embryo, tonsil and spleen grids. Only the training regions contributed to coarse counts. Each of 180 designs had an independent refit with all hidden entries set to one million. Every prediction stayed identical.
-
-| Study | Coarse r | Ridge r | Original SMFVI r | GF r | Operator pass | Certified gene–design pairs |
-|---|---:|---:|---:|---:|---:|---:|
-| M5 unregistered | — | 0.330 | — | 0.252 | 361/375 | 0/18,000 |
-| M5b registered 2×2 | 0.177 | 0.370 | 0.468 | 0.413 | 50/90 | 0/12,600 |
-| M5b registered 3×3 | 0.153 | 0.280 | 0.458 | 0.394 | 0/90 | 0/12,600 |
-
-M5 reports r at 256 shared genes and certificates over five widths. M5b averages 20% and 40% overlap and uses the [multiscale bridge](src/smfvi_ft/model_smfvi_gf.py) via `SMFVI_GF.registered_superres(overlap_dim, out_dim)`. Its spatial r exceeded ridge in E13 and tonsil, and fell below ridge in spleen. Original SMFVI led on spatial r in all six comparisons. The bridge had the lowest H₁ distance in five. No paired difference cleared the Holm threshold. Source residuals ruled out the assumed noise budget in both studies. The cohorts, models and panels differ, so the change in ranking cannot be attributed to registration alone. All 18 pooled-width spatial-r comparisons had Holm P = 0.1875 within three-comparator families. Zero of 25,200 gene–design pairs were source-feasible.
-
-[![Figure 8b. Transfer checks, paired tissue scores and held-out IGKC and Myh3 maps](results/figures/fig8b_m5b_registered_superres.png)](results/figures/fig8b_m5b_registered_superres.svg)
-
-## M4a · Sparse diffusion and C1 preservation
-
-[Measurements and trade-offs](results/m4a/REPORT.md) · [Method and commands](M4A_PROTOCOL.md) · [Figure 10](results/figures/fig10_m4a_sparse_scaling.pdf) · [Offline explorer](results/SMFVI_GF_Explorer.html#tabM4a)
-
-`from smfvi_ft import SMFVI_GF` selects the C1-guardrailed paired model. For fully observed integration, use `model.fit_integration(...).embedding`. The original M1 encoder output remains available as `.latent`. Global batch HSIC requires `c1_guardrail=False`.
-
-On four human organs, the new companion-based readout passed both preservation criteria on **5/5 seeds**. With the M1 encoder settings it retained 103.2% of the reference biology score and 94.9% of marker R². The plain public constructor also passed **5/5** (104.0% and 94.5%). The historical C1 latent retained 100.5% and 55.9%, respectively, and passed **0/5**. The new readout reduced batch mixing. Protein PCA alone also passed. The readout was designed after observing the marker failure on this fully observed cohort.
-
-In the 12 sections held out of model development, GF retained all **20/20** primary wins against the five official M2 families (Holm-adjusted p = 0.00977). The optional Laplacian penalty lowered H₁ distance from 10.49 to 9.82 and increased fine r from 0.1404 to 0.1421, but worsened RMSE from 1.0938 to 1.0965. It remains off. SpaMosaic still had the lower H₁ distance (6.88). MEFISTO retained its advantage on within-slide patient tile RMSE (0.3106 versus 0.3144).
-
-The [sparse operator](src/smfvi_ft/sparse_diffusion.py) applies degree-$p$ Chebyshev heat in $O(pNkd)$ work and $O(Nk+Nd)$ inference storage for $d$ channels. Select `diffusion="chebyshev"` for heat. Single-section RNA prediction keeps the validated directed one-step expert in CSR. At **100,000 synthetic spots** with 20 neighbors, [single-thread Apple M1 measurements](results/m4a/scaling_summary.csv) gave a median of **1.292 s** for heat and **2.603 s** including graph construction. The graph occupied 24.16 MiB. Heat time scaled with a log–log slope of 1.023 over eight sizes (linear R² = 0.9987). The largest absolute error against an independent matrix exponential at 100,000 spots was 1.56 × 10⁻¹⁵ or less across all 24 channels. These timings exclude training, exact C1 search and persistent homology.
-
-[![Figure 10. Time, memory, storage, neighborhood size, heat convergence and cross-organ preservation](results/figures/fig10_m4a_sparse_scaling.png)](results/figures/fig10_m4a_sparse_scaling.svg)
-
-## Milestone 2 · Official spatial multi-omics benchmarks
-
-[Results and uncertainty](results/m2/REPORT.md) · [Offline explorer](results/m2/Explorer.html) · [Protocol and cache loading](M2_PROTOCOL.md) · [Baseline registry](baselines_registry.json)
-
-Five official method families cover 14 paired sections, three fully observed integration cohorts and two spatial holdouts across 18 patient groups. The primary paired comparison excludes the two development tissues. The report distinguishes native missing-view methods, external readouts and stress tests. Earlier tables retain their original local baseline labels.
-
-## Repository Structure
-
-- `PAPER_BLUEPRINT.md` — historical study notes. Use the [release draft](submission_pack/MANUSCRIPT_DRAFT.md) for submission.
-- `audit_patient_collapse.md` — Phase 0 forensic audit of the 20,000× spatial variance collapse on GSE293065 (18 patients / 25 sections).
-- `formal/GaugeIdentifiability.lean` — Lean 4.15 machine-checked proofs (**22 theorems: 0 errors, 0 warnings, 0 `sorry`, 0 custom axioms**) covering Continuous Affine Gauge Non-Identifiability ($\mathcal{G} = \mathcal{G}_{\text{tech}} \ltimes \mathcal{G}_{\text{shift}} \ltimes \mathcal{G}_{\text{mix}}$), Nonlinear Counterfactual Gauge Theory ($\mathcal{G}_{\text{nl}}$, fiberwise latent diffeomorphisms $\mathcal{G}_{\text{diff}}$, pointwise weighted C2-NL, rank-$R$ separable interaction certification, marginal vs. pointwise separation, injective link lifting, canonical orbit projection, exact Lipschitz $\epsilon$-stability), and **Milestone 3 Universal Black-Box, Foundation Context-Token & Low-Pass Collapse Certificates** (`blackbox_readout_gauge_invariance_and_shift`, `foundation_context_token_gauge_ambiguity`, `blackbox_canonical_c2nl_rescue_certificate`, `lowpass_collapse_preserves_coarse_destroys_fine`).
-- `formal/IdentifiabilityResolution.lean` and `src/smfvi_ft/transferability.py` implement the M5 resolution law, finite-noise limit and conditional transfer certificate.
-- `src/smfvi_ft/` — Core PyTorch implementation of `SMFVI-GF` (`model_smfvi_gf.py`), continuous & nonlinear gauge orbit / $\Delta_{\text{ID}}$ auditor (`gauge_theory.py`), **universal black-box counterfactual gauge auditor & multiscale topology collapse census** (`blackbox_audit.py`), scale-resolved spatial-feature topology (`spatial_topology.py`), programmatic M1 & M3 official provenance auditor (`provenance.py`), local M1 comparators (`baselines.py`), and evaluation metrics (`metrics.py`).
-- `scripts/` — Phase 0–5 and M1 through M6 experiments, official-model workers, publication figures and offline explorer builders.
-- `results/m1/` — Milestone 1 forensic hardening outputs (two-regime confounding, untouched 12-tissue confirmation, programmatic M1 baseline provenance + M3 companion official audit, and decomposed scIB guardrails).
-- `results/m2/` — Official benchmarks, four publication figures in `results/figures/m2_*`, and cache readers in `src/smfvi_ft/m2/`. The `scripts/m2_*.py` scripts reproduce the analyses.
-- `results/m3/` — external representation audits, perturbations and simulation outcomes. See the [corrected denominators](PROVENANCE_AND_LIMITATIONS.md).
-- `results/m4a/` — Coupled graph timings, dense references, C1 controls, paired replay, Laplacian ablation and the frozen file manifest.
-- `results/m5/` — Phase grids, 560 real designs, 3,995 method evaluations, per-gene scores, canaries, [official SpaMosaic provenance](results/m5/baseline_provenance_audit.json) and marker maps.
-- `results/m5b/` — Registered pre-training checks, poisoned refits, gene scores, native marker maps and the [M5b release hashes](results/m5b/SHA256SUMS).
-- `results/m6/` — GSE293065 spatial atlas, full-section benchmark, validation tables, matched controls and [clinical source notes](results/m6/CLINICAL_SOURCES.md). The corresponding analyses are in `src/smfvi_ft/m6/` and `scripts/m6_*`.
-- `results/figures/` — repository Figures 1–11, including 8b, and four M2 panels. The submission [figure map](submission_pack/FIGURE_MAP.md) uses independent numbering.
-- `results/SMFVI_GF_Explorer.html` — Self-contained interactive results dashboard with embedded vector figures (`fig1`–`fig9`), sortable Phase 0–5, M1, M2, M3 Field-Wide Blind-Spot Audit and M4a measurement tables, official provenance checksums, M5 spatial maps and interactive certificates, M5b registered marker maps and paired results, M6 tissue maps and clinical comparisons, and all 43 Lean 4.15 proofs.
-- `tests/test_m6_*.py` — Locked discovery inputs, patient separation, clinical readers, numerical agreement, matched gene sets, figures and both offline Explorers.
-- `tests/m5b/test_smfvi_ft_integrity.py` — Masking, sparse bridge, paired results, certificate and offline figure checks alongside the frozen top-level suite.
-- `tests/test_m5_*.py` — Resolution proofs, spectral bounds, poisoned targets, physical grids, paired inference and offline result files.
-- `tests/test_m4a_*.py` — Sparse and dense equivalence, autograd, a live 100,000-spot test, C1 controls, matched statistics, single-thread settings and offline assets.
-- `tests/test_smfvi_ft_integrity.py` — Automated exit-gate suite verifying Lean 4.15 machine-checking (22/22 theorems), zero-leakage splits, affine/nonlinear/black-box gauge invariance, pointwise C2-NL, topology non-triviality, M1 provenance & scIB guardrails, M3 zero-proxy official provenance & Nicheformer checksum, 276/276 C2-NL Lipschitz rescue, 6/6 real-tissue fine-scale wins, and bit-level seed reproducibility.
-
-## Verification
-
-The [M4a protocol](M4A_PROTOCOL.md#reproduce) lists the original atlas and paired workspaces required by the unified M1–M4a tests. The M4a checks can also run from a checkout with the [shared dependencies](m2-requirements.txt).
+- [formal/GaugeIdentifiability.lean](formal/GaugeIdentifiability.lean) — **22 locked theorems** (unchanged from `v1.0.0-rc1`): affine & nonlinear functional gauge orbits, latent diffeomorphisms, pointwise `C2-NL` uniqueness, canonical orbit projection, Lipschitz $\epsilon$-stability, black-box foundation context-token orbits, and multiscale low-pass collapse.
+- [formal/IdentifiabilityResolution.lean](formal/IdentifiabilityResolution.lean) — **21 locked theorems** (unchanged from `v1.0.0-rc1`): observation fibre criterion, kernel characterization $\ker A \subseteq \ker T$, sharp resolution phase transition $m_\star = \max(0, r - c)$, noisy block thresholds, and conditional linear transfer certificates.
+- [formal/HierarchySeparation.lean](formal/HierarchySeparation.lean) — **9 new separation theorems**: reference-weight dependence, off-support non-identifiability, $\mathrm{Tier\ 1} \not\Rightarrow \mathrm{Tier\ 2}$, necessity of source feasibility, $\mathrm{Tier\ 1} \wedge \mathrm{Tier\ 2} \not\Rightarrow \mathrm{Tier\ 3}$, and strict three-tier hierarchy separation.
 
 ```bash
-# Check the 22 gauge and 21 resolution results with Lean 4.15
 export ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0
 lean -DwarningAsError=true formal/GaugeIdentifiability.lean
 lean -DwarningAsError=true formal/IdentifiabilityResolution.lean
+lean -DwarningAsError=true formal/HierarchySeparation.lean
+```
+
+---
+
+## Full Verification & Reproducibility Commands
+
+Download the standalone [offline explorer](results/SMFVI_GF_Explorer.html) ([M4a](results/SMFVI_GF_Explorer.html#tabM4a), [M4b](results/SMFVI_GF_Explorer.html#tabM4b), [M5](results/SMFVI_GF_Explorer.html#tabM5), [M5b](results/SMFVI_GF_Explorer.html#tabM5b), [M6](results/SMFVI_GF_Explorer.html#tabM6)) or [M6 Explorer](results/m6/Explorer.html) to browse interactive figures and tables offline. See [M4A_PROTOCOL.md](M4A_PROTOCOL.md), [M2_PROTOCOL.md](M2_PROTOCOL.md), [docs/M4B_SCVERSE_ATLAS.md](docs/M4B_SCVERSE_ATLAS.md), [docs/RELEASE_PROTOCOL.md](docs/RELEASE_PROTOCOL.md), and [results/m6/CLINICAL_SOURCES.md](results/m6/CLINICAL_SOURCES.md) for full data and environment specifications.
+
+```bash
+# 1. Verify all 324 frozen SHA-256 artifacts (198 M1–M4a + 27 M5 + 10 M5b + 89 M6)
 shasum -a 256 -c results/m4a/frozen.sha256
 shasum -a 256 -c results/m5/SHA256SUMS
 shasum -a 256 -c results/m5b/SHA256SUMS
 shasum -a 256 -c results/m6/SHA256SUMS
+
+# 2. Run release evidence, core Lean, M4b replay, and real-gate integrity suite
 python release/release_evidence.py --check
 python release/release_checks.py
-python m4b_verify_install.py --spatialdata
 
-# Check M6 from the tracked evidence in a full clone
-PYTHONPATH=src python -W error scripts/m6_replay.py --refit-states
+# 3. Verify all three Lean 4.15 files (52 theorems, 0 warnings, 0 sorry)
+ELAN_TOOLCHAIN=leanprover/lean4:v4.15.0 lean -DwarningAsError=true \
+  formal/GaugeIdentifiability.lean formal/IdentifiabilityResolution.lean formal/HierarchySeparation.lean
 
-# Run all integrity, leakage, provenance and results checks
+# 4. Run full unified pytest suite with warnings as errors
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
 PYTHONPATH=src python -m pytest -q -W error
 
-# Also require every fitted model file from the local M2 cache
-PYTHONPATH=src M2_REQUIRE_CACHE=1 python -m pytest -q -W error
+# 5. Verify isolated wheel install + SpatialData + tutorials (without touching release receipt)
+python m4b_verify_install.py --spatialdata --receipt results/post_audit/nmi_install_verification.json
 ```
+
+### Repository Structure
+- `src/smfvi_audit/` — Model-agnostic three-tier audit toolkit (`project_c2nl_readout`, `audit_gauge_perturbation`, `certify_linear_resolution`, `audit_graph_stability`), re-exported via `src/smfvi_gf/audit_api.py` and CLI subcommands in `src/smfvi_gf/cli.py`.
+- `src/smfvi_gf/` & `src/smfvi_ft/` — Gauge-fixed sparse neural field (`SMFVI-GF`), CSR Chebyshev diffusion (`sparse_diffusion.py`), black-box gauge auditor (`blackbox_audit.py`), and Tier 2 transfer certificates (`transferability.py`).
+- `formal/` — Lean 4.15 formal proofs (`GaugeIdentifiability.lean`, `IdentifiabilityResolution.lean`, `HierarchySeparation.lean`).
+- `results/post_audit/` & `scripts/post_audit_*.py` — Strictly separated post-audit Xenium convergence diagnosis, `GSE293065` graph stability analysis, Lean axiom audit receipt, and NMI wheel verification receipt.
+- `submission_pack/nmi/` — Complete *Nature Machine Intelligence* LaTeX manuscript, Extended Data, 6 regenerated vector Main Figures (`Fig1_NMI.pdf`–`Fig6_NMI.pdf`), cover letter, reporting summary draft, author declarations/AI disclosure, bioRxiv/Zenodo checklist, and figure manifest CSV.
+- `results/m1/`–`results/m6/`, `results/m4a/`, `results/m5b/`, `results/real_gate/` — Locked empirical records and SHA-256 manifests (`m4a/frozen.sha256`, `m5/SHA256SUMS`, `m5b/SHA256SUMS`, `m6/SHA256SUMS`).
+- `tests/` — Automated integrity, zero-leakage, provenance, `smfvi_audit`, post-audit diagnostic, and release-candidate verification suites (`m2-requirements.txt`, [baselines_registry.json](baselines_registry.json)).

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "smfvi-gf"
 version = "1.0.0"
-description = "Gauge-fixed spatial multi-omics neural fields for AnnData and SpatialData"
+description = "Three-tier identifiability, certification, and audit framework with gauge-fixed spatial multi-omics neural fields"
 authors = [{name = "Utsav Sunil Kumar", email = "288397480+uskutsav-cpu@users.noreply.github.com"}]
 requires-python = ">=3.10"
 license = "MIT"
@@ -28,8 +28,8 @@ Repository = "https://github.com/uskutsav-cpu/SMFVI"
 smfvi-gf = "smfvi_gf.cli:main"
 
 [tool.setuptools]
-# Ship the two public packages and only the M5 modules required by the registered head.
-packages = ["smfvi_gf", "smfvi_ft"]
+# Ship the public packages and only the M5 modules required by the registered head.
+packages = ["smfvi_gf", "smfvi_ft", "smfvi_audit"]
 package-dir = {"" = "src"}
 include-package-data = false
 

@@ -1,0 +1,59 @@
+{
+  "status": "post_audit_diagnostic",
+  "dataset": "250,000 x 377 public breast Xenium + Xenium MT (125,000 cells/section, seed 17)",
+  "input_sha256": "7fcc96e74e6dd4a465f0e8bcf4118a5e7881813dba8daba33d38d26367546a87",
+  "matches_locked_xenium": {
+    "input_sha256": true,
+    "embedding_sha256": true,
+    "loss_first_close": true,
+    "loss_last_close": true,
+    "c2nl_match": true
+  },
+  "root_cause": "Scale-unconstrained semi-gradient latent blowup under decoder LayerNorm. Overlap weights were bounded in [0.024, 1.0] (mean 0.9947) and RFF-HSIC remained O(1e-4) throughout. Because SMFVIGF_Paired places LayerNorm immediately after the first decoder layer and anchors KL only to an unconstrained learned spatial prior pm(s), reconstruction MSE is insensitive to radial scaling of z. Asymmetric directed cross-section 3-NN anchors (high-in-degree hubs with slightly larger norm) induced a positive outward radial push from epoch 2 (+7.04e-7 -> +2.89e-1), compounding via AdamW adaptive normalization even under grad_clip=3.0. Latent norm ||z|| grew from 6.99 (ep 1) to 309.4 (ep 7) to 60,430.2 (ep 20), desynchronizing PoE branches at epoch 8 (pm=30.4 vs fm=1,854.5), exploding anchor_loss to 1,642,389.0, stalling MSE at 1.4407, and drowning the unit-norm technical contrast (max |delta| = 1.85e-4).",
+  "stabilization": "Single principled post-audit fix with zero hyperparameter grid search: (1) unit-norm scale-invariant semi-gradient anchor loss (eliminating outward radial push to ~1e-14) and (2) unit-scale N(0,I) latent anchor using the existing 0.005 KL weight.",
+  "locked_original_run": {
+    "wall_clock_sec": 177.72954658299568,
+    "peak_rss_gib": 1.0191497802734375,
+    "loss_first": 1.38276119728899,
+    "loss_last": 1642687.995796,
+    "mse_last": 1.4406624054374695,
+    "eval_mse": 1.4402912854774537,
+    "anchor_last": 1642388.967889,
+    "rff_hsic_last": 0.00026149912379727175,
+    "c2nl_max_abs_error": 2.384185791015625e-07,
+    "max_abs_technical_effect": 0.0001850128173828125,
+    "delta_id_rmse": 0.013745523989200592,
+    "z_norm_mean_ep20": 60430.173774953124,
+    "converged": false
+  },
+  "post_audit_instrumented_original": {
+    "wall_clock_sec": 124.69696570899396,
+    "peak_rss_gib": 0.801239013671875,
+    "loss_first": 1.38276119728899,
+    "loss_last": 1642687.995796,
+    "mse_last": 1.4406624054374695,
+    "eval_mse": 1.4402912854774537,
+    "c2nl_max_abs_error": 2.384185791015625e-07,
+    "z_norm_mean_ep20": 60430.173774953124
+  },
+  "post_audit_stabilized_run": {
+    "wall_clock_sec": 127.96506033399783,
+    "peak_rss_gib": 0.81573486328125,
+    "loss_first": 1.3173544293236732,
+    "loss_last": 1.137681348897934,
+    "mse_first": 1.3004263367972373,
+    "mse_last": 1.1192246891431807,
+    "eval_mse": 1.1126799208388594,
+    "anchor_first": 0.00573928534461651,
+    "anchor_last": 0.004435885846676305,
+    "rff_hsic_first": 0.0005273714936061005,
+    "rff_hsic_last": 0.000454071665730502,
+    "c2nl_max_abs_error": 4.76837158203125e-07,
+    "max_abs_technical_effect": 0.781794548034668,
+    "delta_id_rmse": 0.011281485669314861,
+    "z_norm_mean_ep1": 4.516794191747308,
+    "z_norm_mean_ep20": 4.469777268289566,
+    "max_grad_pre_ep20": 0.16236430406570435,
+    "converged": true
+  }
+}

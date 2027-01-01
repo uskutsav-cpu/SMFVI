@@ -28,3 +28,13 @@ work/
 *.log
 *.h5ad
 *.zarr/
+
+# LaTeX build artifacts
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+*.toc
